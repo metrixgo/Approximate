@@ -28,8 +28,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 0.2, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 5, y: 5, z: 5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 587399386868092580, guid: bb857a4575475304da4955c505b7b337, type: 3}
   m_Color: {r: 0.3289427, g: 0.59273267, b: 0.8301887, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -104,4 +104,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84bf56d63c712ea4394583280e9b765c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Note
-  effect: {fileID: 2431838945485498645, guid: dd6310088c9261d4ea3d0e4b6cfd5455, type: 3}

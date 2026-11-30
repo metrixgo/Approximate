@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4196783966594214299}
   - component: {fileID: 1176773604038566566}
   m_Layer: 0
-  m_Name: NoteEffect
+  m_Name: PerfectEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

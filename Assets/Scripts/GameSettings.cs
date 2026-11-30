@@ -9,9 +9,7 @@ public static class GameSettings
     //Notes
     public static float tapWidth = 2f;
     public static float tapHeight = 0.2f;
-    public static float noteSpeed = 18f;
+    public static float noteSpeed = 12f;
     public static float perfectRange = 0.06f;
     public static float goodRange = 0.12f;
-    public static float badRange = 0.18f;
-    public static float goodMultiplier = 0.7f;
 }

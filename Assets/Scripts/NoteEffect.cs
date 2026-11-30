@@ -11,11 +11,10 @@ public class NoteEffect : MonoBehaviour
 
     private void Awake()
     {
-        effectColor = Color.green;
-        finalColor = new Color(effectColor.r, effectColor.g, effectColor.b, 0f);
-
         sr = GetComponent<SpriteRenderer>();
-        sr.color = effectColor;
+
+        effectColor = sr.color;
+        finalColor = new Color(effectColor.r, effectColor.g, effectColor.b, 0f);
 
         transform.localScale = Vector3.one;
     }
