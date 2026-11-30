@@ -17,15 +17,6 @@ MonoBehaviour:
   thumbnail: {fileID: 0}
   clip: {fileID: 8300000, guid: bd11b453ffa7db24ebd9dbb07e670410, type: 3}
   bpm: 230
-  offset: 1.0434783
+  clipOffset: 0
+  chartOffset: 5
   chart: {fileID: 4900000, guid: 1ac0e2212e27e14448658c734a2169fe, type: 3}
-  boxWidth: 12
-  boxHeight: 8
-  boxThickness: 0.1
-  boxMargin: 2
-  noteWidth: 2
-  noteSpeed: 8
-  perfectRange: 0.06
-  goodRange: 0.12
-  badRange: 0.18
-  goodMultiplier: 0.7

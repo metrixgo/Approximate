@@ -104,3 +104,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84bf56d63c712ea4394583280e9b765c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Note
+  effect: {fileID: 2431838945485498645, guid: dd6310088c9261d4ea3d0e4b6cfd5455, type: 3}
