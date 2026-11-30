@@ -1,18 +1,46 @@
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using static UnityEditor.FilePathAttribute;
 
-public class NoteData
+public enum NodeType
 {
-    public GameObject note;
-    public float time;
+    Tap,
+    Hold,
+    Touch,
+    Double,
+    Move,
+    Text,
+}
 
-    public NoteData(float time)
-    {
-        this.time = time;
-    }
+public enum JudgeType
+{
+    Perfect,
+    Good,
+}
+
+public class Node
+{
+    public NodeType type;
+    public float time;
+    public float spawnTime;
+
+    //Notes
+    public GameObject note;
+
+    //Hold
+    public bool hit;
+    public float length;
+    public float effectTime;
+    public JudgeType judgeType;
+
+    public string text;
+    public float fadeIn;
+    public float duration;
+    public float fadeOut;
 }
 
 public class TrackPlayer : MonoBehaviour
@@ -40,8 +68,10 @@ public class TrackPlayer : MonoBehaviour
 
     [Header("Notes")]
     [SerializeField] private GameObject tap;
+    [SerializeField] private GameObject touch;
     [SerializeField] private GameObject perfectEffect;
     [SerializeField] private GameObject goodEffect;
+    [SerializeField] private GameObject badEffect;
 
     private double startTime;
     private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset;
@@ -49,9 +79,9 @@ public class TrackPlayer : MonoBehaviour
 
     private AudioSource ad;
 
-    private List<NoteData> chart = new List<NoteData>();
+    private List<Node> chart = new List<Node>();
+    private List<int> curNodes = new List<int>();
     private int spawnIdx = 0;
-    private int judgeIdx = 0;
 
     private void Awake()
     {
@@ -78,18 +108,46 @@ public class TrackPlayer : MonoBehaviour
         string[] lines = track.chart.text.Split("\n");
         foreach (string line in lines)
         {
-            string[] curLine = line.Trim().Split(";");
-            chart.Add(new NoteData(float.Parse(curLine[1]) * beatLength));
+            string trimLine = line.Trim();
+            if (trimLine.StartsWith("//") || trimLine.StartsWith("#") || trimLine.Length == 0)
+                continue;
+
+            string[] curLine = trimLine.Split(";");
+            for (int i = 0; i < curLine.Length; i++)
+                curLine[i] = curLine[i].Trim();
+
+            Node node = new Node();
+
+            switch (curLine[0].ToLower())
+            {
+                case "tap":
+                    node.type = NodeType.Tap;
+                    node.time = float.Parse(curLine[1]) * beatLength;
+                    node.spawnTime = node.time - GameSettings.boxHeight / GameSettings.noteSpeed;
+                    chart.Add(node);
+                    break;
+                case "hold":
+                    node.type = NodeType.Hold;
+                    node.time = float.Parse(curLine[1]) * beatLength;
+                    node.hit = false;
+                    node.length = float.Parse(curLine[2]) * beatLength;
+                    node.effectTime = GameSettings.holdEffectLength;
+                    node.spawnTime = node.time - GameSettings.boxHeight / GameSettings.noteSpeed;
+                    chart.Add(node);
+                    break;
+                default:
+                    Debug.LogError("Unknown Type: " + curLine[0]);
+                    break;
+            }
         }
     }
 
     private void Update()
     {
-        while (spawnIdx < chart.Count && ChartTime + GameSettings.boxHeight / GameSettings.noteSpeed > chart[spawnIdx].time)
+        while (spawnIdx < chart.Count && ChartTime > chart[spawnIdx].spawnTime)
         {
-            //placeholder randomization becasue i want to avoid overlapping
-            float left = box.position.x - GameSettings.boxWidth / 2f + GameSettings.tapWidth / 2f + 0.1f;
-            float right = box.position.x + GameSettings.boxWidth / 2f - GameSettings.tapWidth / 2f - 0.1f;
+            float left = box.position.x - GameSettings.boxWidth / 2f + GameSettings.tapWidth / 2f;
+            float right = box.position.x + GameSettings.boxWidth / 2f - GameSettings.tapWidth / 2f;
             int laneNum = 8;
             int lane = Random.Range(0, laneNum);
             float laneWidth = (right - left) / (laneNum - 1);
@@ -100,59 +158,149 @@ public class TrackPlayer : MonoBehaviour
                 box.position.z
             );
 
-            chart[spawnIdx].note = Instantiate(tap, location, Quaternion.identity);
-            //chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.tapWidth, GameSettings.tapHeight, 1f);
-            //need resize image, adjust scale properly
+            switch (chart[spawnIdx].type)
+            {
+                case NodeType.Tap:
+                    chart[spawnIdx].note = Instantiate(tap, location, Quaternion.identity, box);
+                    chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.tapWidth, GameSettings.tapHeight, 1f);
+                    curNodes.Add(spawnIdx);
+                    break;
+                case NodeType.Hold:
+                    chart[spawnIdx].note = Instantiate(tap, location, Quaternion.identity, box);
+                    chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.tapWidth, GameSettings.tapHeight + GameSettings.noteSpeed * chart[spawnIdx].length, 1f);
+                    location.y += GameSettings.noteSpeed * chart[spawnIdx].length / 2f;
+                    curNodes.Add(spawnIdx);
+                    break;
+                case NodeType.Touch:
+                    chart[spawnIdx].note = Instantiate(touch, location, Quaternion.identity, box);
+                    chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.touchWidth, GameSettings.touchHeight, 1f);
+                    curNodes.Add(spawnIdx);
+                    break;
+                default:
+                    Debug.LogError("Unimplemented Type: " + chart[spawnIdx].type);
+                    break;
+            }
+
             spawnIdx++;
+
         }
 
         int cnt = 0;
         foreach (KeyControl key in Keyboard.current.allKeys)
             if (key.wasPressedThisFrame) cnt++;
+        bool pressed = Keyboard.current.anyKey.isPressed;
 
-        while(cnt > 0 && judgeIdx < spawnIdx && ChartTime > chart[judgeIdx].time - GameSettings.goodRange)
+        for (int i = 0; i < curNodes.Count; i++)
         {
-            if (Mathf.Abs((float)ChartTime - chart[judgeIdx].time) < GameSettings.perfectRange) ScorePerfect();
-            else ScoreGood();
-            cnt--;
-        }
+            Node node = chart[curNodes[i]];
 
-        while (judgeIdx < spawnIdx && ChartTime > chart[judgeIdx].time + GameSettings.goodRange)
-        {
-            ScoreMiss();
+            switch (node.type)
+            {
+                case NodeType.Tap:
+                    if (cnt > 0)
+                    {
+                        if (ChartTime > node.time + GameSettings.goodRange)
+                        { ScoreMiss(i); i--; }
+                        else if (Mathf.Abs((float)ChartTime - node.time) < GameSettings.perfectRange)
+                        { ScorePerfect(i); i--; cnt--; }
+                        else if (Mathf.Abs((float)ChartTime - node.time) < GameSettings.goodRange)
+                        { ScoreGood(i); i--; cnt--; }
+                    }
+                    break;
+                case NodeType.Hold:
+                    if (node.hit)
+                    {
+                        if (ChartTime > node.time + node.length - GameSettings.holdTail)
+                        {
+                            if (node.judgeType == JudgeType.Perfect)
+                            { ScorePerfect(i); i--; }
+                            else if (node.judgeType == JudgeType.Good)
+                            { ScoreGood(i); i--; }
+                            else
+                                Debug.LogError("Unimplemented JudgeType: " + node.judgeType);
+                        }
+                        else if (!pressed)
+                        {
+                            ScoreMiss(i); i--;
+                        }
+                        else if (node.effectTime < 0f)
+                        {
+                            if (node.judgeType == JudgeType.Perfect)
+                                Instantiate(perfectEffect, node.note.transform.position, Quaternion.identity);
+                            else if (node.judgeType == JudgeType.Good)
+                                Instantiate(goodEffect, node.note.transform.position, Quaternion.identity);
+                            node.effectTime = GameSettings.holdEffectLength;
+                        }
+                        else
+                        {
+                            node.effectTime -= Time.deltaTime;
+                        }
+                    }
+                    else
+                    {
+                        if (cnt > 0)
+                        {
+                            if (ChartTime > node.time + GameSettings.goodRange)
+                            { ScoreMiss(i); i--; }
+                            else if (Mathf.Abs((float)ChartTime - node.time) < GameSettings.perfectRange)
+                            { Instantiate(perfectEffect, node.note.transform.position, Quaternion.identity); node.hit = true; node.judgeType = JudgeType.Perfect; cnt--; }
+                            else if (Mathf.Abs((float)ChartTime - node.time) < GameSettings.goodRange)
+                            { Instantiate(goodEffect, node.note.transform.position, Quaternion.identity); node.hit = true; node.judgeType = JudgeType.Good; cnt--; }
+                        }
+                    }
+                    break;
+                case NodeType.Touch:
+                    if (pressed)
+                    {
+                        if (ChartTime > node.time + GameSettings.goodRange)
+                        { ScoreMiss(i); i--; }
+                        else if (Mathf.Abs((float)ChartTime - node.time) < GameSettings.perfectRange)
+                        { ScorePerfect(i); i--; }
+                        else if (Mathf.Abs((float)ChartTime - node.time) < GameSettings.goodRange)
+                        { ScoreGood(i); i--; }
+                    }
+                    break;
+                default:
+                    Debug.LogError("Unimplemented Type: " + chart[i].type);
+                    break;
+            }
         }
     }
 
-    private void ScorePerfect()
+    private void ScorePerfect(int idx)
     {
         score += 10;
         scoreText.text = score.ToString();
         combo++;
         comboText.text = combo.ToString() + " combo";
 
-        GameObject note = chart[judgeIdx++].note;
+        GameObject note = chart[curNodes[idx]].note;
+        curNodes.RemoveAt(idx);
         Instantiate(perfectEffect, note.transform.position, Quaternion.identity);
         Destroy(note);
     }
 
-    private void ScoreGood()
+    private void ScoreGood(int idx)
     {
         score += 5;
         scoreText.text = score.ToString();
         combo++;
         comboText.text = combo.ToString() + " combo";
 
-        GameObject note = chart[judgeIdx++].note;
+        GameObject note = chart[curNodes[idx]].note;
+        curNodes.RemoveAt(idx);
         Instantiate(goodEffect, note.transform.position, Quaternion.identity);
         Destroy(note);
     }
 
-    private void ScoreMiss()
+    private void ScoreMiss(int idx)
     {
         combo = 0;
         comboText.text = combo.ToString() + " combo";
 
-        GameObject note = chart[judgeIdx++].note;
+        GameObject note = chart[curNodes[idx]].note;
+        curNodes.RemoveAt(idx);
+        Instantiate(badEffect, note.transform.position, Quaternion.identity);
         Destroy(note);
     }
 }
