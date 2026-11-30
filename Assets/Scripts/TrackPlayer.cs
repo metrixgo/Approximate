@@ -4,12 +4,23 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
+public class NoteData
+{
+    public GameObject note;
+    public float time;
+
+    public NoteData(float time)
+    {
+        this.time = time;
+    }
+}
+
 public class TrackPlayer : MonoBehaviour
 {
     public static TrackPlayer TP;
 
     [Header("Track")]
-    public Track track;
+    [SerializeField] private Track track;
 
     [Header("Box")]
     [SerializeField] private Transform box;
@@ -29,21 +40,15 @@ public class TrackPlayer : MonoBehaviour
     [SerializeField] private GameObject tap;
     [SerializeField] private GameObject noteEffect;
 
-    private float t = 0f;
-    private float beatTime;
-
-    private string[] lines;
-
-    private int curIdx = 0;
-    private string[] curLine;
-    private float curTime;
-
-    private Queue<GameObject> notes = new Queue<GameObject>();
-    private int lastIdx = 0;
-    private string[] lastLine;
-    private float lastTime;
+    private double startTime;
+    private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset;
+    private float beatLength;
 
     private AudioSource ad;
+
+    private List<NoteData> chart = new List<NoteData>();
+    private int spawnIdx = 0;
+    private int judgeIdx = 0;
 
     private void Awake()
     {
@@ -60,58 +65,50 @@ public class TrackPlayer : MonoBehaviour
 
         scoreText.text = score.ToString();
 
-        beatTime = 60f / track.bpm;
-
-        lines = track.chart.text.Split("\n");
-        curLine = lines[curIdx].Trim().Split(";");
-        curTime = float.Parse(curLine[1]) * beatTime;
-
-        lastLine = lines[lastIdx].Trim().Split(";");
-        lastTime = float.Parse(lastLine[1]) * beatTime;
+        startTime = AudioSettings.dspTime + track.clipOffset;
+        beatLength = 60f / track.bpm;
 
         ad = GetComponent<AudioSource>();
         ad.clip = track.clip;
-        ad.Play();
+        ad.PlayScheduled(startTime);
+
+        string[] lines = track.chart.text.Split("\n");
+        foreach (string line in lines)
+        {
+            string[] curLine = line.Trim().Split(";");
+            chart.Add(new NoteData(float.Parse(curLine[1]) * beatLength));
+        }
     }
 
     private void Update()
     {
-        while (t - track.chartOffset + GameSettings.boxHeight / GameSettings.noteSpeed > curTime && curIdx < lines.Length)
+        while (spawnIdx < chart.Count && ChartTime + GameSettings.boxHeight / GameSettings.noteSpeed > chart[spawnIdx].time)
         {
             float left = box.position.x - GameSettings.boxWidth / 2f + GameSettings.tapWidth / 2f;
             float right = box.position.x + GameSettings.boxWidth / 2f - GameSettings.tapWidth / 2f;
             Vector3 location = new Vector3(
                 Random.Range(left, right),
-                box.position.y + GameSettings.boxHeight / 2f - GameSettings.tapHeight / 2f,
+                box.position.y + GameSettings.boxHeight / 2f,
                 box.position.z
             );
 
-            notes.Enqueue(Instantiate(tap, location, Quaternion.identity));
-
-            curIdx++;
-            if(curIdx < lines.Length)
-            {
-                curLine = lines[curIdx].Trim().Split(";");
-                curTime = float.Parse(curLine[1]) * beatTime;
-            }
+            chart[spawnIdx++].note = Instantiate(tap, location, Quaternion.identity);
         }
 
         int cnt = 0;
         foreach (KeyControl key in Keyboard.current.allKeys)
             if (key.wasPressedThisFrame) cnt++;
 
-        while(cnt > 0 && t - track.chartOffset > lastTime - GameSettings.perfectRange && lastIdx < lines.Length)
+        while(cnt > 0 && judgeIdx < spawnIdx && ChartTime > chart[judgeIdx].time - GameSettings.perfectRange)
         {
             ScorePerfect();
             cnt--;
         }
 
-        while(t - track.chartOffset > lastTime + GameSettings.perfectRange && lastIdx < lines.Length)
+        while(judgeIdx < spawnIdx && ChartTime > chart[judgeIdx].time + GameSettings.perfectRange)
         {
             ScoreMiss();
         }
-
-        t += Time.deltaTime;
     }
 
     private void ScorePerfect()
@@ -119,28 +116,14 @@ public class TrackPlayer : MonoBehaviour
         score += 10;
         scoreText.text = score.ToString();
 
-        lastIdx++;
-        if (lastIdx < lines.Length)
-        {
-            lastLine = lines[lastIdx].Trim().Split(";");
-            lastTime = float.Parse(lastLine[1]) * beatTime;
-        }
-
-        GameObject note = notes.Dequeue();
+        GameObject note = chart[judgeIdx++].note;
         Instantiate(noteEffect, note.transform.position, Quaternion.identity);
         Destroy(note);
     }
 
     private void ScoreMiss()
     {
-        lastIdx++;
-        if (lastIdx < lines.Length)
-        {
-            lastLine = lines[lastIdx].Trim().Split(";");
-            lastTime = float.Parse(lastLine[1]) * beatTime;
-        }
-
-        GameObject note = notes.Dequeue();
+        GameObject note = chart[judgeIdx++].note;
         Destroy(note);
     }
 }
