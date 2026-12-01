@@ -163,9 +163,10 @@ public class TrackPlayer : MonoBehaviour
     {
         while (spawnIdx < chart.Count && ChartTime > chart[spawnIdx].spawnTime)
         {
+            //STILL PLACEHOLDER RANDOMIZATION??? DO I NEED TO FIX IT???
             float left = box.position.x - GameSettings.boxWidth / 2f + GameSettings.tapWidth / 2f;
             float right = box.position.x + GameSettings.boxWidth / 2f - GameSettings.tapWidth / 2f;
-            int laneNum = 8;
+            int laneNum = 12;
             int lane = Random.Range(0, laneNum);
             float laneWidth = (right - left) / (laneNum - 1);
             float xPos = laneWidth * lane + left;
@@ -345,7 +346,7 @@ public class TrackPlayer : MonoBehaviour
                         RemoveNote(i);
                         i--;
                     }
-                    else if (!node.hit && Mathf.Abs((float)ChartTime - node.time) < GameSettings.perfectRange)
+                    else if (!node.hit && Mathf.Abs((float)ChartTime - node.time) < GameSettings.perfectRange && pressed)
                     {
                         node.hit = true;
                     }
