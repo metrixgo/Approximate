@@ -166,9 +166,9 @@ public class TrackPlayer : MonoBehaviour
                     curNodes.Add(spawnIdx);
                     break;
                 case NodeType.Hold:
+                    location.y += GameSettings.noteSpeed * chart[spawnIdx].length / 2f;
                     chart[spawnIdx].note = Instantiate(tap, location, Quaternion.identity, box);
                     chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.tapWidth, GameSettings.tapHeight + GameSettings.noteSpeed * chart[spawnIdx].length, 1f);
-                    location.y += GameSettings.noteSpeed * chart[spawnIdx].length / 2f;
                     curNodes.Add(spawnIdx);
                     break;
                 case NodeType.Touch:
@@ -197,38 +197,36 @@ public class TrackPlayer : MonoBehaviour
             switch (node.type)
             {
                 case NodeType.Tap:
-                    if (cnt > 0)
-                    {
-                        if (ChartTime > node.time + GameSettings.goodRange)
-                        { ScoreMiss(i); i--; }
-                        else if (Mathf.Abs((float)ChartTime - node.time) < GameSettings.perfectRange)
-                        { ScorePerfect(i); i--; cnt--; }
-                        else if (Mathf.Abs((float)ChartTime - node.time) < GameSettings.goodRange)
-                        { ScoreGood(i); i--; cnt--; }
-                    }
+                    if (ChartTime > node.time + GameSettings.goodRange)
+                    { ScoreMiss(i); i--; }
+                    else if (cnt > 0 && Mathf.Abs((float)ChartTime - node.time) < GameSettings.perfectRange)
+                    { ScorePerfect(i); i--; cnt--; }
+                    else if (cnt > 0 && Mathf.Abs((float)ChartTime - node.time) < GameSettings.goodRange)
+                    { ScoreGood(i); i--; cnt--; }
                     break;
                 case NodeType.Hold:
+                    Vector3 effectPos = new Vector3(node.note.transform.position.x, down.position.y, 0f);
                     if (node.hit)
                     {
                         if (ChartTime > node.time + node.length - GameSettings.holdTail)
                         {
                             if (node.judgeType == JudgeType.Perfect)
-                            { ScorePerfect(i); i--; }
+                            { ScorePerfect(i, effectPos); i--; }
                             else if (node.judgeType == JudgeType.Good)
-                            { ScoreGood(i); i--; }
+                            { ScoreGood(i, effectPos); i--; }
                             else
                                 Debug.LogError("Unimplemented JudgeType: " + node.judgeType);
                         }
                         else if (!pressed)
                         {
-                            ScoreMiss(i); i--;
+                            ScoreMiss(i, effectPos); i--;
                         }
                         else if (node.effectTime < 0f)
                         {
                             if (node.judgeType == JudgeType.Perfect)
-                                Instantiate(perfectEffect, node.note.transform.position, Quaternion.identity);
+                                Instantiate(perfectEffect, effectPos, Quaternion.identity);
                             else if (node.judgeType == JudgeType.Good)
-                                Instantiate(goodEffect, node.note.transform.position, Quaternion.identity);
+                                Instantiate(goodEffect, effectPos, Quaternion.identity);
                             node.effectTime = GameSettings.holdEffectLength;
                         }
                         else
@@ -241,11 +239,11 @@ public class TrackPlayer : MonoBehaviour
                         if (cnt > 0)
                         {
                             if (ChartTime > node.time + GameSettings.goodRange)
-                            { ScoreMiss(i); i--; }
+                            { ScoreMiss(i, effectPos); i--; }
                             else if (Mathf.Abs((float)ChartTime - node.time) < GameSettings.perfectRange)
-                            { Instantiate(perfectEffect, node.note.transform.position, Quaternion.identity); node.hit = true; node.judgeType = JudgeType.Perfect; cnt--; }
+                            { Instantiate(perfectEffect, effectPos, Quaternion.identity); node.hit = true; node.judgeType = JudgeType.Perfect; cnt--; }
                             else if (Mathf.Abs((float)ChartTime - node.time) < GameSettings.goodRange)
-                            { Instantiate(goodEffect, node.note.transform.position, Quaternion.identity); node.hit = true; node.judgeType = JudgeType.Good; cnt--; }
+                            { Instantiate(goodEffect, effectPos, Quaternion.identity); node.hit = true; node.judgeType = JudgeType.Good; cnt--; }
                         }
                     }
                     break;
@@ -267,7 +265,11 @@ public class TrackPlayer : MonoBehaviour
         }
     }
 
-    private void ScorePerfect(int idx)
+    private void ScorePerfect(int idx) => ScorePerfect(idx, chart[curNodes[idx]].note.transform.position);
+    private void ScoreGood(int idx) => ScoreGood(idx, chart[curNodes[idx]].note.transform.position);
+    private void ScoreMiss(int idx) => ScoreMiss(idx, chart[curNodes[idx]].note.transform.position);
+
+    private void ScorePerfect(int idx, Vector3 pos)
     {
         score += 10;
         scoreText.text = score.ToString();
@@ -276,11 +278,11 @@ public class TrackPlayer : MonoBehaviour
 
         GameObject note = chart[curNodes[idx]].note;
         curNodes.RemoveAt(idx);
-        Instantiate(perfectEffect, note.transform.position, Quaternion.identity);
+        Instantiate(perfectEffect, pos, Quaternion.identity);
         Destroy(note);
     }
 
-    private void ScoreGood(int idx)
+    private void ScoreGood(int idx, Vector3 pos)
     {
         score += 5;
         scoreText.text = score.ToString();
@@ -289,18 +291,18 @@ public class TrackPlayer : MonoBehaviour
 
         GameObject note = chart[curNodes[idx]].note;
         curNodes.RemoveAt(idx);
-        Instantiate(goodEffect, note.transform.position, Quaternion.identity);
+        Instantiate(goodEffect, pos, Quaternion.identity);
         Destroy(note);
     }
 
-    private void ScoreMiss(int idx)
+    private void ScoreMiss(int idx, Vector3 pos)
     {
         combo = 0;
         comboText.text = combo.ToString() + " combo";
 
         GameObject note = chart[curNodes[idx]].note;
         curNodes.RemoveAt(idx);
-        Instantiate(badEffect, note.transform.position, Quaternion.identity);
+        Instantiate(badEffect, pos, Quaternion.identity);
         Destroy(note);
     }
 }
