@@ -6,16 +6,12 @@ public class NoteEffect : MonoBehaviour
 
     private float t = 0f;
     private float l = 0.2f;
-    private Color effectColor;
-    private Color finalColor;
+    private Color effectColor = Color.white;
+    private Color finalColor = Color.clear;
 
     private void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
-
-        effectColor = sr.color;
-        finalColor = new Color(effectColor.r, effectColor.g, effectColor.b, 0f);
-
         transform.localScale = Vector3.one;
     }
 
@@ -27,5 +23,11 @@ public class NoteEffect : MonoBehaviour
         sr.color = Color.Lerp(effectColor, finalColor, t / l);
 
         t += Time.deltaTime;
+    }
+
+    public void SetColor(Color color)
+    {
+        effectColor = color;
+        finalColor = new Color(effectColor.r, effectColor.g, effectColor.b, 0f);
     }
 }

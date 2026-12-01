@@ -4,7 +4,7 @@ public static class GameSettings
     public static float boxWidth = 12f;
     public static float boxHeight = 8f;
     public static float boxThickness = 0.1f;
-    public static float boxMargin = 2f;
+    public static float boxMargin = 1f;
 
     //Notes
     public static float tapWidth = 2f;
