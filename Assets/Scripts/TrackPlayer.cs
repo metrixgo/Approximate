@@ -85,6 +85,7 @@ public class TrackPlayer : MonoBehaviour
 
     private List<Node> chart = new List<Node>();
     private List<int> curNotes = new List<int>();
+    private System.Comparison<int> sortNotes;
     private int spawnIdx = 0;
 
     private void Awake()
@@ -162,8 +163,15 @@ public class TrackPlayer : MonoBehaviour
             }
             chart.Add(node);
         }
-
         chart.Sort((a, b) => a.spawnTime.CompareTo(b.spawnTime));
+
+        sortNotes = (a, b) =>
+        {
+            float aTime = Mathf.Abs(chart[a].time - (float)ChartTime);
+            float bTime = Mathf.Abs(chart[b].time - (float)ChartTime);
+            if (aTime == bTime) return chart[a].type.CompareTo(chart[b].type);
+            return aTime.CompareTo(bTime);
+        };
     }
 
     private void Update()
@@ -210,9 +218,7 @@ public class TrackPlayer : MonoBehaviour
                     Debug.LogError("Unimplemented Type: " + chart[spawnIdx].type);
                     break;
             }
-
             spawnIdx++;
-
         }
 
         int cnt = 0;
@@ -220,14 +226,20 @@ public class TrackPlayer : MonoBehaviour
             if (key.wasPressedThisFrame) cnt++;
         bool pressed = Keyboard.current.anyKey.isPressed;
 
+        curNotes.Sort(sortNotes);
+
         for (int i = 0; i < curNotes.Count; i++)
         {
             Node note = chart[curNotes[i]];
 
+            Vector3 notePos = note.note.transform.localPosition;
+            notePos.y = -GameSettings.boxHeight / 2f + GameSettings.noteSpeed * (note.time - (float)ChartTime);
+            if (note.type == NodeType.Hold) notePos.y += GameSettings.noteSpeed * note.length / 2f;
+            note.note.transform.localPosition = notePos;
+
             switch (note.type)
             {
                 case NodeType.Tap:
-                    note.note.transform.Translate(Vector3.down * GameSettings.noteSpeed * Time.deltaTime);
                     if (cnt > 0)
                     {
                         if (Mathf.Abs((float)ChartTime - note.time) < GameSettings.perfectRange)
@@ -251,6 +263,13 @@ public class TrackPlayer : MonoBehaviour
                             RemoveNote(i);
                             i--; cnt--;
                         }
+                        else if (ChartTime > note.time + GameSettings.goodRange)
+                        {
+                            ScoreNote(JudgeType.Bad);
+                            PlayNoteEffect(JudgeType.Bad, note.note.transform.position);
+                            RemoveNote(i);
+                            i--;
+                        }
                     }
                     else if (ChartTime > note.time + GameSettings.goodRange)
                     {
@@ -262,7 +281,6 @@ public class TrackPlayer : MonoBehaviour
                     break;
 
                 case NodeType.Hold:
-                    note.note.transform.Translate(Vector3.down * GameSettings.noteSpeed * Time.deltaTime);
                     Vector3 effectPos = new Vector3(note.note.transform.position.x, down.position.y, 0f);
                     if (note.hit)
                     {
@@ -353,7 +371,6 @@ public class TrackPlayer : MonoBehaviour
                     break;
 
                 case NodeType.Touch:
-                    note.note.transform.Translate(Vector3.down * GameSettings.noteSpeed * Time.deltaTime);
                     if (note.hit && ChartTime > note.time)
                     {
                         ScoreNote(JudgeType.Perfect);
@@ -374,7 +391,6 @@ public class TrackPlayer : MonoBehaviour
                     }
                     break;
                 case NodeType.Double:
-                    note.note.transform.Translate(Vector3.down * GameSettings.noteSpeed * Time.deltaTime);
                     if (cnt > 0)
                     {
                         if (Mathf.Abs((float)ChartTime - note.time) < GameSettings.perfectRange)
@@ -446,6 +462,13 @@ public class TrackPlayer : MonoBehaviour
                                 note.judge = JudgeType.Bad;
                                 cnt--;
                             }
+                        }
+                        else if (ChartTime > note.time + GameSettings.goodRange)
+                        {
+                            ScoreNote(JudgeType.Bad);
+                            PlayNoteEffect(JudgeType.Bad, note.note.transform.position);
+                            RemoveNote(i);
+                            i--;
                         }
                     }
                     else if (ChartTime > note.time + GameSettings.goodRange)

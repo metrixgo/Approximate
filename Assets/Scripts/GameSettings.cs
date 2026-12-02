@@ -19,4 +19,7 @@ public static class GameSettings
     public static float perfectRange = 0.06f;
     public static float goodRange = 0.12f;
     public static float badRange = 0.18f;
+
+    //Effects
+    public static float moveHeight = 0.6f;
 }

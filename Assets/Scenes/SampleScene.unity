@@ -463,7 +463,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 71238c8d4e4176b4b949ab36c0a986fe, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -1025,7 +1025,7 @@ MonoBehaviour:
   scoreText: {fileID: 1779469718}
   comboText: {fileID: 1117889610}
   tap: {fileID: 3836476672853796546, guid: b5a45c54d91aa8944aa1f5eeba82bddf, type: 3}
-  hold: {fileID: 3836476672853796546, guid: 795f153caa0b1594c8871c0e5176dbf6, type: 3}
+  hold: {fileID: 3836476672853796546, guid: c35a6bfa661dcf44fbca1a5e5b611989, type: 3}
   touch: {fileID: 3836476672853796546, guid: 06db6e0dbc187da45b8d5388adc7563a, type: 3}
   ddouble: {fileID: 3836476672853796546, guid: db0b1b9d3fbb51e419046ad71948bd8e, type: 3}
   noteEffect: {fileID: 2431838945485498645, guid: a3ae9947742f4d34ca859732af245ed7, type: 3}
