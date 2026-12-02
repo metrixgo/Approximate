@@ -703,8 +703,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0 combo
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3d54e090f3bfa7644ae32802b452eca7, type: 2}
+  m_sharedMaterial: {fileID: 4879425285838130838, guid: 3d54e090f3bfa7644ae32802b452eca7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1027,6 +1027,7 @@ MonoBehaviour:
   tap: {fileID: 3836476672853796546, guid: b5a45c54d91aa8944aa1f5eeba82bddf, type: 3}
   hold: {fileID: 3836476672853796546, guid: 795f153caa0b1594c8871c0e5176dbf6, type: 3}
   touch: {fileID: 3836476672853796546, guid: 06db6e0dbc187da45b8d5388adc7563a, type: 3}
+  ddouble: {fileID: 3836476672853796546, guid: db0b1b9d3fbb51e419046ad71948bd8e, type: 3}
   noteEffect: {fileID: 2431838945485498645, guid: a3ae9947742f4d34ca859732af245ed7, type: 3}
 --- !u!1 &1779469716
 GameObject:
@@ -1087,8 +1088,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3d54e090f3bfa7644ae32802b452eca7, type: 2}
+  m_sharedMaterial: {fileID: 4879425285838130838, guid: 3d54e090f3bfa7644ae32802b452eca7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
