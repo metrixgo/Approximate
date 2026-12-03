@@ -11,7 +11,7 @@ public static class GameSettings
     public static float tapHeight = 0.2f;
     public static float holdWidth = 2f;
     public static float holdHeight = 0.2f;
-    public static float holdTail = 0.3f;
+    public static float holdTail = 0.25f;
     public static float holdEffectLength = 0.3f;
     public static float touchWidth = 1.8f;
     public static float touchHeight = 0.07f;
