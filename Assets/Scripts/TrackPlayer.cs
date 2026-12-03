@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
-using static UnityEditor.FilePathAttribute;
 
 public enum NodeType
 {
@@ -39,6 +39,7 @@ public class Node
     //Notes
     public GameObject note;
     public Edge edge;
+    public float position;
 
     //Hold & Touch
     public bool hit;
@@ -63,10 +64,14 @@ public class TrackPlayer : MonoBehaviour
     [Header("Box")]
     [SerializeField] private Transform box;
     [SerializeField] private Transform boxMask;
-    [SerializeField] private Transform up;
-    [SerializeField] private Transform down;
-    [SerializeField] private Transform left;
-    [SerializeField] private Transform right;
+    [SerializeField] private Transform upLane;
+    [SerializeField] private Transform downLane;
+    [SerializeField] private Transform leftLane;
+    [SerializeField] private Transform rightLane;
+    [SerializeField] private Transform upLine;
+    [SerializeField] private Transform downLine;
+    [SerializeField] private Transform leftLine;
+    [SerializeField] private Transform rightLine;
 
     [Header("Camera")]
     [SerializeField] private Camera cam;
@@ -106,14 +111,14 @@ public class TrackPlayer : MonoBehaviour
         TP = this;
 
         boxMask.localScale = new Vector3(GameSettings.boxWidth, GameSettings.boxHeight, 1f);
-        up.position = new Vector3(0f, GameSettings.boxHeight / 2f + GameSettings.boxThickness / 2f, 0f);
-        up.localScale = new Vector3(GameSettings.boxWidth + GameSettings.boxThickness * 2f, GameSettings.boxThickness, 1f);
-        down.position = new Vector3(0f, -GameSettings.boxHeight / 2f - GameSettings.boxThickness / 2f, 0f);
-        down.localScale = new Vector3(GameSettings.boxWidth + GameSettings.boxThickness * 2f, GameSettings.boxThickness, 1f);
-        left.position = new Vector3(-GameSettings.boxWidth / 2f - GameSettings.boxThickness / 2f, 0f, 0f);
-        left.localScale = new Vector3(GameSettings.boxHeight + GameSettings.boxThickness * 2f, GameSettings.boxThickness, 1f);
-        right.position = new Vector3(GameSettings.boxWidth / 2f + GameSettings.boxThickness / 2f, 0f, 0f);
-        right.localScale = new Vector3(GameSettings.boxHeight + GameSettings.boxThickness * 2f, GameSettings.boxThickness, 1f);
+        upLane.position = new Vector3(0f, GameSettings.boxHeight / 2f + GameSettings.boxThickness / 2f, 0f);
+        upLine.localScale = new Vector3(GameSettings.boxWidth + GameSettings.boxThickness * 2f, GameSettings.boxThickness, 1f);
+        downLane.position = new Vector3(0f, -GameSettings.boxHeight / 2f - GameSettings.boxThickness / 2f, 0f);
+        downLine.localScale = new Vector3(GameSettings.boxWidth + GameSettings.boxThickness * 2f, GameSettings.boxThickness, 1f);
+        leftLane.position = new Vector3(-GameSettings.boxWidth / 2f - GameSettings.boxThickness / 2f, 0f, 0f);
+        leftLine.localScale = new Vector3(GameSettings.boxHeight + GameSettings.boxThickness * 2f, GameSettings.boxThickness, 1f);
+        rightLane.position = new Vector3(GameSettings.boxWidth / 2f + GameSettings.boxThickness / 2f, 0f, 0f);
+        rightLine.localScale = new Vector3(GameSettings.boxHeight + GameSettings.boxThickness * 2f, GameSettings.boxThickness, 1f);
 
         if (cam.aspect > (GameSettings.boxWidth + GameSettings.boxMargin * 2f) / (GameSettings.boxHeight + GameSettings.boxMargin * 2f))
             cam.orthographicSize = (GameSettings.boxHeight + GameSettings.boxMargin * 2f) / 2f;
@@ -147,32 +152,32 @@ public class TrackPlayer : MonoBehaviour
                 case "tap":
                     node.type = NodeType.Tap;
                     node.time = float.Parse(curLine[1]) * beatLength;
-                    node.spawnTime = node.time - GameSettings.boxHeight / GameSettings.noteSpeed;
                     node.edge = ToEdge(curLine[2]);
+                    node.position = Mathf.Clamp01(float.Parse(curLine[3]));
+                    node.spawnTime = node.time - NoteTravelTime(node.edge);
                     break;
                 case "hold":
                     node.type = NodeType.Hold;
                     node.time = float.Parse(curLine[1]) * beatLength;
-                    node.spawnTime = node.time - GameSettings.boxHeight / GameSettings.noteSpeed;
-                    node.edge = ToEdge(curLine[2]);
-                    node.hit = false;
-                    node.scored = false;
-                    node.length = float.Parse(curLine[3]) * beatLength;
+                    node.length = float.Parse(curLine[2]) * beatLength;
+                    node.edge = ToEdge(curLine[3]);
+                    node.position = Mathf.Clamp01(float.Parse(curLine[4]));
+                    node.spawnTime = node.time - NoteTravelTime(node.edge);
                     node.effectTime = GameSettings.holdEffectLength;
                     break;
                 case "touch":
                     node.type = NodeType.Touch;
                     node.time = float.Parse(curLine[1]) * beatLength;
-                    node.spawnTime = node.time - GameSettings.boxHeight / GameSettings.noteSpeed;
                     node.edge = ToEdge(curLine[2]);
-                    node.hit = false;
+                    node.position = Mathf.Clamp01(float.Parse(curLine[3]));
+                    node.spawnTime = node.time - NoteTravelTime(node.edge);
                     break;
                 case "double":
                     node.type = NodeType.Double;
                     node.time = float.Parse(curLine[1]) * beatLength;
-                    node.spawnTime = node.time - GameSettings.boxHeight / GameSettings.noteSpeed;
                     node.edge = ToEdge(curLine[2]);
-                    node.hit = false;
+                    node.position = Mathf.Clamp01(float.Parse(curLine[3]));
+                    node.spawnTime = node.time - NoteTravelTime(node.edge);
                     break;
                 default:
                     Debug.LogError("Unknown Type: " + curLine[0]);
@@ -199,25 +204,16 @@ public class TrackPlayer : MonoBehaviour
             switch (chart[spawnIdx].type)
             {
                 case NodeType.Tap:
-                    chart[spawnIdx].note = Instantiate(tap, location, Quaternion.identity, box);
-                    chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.tapWidth, GameSettings.tapHeight, 1f);
-                    AddNote(spawnIdx);
+                    SpawnNote(spawnIdx);
                     break;
                 case NodeType.Hold:
-                    location.y += GameSettings.noteSpeed * chart[spawnIdx].length / 2f;
-                    chart[spawnIdx].note = Instantiate(hold, location, Quaternion.identity, box);
-                    chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.tapWidth, GameSettings.tapHeight + GameSettings.noteSpeed * chart[spawnIdx].length, 1f);
-                    AddNote(spawnIdx);
+                    SpawnNote(spawnIdx);
                     break;
                 case NodeType.Touch:
-                    chart[spawnIdx].note = Instantiate(touch, location, Quaternion.identity, box);
-                    chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.touchWidth, GameSettings.touchHeight, 1f);
-                    AddNote(spawnIdx);
+                    SpawnNote(spawnIdx);
                     break;
                 case NodeType.Double:
-                    chart[spawnIdx].note = Instantiate(ddouble, location, Quaternion.identity, box);
-                    chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.doubleWidth, GameSettings.doubleHeight, 1f);
-                    AddNote(spawnIdx);
+                    SpawnNote(spawnIdx);
                     break;
                 default:
                     Debug.LogError("Unimplemented Type: " + chart[spawnIdx].type);
@@ -226,75 +222,185 @@ public class TrackPlayer : MonoBehaviour
             spawnIdx++;
         }
 
-        int cnt = 0;
+        int numPresses = 0;
         foreach (KeyControl key in Keyboard.current.allKeys)
-            if (key.wasPressedThisFrame) cnt++;
+            if (key.wasPressedThisFrame) numPresses++;
         bool pressed = Keyboard.current.anyKey.isPressed;
 
-        downNotes.Sort(sortNotes);
+        JudgeLane(ref downNotes, ref numPresses, pressed);
+        JudgeLane(ref upNotes, ref numPresses, pressed);
+        JudgeLane(ref leftNotes, ref numPresses, pressed);
+        JudgeLane(ref rightNotes, ref numPresses, pressed);
 
-        for (int i = 0; i < downNotes.Count; i++)
+    }
+
+    private Edge ToEdge(string s)
+    {
+        int idx = 0;
+        if (int.TryParse(s, out idx) && idx < 4) return (Edge)idx;
+        if (s.ToLower() == "up") return Edge.Up;
+        if (s.ToLower() == "down") return Edge.Down;
+        if (s.ToLower() == "left") return Edge.Left;
+        if (s.ToLower() == "right") return Edge.Right;
+        Debug.LogError("Unknown Edge: " + s);
+        return Edge.Up;
+    }
+
+    private float NoteTravelTime(Edge edge)
+    {
+        if (edge == Edge.Up || edge == Edge.Down) return GameSettings.boxHeight / GameSettings.noteSpeed;
+        else if (edge == Edge.Left || edge == Edge.Right) return GameSettings.boxWidth / GameSettings.noteSpeed;
+        else Debug.LogError("Unknown Edge: " + edge);
+        return 0f;
+    }
+
+    private void SpawnNote(int idx)
+    {
+        /*//STILL PLACEHOLDER RANDOMIZATION??? DO I NEED TO FIX IT???
+        float leftPos = box.position.x - GameSettings.boxWidth / 2f + GameSettings.tapWidth / 2f;
+        float rightPos = box.position.x + GameSettings.boxWidth / 2f - GameSettings.tapWidth / 2f;
+        int laneNum = 16;
+        int lane = Random.Range(0, laneNum);
+        float laneWidth = (rightPos - leftPos) / (laneNum - 1);
+        float xPos = laneWidth * lane + leftPos;
+        Vector3 position = new Vector3(
+            xPos,
+            box.position.y + GameSettings.boxHeight / 2,
+            box.position.z
+        );*/
+
+        Node note = chart[idx];
+        Transform edge = upLane;
+        float range = GameSettings.boxWidth;
+        float length = GameSettings.boxHeight;
+        switch (note.edge)
         {
-            Node note = chart[downNotes[i]];
+            case Edge.Up:
+                edge = upLane;
+                range = GameSettings.boxWidth;
+                length = GameSettings.boxHeight;
+                upNotes.Add(idx);
+                break;
+            case Edge.Down:
+                edge = downLane;
+                range = GameSettings.boxWidth;
+                length = GameSettings.boxHeight;
+                downNotes.Add(idx);
+                break;
+            case Edge.Left:
+                edge = leftLane;
+                range = GameSettings.boxHeight;
+                length = GameSettings.boxWidth;
+                leftNotes.Add(idx);
+                break;
+            case Edge.Right:
+                edge = rightLane;
+                range = GameSettings.boxHeight;
+                length = GameSettings.boxWidth;
+                rightNotes.Add(idx);
+                break;
+            default:
+                Debug.LogError("Unknown Edge: " + note.edge);
+                break;
+        }
+        switch (note.type)
+        {
+            case NodeType.Tap:
+                note.note = Instantiate(tap, edge);
+                note.note.transform.localPosition = new Vector3(
+                    Mathf.Lerp(-range / 2f + GameSettings.tapWidth / 2f, range / 2f - GameSettings.tapWidth / 2f, note.position),
+                    length,
+                    0f
+                );
+                note.note.transform.localScale = new Vector3(GameSettings.tapWidth, GameSettings.tapHeight, 1f);
+                break;
+            case NodeType.Hold:
+                note.note = Instantiate(hold, edge);
+                note.note.transform.localPosition = new Vector3(
+                    Mathf.Lerp(-range / 2f + GameSettings.holdWidth / 2f, range / 2f - GameSettings.holdWidth / 2f, note.position),
+                    length + GameSettings.noteSpeed * note.length / 2f,
+                    0f
+                );
+                note.note.transform.localScale = new Vector3(GameSettings.holdWidth, GameSettings.holdHeight + GameSettings.noteSpeed * note.length, 1f);
+                break;
+            case NodeType.Touch:
+                note.note = Instantiate(touch, edge);
+                note.note.transform.localPosition = new Vector3(
+                    Mathf.Lerp(-range / 2f + GameSettings.touchWidth / 2f, range / 2f - GameSettings.touchWidth / 2f, note.position),
+                    length,
+                    0f
+                );
+                note.note.transform.localScale = new Vector3(GameSettings.touchWidth, GameSettings.touchHeight, 1f);
+                break;
+            case NodeType.Double:
+                note.note = Instantiate(ddouble, edge);
+                note.note.transform.localPosition = new Vector3(
+                    Mathf.Lerp(-range / 2f + GameSettings.doubleWidth / 2f, range / 2f - GameSettings.doubleWidth / 2f, note.position),
+                    length,
+                    0f
+                );
+                note.note.transform.localScale = new Vector3(GameSettings.doubleWidth, GameSettings.doubleHeight, 1f);
+                break;
+            default:
+                Debug.LogError("Unimplemented Type: " + note.type);
+                break;
+        }
+    }
+
+    private void JudgeLane(ref List<int> lane, ref int numPresses, bool pressed)
+    {
+        lane.Sort(sortNotes);
+
+        for (int i = 0; i < lane.Count; i++)
+        {
+            Node note = chart[lane[i]];
 
             Vector3 notePos = note.note.transform.localPosition;
-            notePos.y = -GameSettings.boxHeight / 2f + GameSettings.noteSpeed * (note.time - (float)ChartTime);
+            notePos.y = GameSettings.noteSpeed * (note.time - (float)ChartTime);
             if (note.type == NodeType.Hold) notePos.y += GameSettings.noteSpeed * note.length / 2f;
             note.note.transform.localPosition = notePos;
 
             switch (note.type)
             {
                 case NodeType.Tap:
-                    if (cnt > 0)
+                    if (numPresses > 0 && Mathf.Abs((float)ChartTime - note.time) < GameSettings.perfectRange)
                     {
-                        if (Mathf.Abs((float)ChartTime - note.time) < GameSettings.perfectRange)
-                        {
-                            ScoreNote(Judge.Perfect);
-                            PlayNoteEffect(Judge.Perfect, note.note.transform.position);
-                            RemoveNote(i);
-                            i--; cnt--;
-                        }
-                        else if (Mathf.Abs((float)ChartTime - note.time) < GameSettings.goodRange)
-                        {
-                            ScoreNote(Judge.Good);
-                            PlayNoteEffect(Judge.Good, note.note.transform.position);
-                            RemoveNote(i);
-                            i--; cnt--;
-                        }
-                        else if (Mathf.Abs((float)ChartTime - note.time) < GameSettings.badRange)
-                        {
-                            ScoreNote(Judge.Bad);
-                            PlayNoteEffect(Judge.Bad, note.note.transform.position);
-                            RemoveNote(i);
-                            i--; cnt--;
-                        }
-                        else if (ChartTime > note.time + GameSettings.goodRange)
-                        {
-                            ScoreNote(Judge.Bad);
-                            PlayNoteEffect(Judge.Bad, note.note.transform.position);
-                            RemoveNote(i);
-                            i--;
-                        }
+                        ScoreNote(Judge.Perfect);
+                        PlayNoteEffect(Judge.Perfect, note.note.transform.position);
+                        RemoveNote(ref lane, ref i);
+                        numPresses--;
+                    }
+                    else if (numPresses > 0 && Mathf.Abs((float)ChartTime - note.time) < GameSettings.goodRange)
+                    {
+                        ScoreNote(Judge.Good);
+                        PlayNoteEffect(Judge.Good, note.note.transform.position);
+                        RemoveNote(ref lane, ref i);
+                        numPresses--;
+                    }
+                    else if (numPresses > 0 && Mathf.Abs((float)ChartTime - note.time) < GameSettings.badRange)
+                    {
+                        ScoreNote(Judge.Bad);
+                        PlayNoteEffect(Judge.Bad, note.note.transform.position);
+                        RemoveNote(ref lane, ref i);
+                        numPresses--;
                     }
                     else if (ChartTime > note.time + GameSettings.goodRange)
                     {
                         ScoreNote(Judge.Bad);
                         PlayNoteEffect(Judge.Bad, note.note.transform.position);
-                        RemoveNote(i);
-                        i--;
+                        RemoveNote(ref lane, ref i);
                     }
                     break;
 
                 case NodeType.Hold:
-                    Vector3 effectPos = new Vector3(note.note.transform.position.x, down.position.y, 0f);
+                    Vector3 effectPos = note.note.transform.parent.TransformPoint(new Vector3(note.note.transform.localPosition.x, 0f, 0f));
                     if (note.hit)
                     {
                         if (ChartTime > note.time + note.length - GameSettings.holdTail)
                         {
                             if (ChartTime > note.time + note.length && note.scored)
                             {
-                                RemoveNote(i);
-                                i--;
+                                RemoveNote(ref lane, ref i);
                             }
                             else if (!note.scored)
                             {
@@ -333,8 +439,8 @@ public class TrackPlayer : MonoBehaviour
                         {
                             ScoreNote(Judge.Bad);
                             PlayNoteEffect(Judge.Bad, effectPos);
-                            RemoveNote(i);
-                            i--;
+                            RemoveNote(ref lane, ref i);
+
                         }
                         else if (note.effectTime < 0f)
                         {
@@ -351,26 +457,25 @@ public class TrackPlayer : MonoBehaviour
                     }
                     else
                     {
-                        if (ChartTime > note.time + GameSettings.goodRange)
-                        {
-                            ScoreNote(Judge.Bad);
-                            PlayNoteEffect(Judge.Bad, effectPos);
-                            RemoveNote(i);
-                            i--;
-                        }
-                        else if (cnt > 0 && Mathf.Abs((float)ChartTime - note.time) < GameSettings.perfectRange)
+                        if (numPresses > 0 && Mathf.Abs((float)ChartTime - note.time) < GameSettings.perfectRange)
                         {
                             PlayNoteEffect(Judge.Perfect, effectPos);
                             note.hit = true;
                             note.judge = Judge.Perfect;
-                            cnt--;
+                            numPresses--;
                         }
-                        else if (cnt > 0 && Mathf.Abs((float)ChartTime - note.time) < GameSettings.goodRange)
+                        else if (numPresses > 0 && Mathf.Abs((float)ChartTime - note.time) < GameSettings.goodRange)
                         {
                             PlayNoteEffect(Judge.Good, effectPos);
                             note.hit = true;
                             note.judge = Judge.Good;
-                            cnt--;
+                            numPresses--;
+                        }
+                        else if (ChartTime > note.time + GameSettings.goodRange)
+                        {
+                            ScoreNote(Judge.Bad);
+                            PlayNoteEffect(Judge.Bad, effectPos);
+                            RemoveNote(ref lane, ref i);
                         }
                     }
                     break;
@@ -380,15 +485,15 @@ public class TrackPlayer : MonoBehaviour
                     {
                         ScoreNote(Judge.Perfect);
                         PlayNoteEffect(Judge.Perfect, note.note.transform.position);
-                        RemoveNote(i);
-                        i--;
+                        RemoveNote(ref lane, ref i);
+
                     }
                     else if (!note.hit && ChartTime > note.time + GameSettings.perfectRange)
                     {
                         ScoreNote(Judge.Bad);
                         PlayNoteEffect(Judge.Bad, note.note.transform.position);
-                        RemoveNote(i);
-                        i--;
+                        RemoveNote(ref lane, ref i);
+
                     }
                     else if (!note.hit && Mathf.Abs((float)ChartTime - note.time) < GameSettings.perfectRange && pressed)
                     {
@@ -396,7 +501,7 @@ public class TrackPlayer : MonoBehaviour
                     }
                     break;
                 case NodeType.Double:
-                    if (cnt > 0)
+                    if (numPresses > 0)
                     {
                         if (Mathf.Abs((float)ChartTime - note.time) < GameSettings.perfectRange)
                         {
@@ -404,21 +509,21 @@ public class TrackPlayer : MonoBehaviour
                             {
                                 ScoreNote(note.judge);
                                 PlayNoteEffect(note.judge, note.note.transform.position);
-                                RemoveNote(i);
-                                i--; cnt--;
+                                RemoveNote(ref lane, ref i);
+                                numPresses--;
                             }
-                            else if (cnt > 1)
+                            else if (numPresses > 1)
                             {
                                 ScoreNote(Judge.Perfect);
                                 PlayNoteEffect(Judge.Perfect, note.note.transform.position);
-                                RemoveNote(i);
-                                i--; cnt-=2;
+                                RemoveNote(ref lane, ref i);
+                                numPresses -= 2;
                             }
                             else
                             {
                                 note.hit = true;
                                 note.judge = Judge.Perfect;
-                                cnt--;
+                                numPresses--;
                             }
                         }
                         else if (Mathf.Abs((float)ChartTime - note.time) < GameSettings.goodRange)
@@ -428,21 +533,21 @@ public class TrackPlayer : MonoBehaviour
                                 Judge judge = note.judge == Judge.Bad ? Judge.Bad : Judge.Good;
                                 ScoreNote(judge);
                                 PlayNoteEffect(judge, note.note.transform.position);
-                                RemoveNote(i);
-                                i--; cnt--;
+                                RemoveNote(ref lane, ref i);
+                                numPresses--;
                             }
-                            else if (cnt > 1)
+                            else if (numPresses > 1)
                             {
                                 ScoreNote(Judge.Good);
                                 PlayNoteEffect(Judge.Good, note.note.transform.position);
-                                RemoveNote(i);
-                                i--; cnt -= 2;
+                                RemoveNote(ref lane, ref i);
+                                numPresses -= 2;
                             }
                             else
                             {
                                 note.hit = true;
                                 note.judge = Judge.Good;
-                                cnt--;
+                                numPresses--;
                             }
                         }
                         else if (Mathf.Abs((float)ChartTime - note.time) < GameSettings.badRange)
@@ -451,120 +556,43 @@ public class TrackPlayer : MonoBehaviour
                             {
                                 ScoreNote(Judge.Bad);
                                 PlayNoteEffect(Judge.Bad, note.note.transform.position);
-                                RemoveNote(i);
-                                i--; cnt--;
+                                RemoveNote(ref lane, ref i);
+                                numPresses--;
                             }
-                            else if (cnt > 1)
+                            else if (numPresses > 1)
                             {
                                 ScoreNote(Judge.Bad);
                                 PlayNoteEffect(Judge.Bad, note.note.transform.position);
-                                RemoveNote(i);
-                                i--; cnt -= 2;
+                                RemoveNote(ref lane, ref i);
+                                numPresses -= 2;
                             }
                             else
                             {
                                 note.hit = true;
                                 note.judge = Judge.Bad;
-                                cnt--;
+                                numPresses--;
                             }
                         }
                         else if (ChartTime > note.time + GameSettings.goodRange)
                         {
                             ScoreNote(Judge.Bad);
                             PlayNoteEffect(Judge.Bad, note.note.transform.position);
-                            RemoveNote(i);
-                            i--;
+                            RemoveNote(ref lane, ref i);
+
                         }
                     }
                     else if (ChartTime > note.time + GameSettings.goodRange)
                     {
                         ScoreNote(Judge.Bad);
                         PlayNoteEffect(Judge.Bad, note.note.transform.position);
-                        RemoveNote(i);
-                        i--;
+                        RemoveNote(ref lane, ref i);
+
                     }
                     break;
                 default:
                     Debug.LogError("Unimplemented Type: " + chart[downNotes[i]].type);
                     break;
             }
-        }
-    }
-
-    private Edge ToEdge(string s)
-    {
-        int idx = 0;
-        if (int.TryParse(s, out idx) && idx < 4) return (Edge)idx;
-        if (s.ToLower() == "up") return Edge.Up;
-        if (s.ToLower() == "down") return Edge.Down;
-        if (s.ToLower() == "left") return Edge.Left;
-        if (s.ToLower() == "right") return Edge.Right;
-        Debug.LogError("Unknown Edge: " + s);
-        return Edge.Up;
-    }
-
-    private void AddNote(int idx)
-    {
-        //STILL PLACEHOLDER RANDOMIZATION??? DO I NEED TO FIX IT???
-        float leftPos = box.position.x - GameSettings.boxWidth / 2f + GameSettings.tapWidth / 2f;
-        float rightPos = box.position.x + GameSettings.boxWidth / 2f - GameSettings.tapWidth / 2f;
-        int laneNum = 16;
-        int lane = Random.Range(0, laneNum);
-        float laneWidth = (rightPos - leftPos) / (laneNum - 1);
-        float xPos = laneWidth * lane + leftPos;
-        Vector3 position = new Vector3(
-            xPos,
-            box.position.y + GameSettings.boxHeight / 2,
-            box.position.z
-        );
-
-        Transform edge = up;
-
-        switch (chart[idx].edge)
-        {
-            case Edge.Up:
-                edge = up;
-                upNotes.Add(idx);
-                break;
-            case Edge.Down:
-                edge = down;
-                downNotes.Add(idx);
-                break;
-            case Edge.Left:
-                edge = left;
-                leftNotes.Add(idx);
-                break;
-            case Edge.Right:
-                edge = right;
-                rightNotes.Add(idx);
-                break;
-            default:
-                Debug.LogError("Unknown Edge: " + chart[idx].edge);
-                break;
-        }
-
-        switch (chart[idx].type)
-        {
-            case NodeType.Tap:
-                chart[spawnIdx].note = Instantiate(tap, position, Quaternion.identity, edge);
-                chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.tapWidth, GameSettings.tapHeight, 1f);
-                break;
-            case NodeType.Hold:
-                position.y += GameSettings.noteSpeed * chart[spawnIdx].length / 2f;
-                chart[spawnIdx].note = Instantiate(hold, position, Quaternion.identity, edge);
-                chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.tapWidth, GameSettings.tapHeight + GameSettings.noteSpeed * chart[spawnIdx].length, 1f);
-                break;
-            case NodeType.Touch:
-                chart[spawnIdx].note = Instantiate(touch, position, Quaternion.identity, edge);
-                chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.touchWidth, GameSettings.touchHeight, 1f);
-                break;
-            case NodeType.Double:
-                chart[spawnIdx].note = Instantiate(ddouble, position, Quaternion.identity, edge);
-                chart[spawnIdx].note.transform.localScale = new Vector3(GameSettings.doubleWidth, GameSettings.doubleHeight, 1f);
-                break;
-            default:
-                Debug.LogError("Unimplemented Type: " + chart[spawnIdx].type);
-                break;
         }
     }
 
@@ -592,10 +620,11 @@ public class TrackPlayer : MonoBehaviour
         comboText.text = combo.ToString() + " combo";
     }
 
-    private void RemoveNote(int idx)
+    private void RemoveNote(ref List<int> lane, ref int idx)
     {
-        GameObject note = chart[downNotes[idx]].note;
-        downNotes.RemoveAt(idx);
+        GameObject note = chart[lane[idx]].note;
+        lane.RemoveAt(idx);
+        idx--;
         Destroy(note);
     }
 

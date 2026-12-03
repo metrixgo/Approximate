@@ -166,7 +166,7 @@ GameObject:
   - component: {fileID: 313052395}
   - component: {fileID: 313052394}
   m_Layer: 0
-  m_Name: Up
+  m_Name: UpLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -549,7 +549,7 @@ GameObject:
   - component: {fileID: 978995903}
   - component: {fileID: 978995902}
   m_Layer: 0
-  m_Name: Down
+  m_Name: DownLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -856,7 +856,7 @@ GameObject:
   - component: {fileID: 1264445256}
   - component: {fileID: 1264445255}
   m_Layer: 0
-  m_Name: Right
+  m_Name: RightLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1078,13 +1078,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90a1068e49727d24cadd72eceadbf74d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrackPlayer
-  track: {fileID: 11400000, guid: 645268dc54fef734eab729871e9ebf39, type: 2}
+  track: {fileID: 11400000, guid: 3e7952cd4712b7a4c836eff3a622ed13, type: 2}
   box: {fileID: 113082860}
   boxMask: {fileID: 844960479}
-  up: {fileID: 313052395}
-  down: {fileID: 978995903}
-  left: {fileID: 1859368501}
-  right: {fileID: 1264445256}
+  upLane: {fileID: 619955177}
+  downLane: {fileID: 1802549297}
+  leftLane: {fileID: 500845648}
+  rightLane: {fileID: 1724998641}
+  upLine: {fileID: 313052395}
+  downLine: {fileID: 978995903}
+  leftLine: {fileID: 1859368501}
+  rightLine: {fileID: 1264445256}
   cam: {fileID: 519420031}
   scoreText: {fileID: 1779469718}
   comboText: {fileID: 1117889610}
@@ -1305,7 +1309,7 @@ GameObject:
   - component: {fileID: 1859368501}
   - component: {fileID: 1859368500}
   m_Layer: 0
-  m_Name: Left
+  m_Name: LeftLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

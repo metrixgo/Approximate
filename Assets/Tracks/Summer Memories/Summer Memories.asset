@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a821e5f11ec44941a1c46a0d70b8cb3, type: 3}
-  m_Name: +ERABY+E CONNEC+10N
+  m_Name: Summer Memories
   m_EditorClassIdentifier: Assembly-CSharp::Track
   title: 
   author: 
   thumbnail: {fileID: 0}
-  clip: {fileID: 8300000, guid: bd11b453ffa7db24ebd9dbb07e670410, type: 3}
-  bpm: 230
-  clipOffset: 0.147544
-  chartOffset: 0
-  chart: {fileID: 4900000, guid: 1ac0e2212e27e14448658c734a2169fe, type: 3}
+  clip: {fileID: 8300000, guid: 7fa6746dc73747144b4cabae5cbd8897, type: 3}
+  bpm: 140
+  clipOffset: 2
+  chartOffset: 0.230797
+  chart: {fileID: 4900000, guid: 2d8bdf2e92723ff49b318014481e41f2, type: 3}
