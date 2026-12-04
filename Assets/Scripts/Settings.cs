@@ -7,8 +7,8 @@ public static class Settings
     public static float effectsVolume = 0f;
 
     //Layout
-    public static float boxWidth = 12f;
-    public static float boxHeight = 8f;
+    public static float boxWidth = 16f;
+    public static float boxHeight = 9f;
     public static float boxThickness = 0.1f;
     public static float boxMargin = 1.5f;
 
@@ -37,6 +37,6 @@ public static class Settings
     public static Color moveHighlightColor = Color.white;
     public static Color moveColor = new Color(0f, 0.9f, 0.5f, 1f);
     public static float moveFadeOutTime = 0.1f;
-    public static float camSpeed = 2f;
+    public static float camSpeed = 3f;
     public static float camSnapSpeed = 0.5f;
 }
