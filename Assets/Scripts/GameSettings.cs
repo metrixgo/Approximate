@@ -1,5 +1,11 @@
+using UnityEngine;
+
 public static class GameSettings
 {
+    //Settings
+    public static float musicVolume = 1f;
+    public static float effectsVolume = 0f;
+
     //Layout
     public static float boxWidth = 12f;
     public static float boxHeight = 8f;
@@ -22,6 +28,12 @@ public static class GameSettings
     public static float goodRange = 0.12f;
     public static float badRange = 0.18f;
 
-    //Effects
+    //MoveBox
     public static float moveHeight = 0.6f;
+    public static float moveFadeInTime = 0.7f;
+    public static Color moveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.8f);
+    public static float moveHighlightTime = 0.1f;
+    public static Color moveHighlightColor = Color.white;
+    public static Color moveColor = new Color(0f, 0.9f, 0.5f, 1f);
+    public static float moveFadeOutTime = 0.1f;
 }
