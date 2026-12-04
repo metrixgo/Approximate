@@ -77,6 +77,8 @@ public class TrackPlayer : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI comboText;
+    [SerializeField] private TextMeshProUGUI titleText;
+    [SerializeField] private TextMeshProUGUI levelText;
     private int score = 0;
     private int combo = 0;
 
@@ -129,7 +131,8 @@ public class TrackPlayer : MonoBehaviour
         else
             cam.orthographicSize = (Settings.boxWidth + Settings.boxMargin * 2f) / cam.aspect / 2f;
 
-        scoreText.text = score.ToString();
+        titleText.text = track.title;
+        levelText.text = track.level;
 
         startTime = AudioSettings.dspTime + track.clipOffset;
         beatLength = 60f / track.bpm;
@@ -242,7 +245,6 @@ public class TrackPlayer : MonoBehaviour
                 node.time = float.Parse(curLine[1]) * beatLength;
                 node.edge = ToEdge(curLine[2]);
                 node.length = float.Parse(curLine[3]) * beatLength;
-                node.speed = float.Parse(curLine[4]);
                 node.spawnTime = node.time - Settings.moveFadeInTime;
                 break;
             case "backgroundcolor":
@@ -666,11 +668,13 @@ public class TrackPlayer : MonoBehaviour
 
     private void HandleMoves()
     {
+        Vector3 direction = Vector3.zero;
+
         for (int i = 0; i < curMoves.Count; i++)
         {
             Node move = curMoves[i];
 
-            Vector3 direction = move.edge switch
+            Vector3 edge = move.edge switch
             {
                 Edge.Up => Vector3.up,
                 Edge.Down => Vector3.down,
@@ -685,8 +689,11 @@ public class TrackPlayer : MonoBehaviour
             clearFadeIn.a = 0f;
             clearFadeOut.a = 0f;
 
-            if (difference > 0f && difference < move.length)
-                box.Translate(direction * move.speed * Time.deltaTime);
+            float strength = 1f;
+            if (difference < 0f) strength = 1f + difference / Settings.moveFadeInTime;
+            else if (difference > move.length) strength = (difference - move.length) / Settings.moveFadeOutTime;
+
+            direction += edge * Settings.moveSpeed * strength;
 
             if (difference > move.length + Settings.moveFadeOutTime)
                 RemoveNode(ref curMoves, ref i);
@@ -701,17 +708,18 @@ public class TrackPlayer : MonoBehaviour
         }
 
         if (Keyboard.current.upArrowKey.isPressed)
-            box.Translate(Vector3.down * Settings.camSpeed * Time.deltaTime);
+            direction += Vector3.down * Settings.moveSpeed;
         if (Keyboard.current.downArrowKey.isPressed)
-            box.Translate(Vector3.up * Settings.camSpeed * Time.deltaTime);
+            direction += Vector3.up * Settings.moveSpeed;
         if (Keyboard.current.leftArrowKey.isPressed)
-            box.Translate(Vector3.right * Settings.camSpeed * Time.deltaTime);
+            direction += Vector3.right * Settings.moveSpeed;
         if (Keyboard.current.rightArrowKey.isPressed)
-            box.Translate(Vector3.left * Settings.camSpeed * Time.deltaTime);
+            direction += Vector3.left * Settings.moveSpeed;
 
-        Vector3 distance = (cam.transform.position - box.position).normalized;
+        Vector3 distance = -box.position.normalized;
         distance.z = 0f;
-        box.Translate(distance * Settings.camSnapSpeed * Time.deltaTime);
+        direction += distance * Settings.camSnapSpeed;
+        box.Translate(direction * Time.deltaTime);
     }
 
     private void HandleEffects()

@@ -5,6 +5,7 @@ public class Track : ScriptableObject
 {
     [Header("Info")]
     public string title;
+    public string level;
     public string author;
     public Sprite thumbnail;
 
