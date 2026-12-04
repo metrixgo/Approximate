@@ -54,10 +54,8 @@ public class Node
 
 public class TrackPlayer : MonoBehaviour
 {
-    public static TrackPlayer TP;
-
     [Header("Track")]
-    [SerializeField] private Track track;
+    public static Track track;
 
     [Header("Box")]
     [SerializeField] private Transform box;
@@ -114,8 +112,6 @@ public class TrackPlayer : MonoBehaviour
 
     private void Awake()
     {
-        TP = this;
-
         boxMask.localScale = new Vector3(Settings.boxWidth, Settings.boxHeight, 1f);
         upLane.position = new Vector3(0f, Settings.boxHeight / 2f + Settings.boxThickness / 2f, 0f);
         upLine.transform.localScale = new Vector3(Settings.boxWidth + Settings.boxThickness * 2f, Settings.boxThickness, 1f);

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a821e5f11ec44941a1c46a0d70b8cb3, type: 3}
+  m_Name: Glitch Waltz
+  m_EditorClassIdentifier: Assembly-CSharp::Track
+  title: Glitch Waltz
+  level: NM Lv.1
+  author: "\u5C3A\u6625"
+  thumbnail: {fileID: 5047846735950796342, guid: 7a3cd38afaabcaa49ad699d29fdc9b62, type: 3}
+  clip: {fileID: 8300000, guid: 7165f674a8aef1a4986cabf5f76ca986, type: 3}
+  bpm: 150
+  clipOffset: 2
+  chartOffset: 0.34746
+  chart: {fileID: 4900000, guid: 8c186da2085f6af4ba9147ec9100c4de, type: 3}

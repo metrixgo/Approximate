@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SelectSongs.unity
+    path: Assets/Scenes/SelectScene.unity
     guid: 35fb9e4e02dcf334bb1e7762fbb0c1d3
   - enabled: 1
     path: Assets/Scenes/PlayScene.unity

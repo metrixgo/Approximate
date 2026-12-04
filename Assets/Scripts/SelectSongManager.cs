@@ -1,5 +1,7 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SelectSongManager : MonoBehaviour
@@ -16,6 +18,32 @@ public class SelectSongManager : MonoBehaviour
     public Image thumbnail;
 
     private void Awake()
+    {
+        SetTrack(idx);
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current.upArrowKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
+        {
+            if (idx == 0) idx = tracks.Length - 1;
+            else idx--;
+            SetTrack(idx);
+        }
+        if (Keyboard.current.downArrowKey.wasPressedThisFrame || Keyboard.current.sKey.wasPressedThisFrame)
+        {
+            if (idx == tracks.Length - 1) idx = 0;
+            else idx++;
+            SetTrack(idx);
+        }
+        if (Keyboard.current.enterKey.wasPressedThisFrame)
+        {
+            TrackPlayer.track = curTrack;
+            SceneManager.LoadScene("PlayScene");
+        }
+    }
+
+    private void SetTrack(int idx)
     {
         curTrack = tracks[idx];
         title.text = curTrack.title;
