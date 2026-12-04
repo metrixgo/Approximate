@@ -30,8 +30,8 @@ public static class Settings
 
     //MoveBox
     public static float moveHeight = 0.6f;
-    public static float moveFadeInTime = 1f;
-    public static Color moveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.8f);
+    public static float moveFadeInTime = 2f;
+    public static Color moveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.6f);
     public static float moveHighlightTime = 0.2f;
     public static Color moveHighlightColor = Color.white;
     public static Color moveColor = new Color(0f, 0.9f, 0.5f, 1f);

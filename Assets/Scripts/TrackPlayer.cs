@@ -185,6 +185,7 @@ public class TrackPlayer : MonoBehaviour
 
         JudgeNotes();
         HandleMoves();
+        HandleCamera();
     }
 
     private Node ParseNode(string line)
@@ -677,8 +678,13 @@ public class TrackPlayer : MonoBehaviour
             else if (difference > 0f)
                 move.sprite.color = Color.Lerp(Settings.moveHighlightColor, Settings.moveColor, difference / Settings.moveHighlightTime);
             else
-                move.sprite.color = Color.Lerp(clearFadeIn, Settings.moveFadeInColor, difference / Settings.moveFadeInTime);
+                move.sprite.color = Color.Lerp(clearFadeIn, Settings.moveFadeInColor, 1f + difference / Settings.moveFadeInTime);
         }
+    }
+
+    private void HandleCamera()
+    {
+        
     }
 
     private void ScoreNote(Judge judge)
