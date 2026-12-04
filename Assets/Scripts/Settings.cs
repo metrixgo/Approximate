@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public static class GameSettings
+public static class Settings
 {
     //Settings
     public static float musicVolume = 1f;
@@ -10,7 +10,7 @@ public static class GameSettings
     public static float boxWidth = 12f;
     public static float boxHeight = 8f;
     public static float boxThickness = 0.1f;
-    public static float boxMargin = 1f;
+    public static float boxMargin = 1.5f;
 
     //Notes
     public static float tapWidth = 2f;
@@ -30,9 +30,9 @@ public static class GameSettings
 
     //MoveBox
     public static float moveHeight = 0.6f;
-    public static float moveFadeInTime = 0.7f;
+    public static float moveFadeInTime = 1f;
     public static Color moveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.8f);
-    public static float moveHighlightTime = 0.1f;
+    public static float moveHighlightTime = 0.2f;
     public static Color moveHighlightColor = Color.white;
     public static Color moveColor = new Color(0f, 0.9f, 0.5f, 1f);
     public static float moveFadeOutTime = 0.1f;
