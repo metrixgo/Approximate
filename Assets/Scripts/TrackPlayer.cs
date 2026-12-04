@@ -1,10 +1,8 @@
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
-using UnityEngine.UIElements;
 
 public enum NodeType
 {
@@ -13,6 +11,7 @@ public enum NodeType
     Touch,
     Double,
     Move,
+    BackgroundColor,
 }
 
 public enum Judge
@@ -48,6 +47,9 @@ public class Node
     public Judge judge;
 
     public float speed;
+
+    public Color startColor;
+    public Color endColor;
 }
 
 public class TrackPlayer : MonoBehaviour
@@ -104,6 +106,7 @@ public class TrackPlayer : MonoBehaviour
     private List<Node> chart = new List<Node>();
     private List<Node> curNotes = new List<Node>();
     private List<Node> curMoves = new List<Node>();
+    private List<Node> curEffects = new List<Node>();
     private System.Comparison<Node> sortNotes;
     private int spawnIdx = 0;
 
@@ -176,6 +179,9 @@ public class TrackPlayer : MonoBehaviour
                 case NodeType.Move:
                     SpawnMove(spawnIdx);
                     break;
+                case NodeType.BackgroundColor:
+                    SpawnEffect(spawnIdx);
+                    break;
                 default:
                     Debug.LogError("Unimplemented Type: " + chart[spawnIdx].type);
                     break;
@@ -185,7 +191,7 @@ public class TrackPlayer : MonoBehaviour
 
         JudgeNotes();
         HandleMoves();
-        HandleCamera();
+        HandleEffects();
     }
 
     private Node ParseNode(string line)
@@ -238,6 +244,14 @@ public class TrackPlayer : MonoBehaviour
                 node.length = float.Parse(curLine[3]) * beatLength;
                 node.speed = float.Parse(curLine[4]);
                 node.spawnTime = node.time - Settings.moveFadeInTime;
+                break;
+            case "backgroundcolor":
+                node.type = NodeType.BackgroundColor;
+                node.time = float.Parse(curLine[1]) * beatLength;
+                node.length = float.Parse(curLine[2]) * beatLength;
+                ColorUtility.TryParseHtmlString(curLine[3], out node.startColor);
+                ColorUtility.TryParseHtmlString(curLine[4], out node.endColor);
+                node.spawnTime = node.time - node.length;
                 break;
             default:
                 Debug.LogError("Unknown Type: " + curLine[0]);
@@ -380,6 +394,11 @@ public class TrackPlayer : MonoBehaviour
         note.note.transform.localScale = new Vector3(range + Settings.boxThickness * 2f, Settings.moveHeight, 1f);
         note.sprite = note.note.GetComponent<SpriteRenderer>();
         curMoves.Add(note);
+    }
+
+    private void SpawnEffect(int idx)
+    {
+        curEffects.Add(chart[idx]);
     }
 
     private void JudgeNotes()
@@ -680,11 +699,40 @@ public class TrackPlayer : MonoBehaviour
             else
                 move.sprite.color = Color.Lerp(clearFadeIn, Settings.moveFadeInColor, 1f + difference / Settings.moveFadeInTime);
         }
+
+        if (Keyboard.current.upArrowKey.isPressed)
+            box.Translate(Vector3.down * Settings.camSpeed * Time.deltaTime);
+        if (Keyboard.current.downArrowKey.isPressed)
+            box.Translate(Vector3.up * Settings.camSpeed * Time.deltaTime);
+        if (Keyboard.current.leftArrowKey.isPressed)
+            box.Translate(Vector3.right * Settings.camSpeed * Time.deltaTime);
+        if (Keyboard.current.rightArrowKey.isPressed)
+            box.Translate(Vector3.left * Settings.camSpeed * Time.deltaTime);
+
+        Vector3 distance = (cam.transform.position - box.position).normalized;
+        distance.z = 0f;
+        box.Translate(distance * Settings.camSnapSpeed * Time.deltaTime);
     }
 
-    private void HandleCamera()
+    private void HandleEffects()
     {
-        
+        for (int i = 0; i < curEffects.Count; i++)
+        {
+            Node effect = curEffects[i];
+            float difference = (float)ChartTime - effect.time;
+
+            switch (effect.type)
+            {
+                case NodeType.BackgroundColor:
+                    if (difference > 0f)
+                        RemoveNode(ref curEffects, ref i);
+                    else cam.backgroundColor = Color.Lerp(effect.startColor, effect.endColor, 1f + difference / effect.length);
+                    break;
+                default:
+                    Debug.LogError("Unimplemented Effect: " + effect.type);
+                    break;
+            }
+        }
     }
 
     private void ScoreNote(Judge judge)

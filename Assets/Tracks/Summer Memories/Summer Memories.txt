@@ -630,4 +630,5 @@ touch;353.5;down;0.5
 touch;354.25;down;0.5
 touch;355;down;0.5
 
-move;1;down;10;1
+move;1;down;10;1.5
+backgroundcolor;10;10;black;blue

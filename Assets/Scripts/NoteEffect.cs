@@ -5,7 +5,7 @@ public class NoteEffect : MonoBehaviour
     private SpriteRenderer sr;
 
     private float t = 0f;
-    private float l = 0.2f;
+    private float l = Settings.noteEffectLength;
     private Color effectColor = Color.white;
     private Color finalColor = Color.clear;
 
