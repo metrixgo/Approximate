@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class Result
 {
     public int score;
+    public float accuracy;
     public int maxCombo;
     public int numNotes;
     public int perfect;
@@ -35,6 +36,10 @@ public class ResultManager : MonoBehaviour
 
     private void Awake()
     {
+        title.text = track.title;
+        level.text = track.level;
+        thumbnail.sprite = track.thumbnail;
+
         if (result.score == Settings.maxScore) rank.text = "¡Ö";
         else if (result.score >= Settings.chiScore) rank.text = "¦Ö";
         else if (result.score >= Settings.alphaScore) rank.text = "¦Á";
@@ -44,9 +49,7 @@ public class ResultManager : MonoBehaviour
         else rank.text = "¦Å";
 
         score.text = result.score.ToString("D7");
-
-        float acc = (result.perfect + result.good * Settings.goodMultiplier) / result.numNotes * 100f;
-        accuracy.text = acc.ToString("F2") + "%";
+        accuracy.text = (result.accuracy * 100f).ToString("F2") + "%";
 
         perfect.text = "Perfect: " + result.perfect.ToString();
         good.text = "Good: " + result.good.ToString();

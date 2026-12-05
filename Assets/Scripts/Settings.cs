@@ -5,7 +5,7 @@ public static class Settings
     //Audio
     public static float musicVolume = 1f;
     public static float effectsVolume = 0f;
-    public static float offset = 0.18f;
+    public static float offset = 0.15f;
 
     //Layout
     public static float boxWidth = 16f;
@@ -50,4 +50,5 @@ public static class Settings
     public static int betaScore = 920000;
     public static int gammaScore = 880000;
     public static int deltaScore = 820000;
+    public static int comboScore = 60000;
 }

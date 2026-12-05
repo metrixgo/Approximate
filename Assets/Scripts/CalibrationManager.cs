@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class CalibrationManager : MonoBehaviour
 {
@@ -15,7 +16,7 @@ public class CalibrationManager : MonoBehaviour
     private float beatLength = 60f / 90f;
     private float length;
 
-    private Transform[] notes;
+    private Node[] notes;
 
     private void Awake()
     {
@@ -26,19 +27,22 @@ public class CalibrationManager : MonoBehaviour
         length = cam.aspect * cam.orthographicSize;
     }
 
-    private void Update()
+    private void Update()//TBD
     {
         if (t > beatLength)
         {
             t -= beatLength;
             beatCnt = (beatCnt + 1) % 4;
-            if (beatCnt == 0)
-            {
-                ad.Play();
-                t2 -= beatLength * 4f;
-            }
+            if (beatCnt == 0) ad.Play();
         }
-        //TBD
+
+        foreach(Node note in notes)
+        {
+            Vector3 pos = note.note.transform.position;
+            float difference = t2 - note.time;
+            pos.y = Settings.noteSpeed * -difference;
+            note.note.transform.position = pos;
+        }
 
         t += Time.deltaTime;
         t2 += Time.deltaTime;

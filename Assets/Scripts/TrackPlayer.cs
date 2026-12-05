@@ -78,9 +78,7 @@ public class TrackPlayer : MonoBehaviour
     [SerializeField] private TextMeshProUGUI comboText;
     [SerializeField] private TextMeshProUGUI titleText;
     [SerializeField] private TextMeshProUGUI levelText;
-    private float score = 0;
-    private int combo = 0;
-
+    
     [Header("AudioSources")]
     [SerializeField] private AudioSource music;
     [SerializeField] private AudioSource effects;
@@ -110,6 +108,9 @@ public class TrackPlayer : MonoBehaviour
     private List<Node> curEffects = new List<Node>();
     private System.Comparison<Node> sortNotes;
     private int spawnIdx = 0;
+
+    private float score = 0;
+    private int combo = 0;
     private Result result = new Result();
 
     private void Awake()
@@ -129,6 +130,8 @@ public class TrackPlayer : MonoBehaviour
         else
             cam.orthographicSize = (Settings.boxWidth + Settings.boxMargin * 2f) / cam.aspect / 2f;
 
+        scoreText.text = 0.ToString("D7");
+        comboText.text = "0 Combo";
         titleText.text = track.title;
         levelText.text = track.level;
 
@@ -196,7 +199,7 @@ public class TrackPlayer : MonoBehaviour
 
         if(ChartTime > track.clip.length)
         {
-            result.score = (int)score;
+            result.score = (int)Mathf.Round(score);
             ResultManager.track = track;
             ResultManager.result = result;
             SceneManager.LoadScene("ResultScene");
@@ -758,12 +761,10 @@ public class TrackPlayer : MonoBehaviour
         switch (judge)
         {
             case Judge.Perfect:
-                score += ((float)Settings.maxScore) / result.numNotes;
                 combo++;
                 result.perfect++;
                 break;
             case Judge.Good:
-                score += ((float)Settings.maxScore) / result.numNotes * Settings.goodMultiplier;
                 combo++;
                 result.good++;
                 break;
@@ -776,9 +777,11 @@ public class TrackPlayer : MonoBehaviour
                 break;
         }
 
-        scoreText.text = ((int)score).ToString();
-        comboText.text = combo.ToString() + " combo";
+        result.accuracy = (result.perfect + result.good * Settings.goodMultiplier) / result.numNotes;
         result.maxCombo = Mathf.Max(result.maxCombo, combo);
+        score = (Settings.maxScore - Settings.comboScore) * result.accuracy + Settings.comboScore * result.maxCombo / result.numNotes;
+        scoreText.text = ((int)Mathf.Round(score)).ToString("D7");
+        comboText.text = combo.ToString() + " combo";
     }
 
     private void RemoveNode(ref List<Node> nodes, ref int idx)
