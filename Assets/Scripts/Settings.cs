@@ -2,9 +2,10 @@ using UnityEngine;
 
 public static class Settings
 {
-    //Settings
+    //Audio
     public static float musicVolume = 1f;
     public static float effectsVolume = 0f;
+    public static float offset = 0.18f;
 
     //Layout
     public static float boxWidth = 16f;
@@ -31,7 +32,7 @@ public static class Settings
 
     //MoveBox
     public static float moveHeight = 0.6f;
-    public static float moveSpeed = 2f;
+    public static float moveSpeed = 1.5f;
     public static float moveFadeInTime = 1f;
     public static Color moveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.6f);
     public static float moveHighlightTime = 0.2f;
@@ -39,4 +40,14 @@ public static class Settings
     public static Color moveColor = new Color(0f, 0.9f, 0.5f, 1f);
     public static float moveFadeOutTime = 0.2f;
     public static float camSnapSpeed = 0.3f;
+
+    //Score
+    
+    public static float goodMultiplier = 0.6f;
+    public static int maxScore = 1000000;
+    public static int chiScore = 980000;
+    public static int alphaScore = 950000;
+    public static int betaScore = 920000;
+    public static int gammaScore = 880000;
+    public static int deltaScore = 820000;
 }

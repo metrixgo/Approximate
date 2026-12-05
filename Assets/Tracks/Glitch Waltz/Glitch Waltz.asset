@@ -19,5 +19,5 @@ MonoBehaviour:
   clip: {fileID: 8300000, guid: 7165f674a8aef1a4986cabf5f76ca986, type: 3}
   bpm: 150
   clipOffset: 2
-  chartOffset: 0.34746
+  chartOffset: 0.85254
   chart: {fileID: 4900000, guid: 8c186da2085f6af4ba9147ec9100c4de, type: 3}

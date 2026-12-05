@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Summer Memories
   m_EditorClassIdentifier: Assembly-CSharp::Track
   title: Summer Memories
-  level: HD Lv.6
+  level: HD Lv.4
   author: Xxjun
   thumbnail: {fileID: -4159373803895904690, guid: c4e097df5c4879849be1b826a153364c, type: 3}
   clip: {fileID: 8300000, guid: 7fa6746dc73747144b4cabae5cbd8897, type: 3}
   bpm: 140
   clipOffset: 2
-  chartOffset: 0.297257
+  chartOffset: 0.024174
   chart: {fileID: 4900000, guid: 2d8bdf2e92723ff49b318014481e41f2, type: 3}

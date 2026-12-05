@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.SceneManagement;
 
 public enum NodeType
 {
@@ -77,7 +78,7 @@ public class TrackPlayer : MonoBehaviour
     [SerializeField] private TextMeshProUGUI comboText;
     [SerializeField] private TextMeshProUGUI titleText;
     [SerializeField] private TextMeshProUGUI levelText;
-    private int score = 0;
+    private float score = 0;
     private int combo = 0;
 
     [Header("AudioSources")]
@@ -100,7 +101,7 @@ public class TrackPlayer : MonoBehaviour
     private Color badColor = new Color(1f, 0.65f, 0.65f);
 
     private double startTime;
-    private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset;
+    private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - Settings.offset;
     private float beatLength;
 
     private List<Node> chart = new List<Node>();
@@ -109,6 +110,7 @@ public class TrackPlayer : MonoBehaviour
     private List<Node> curEffects = new List<Node>();
     private System.Comparison<Node> sortNotes;
     private int spawnIdx = 0;
+    private Result result = new Result();
 
     private void Awake()
     {
@@ -143,7 +145,7 @@ public class TrackPlayer : MonoBehaviour
         foreach (string line in lines)
         {
             Node node = ParseNode(line);
-            if(node != null) chart.Add(node);
+            if (node != null) chart.Add(node);
         }
         chart.Sort((a, b) => a.spawnTime.CompareTo(b.spawnTime));
 
@@ -191,6 +193,14 @@ public class TrackPlayer : MonoBehaviour
         JudgeNotes();
         HandleMoves();
         HandleEffects();
+
+        if(ChartTime > track.clip.length)
+        {
+            result.score = (int)score;
+            ResultManager.track = track;
+            ResultManager.result = result;
+            SceneManager.LoadScene("ResultScene");
+        }
     }
 
     private Node ParseNode(string line)
@@ -212,6 +222,7 @@ public class TrackPlayer : MonoBehaviour
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
                 node.spawnTime = node.time - NoteTravelTime(node.edge);
+                result.numNotes++;
                 break;
             case "hold":
                 node.type = NodeType.Hold;
@@ -221,6 +232,7 @@ public class TrackPlayer : MonoBehaviour
                 node.length = float.Parse(curLine[4]) * beatLength;
                 node.spawnTime = node.time - NoteTravelTime(node.edge);
                 node.effectTime = Settings.holdEffectLength;
+                result.numNotes++;
                 break;
             case "touch":
                 node.type = NodeType.Touch;
@@ -228,6 +240,7 @@ public class TrackPlayer : MonoBehaviour
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
                 node.spawnTime = node.time - NoteTravelTime(node.edge);
+                result.numNotes++;
                 break;
             case "double":
                 node.type = NodeType.Double;
@@ -235,6 +248,7 @@ public class TrackPlayer : MonoBehaviour
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
                 node.spawnTime = node.time - NoteTravelTime(node.edge);
+                result.numNotes++;
                 break;
             case "move":
                 node.type = NodeType.Move;
@@ -553,7 +567,7 @@ public class TrackPlayer : MonoBehaviour
                     {
                         note.hit = true;
                     }
-                    
+
                     if (note.hit && difference > 0f)
                     {
                         ScoreNote(Judge.Perfect);
@@ -744,23 +758,27 @@ public class TrackPlayer : MonoBehaviour
         switch (judge)
         {
             case Judge.Perfect:
-                score += 10;
+                score += ((float)Settings.maxScore) / result.numNotes;
                 combo++;
+                result.perfect++;
                 break;
             case Judge.Good:
-                score += 5;
+                score += ((float)Settings.maxScore) / result.numNotes * Settings.goodMultiplier;
                 combo++;
+                result.good++;
                 break;
             case Judge.Bad:
                 combo = 0;
+                result.bad++;
                 break;
             default:
                 Debug.LogError("Unimplemented Judge: " + judge);
                 break;
         }
 
-        scoreText.text = score.ToString();
+        scoreText.text = ((int)score).ToString();
         comboText.text = combo.ToString() + " combo";
+        result.maxCombo = Mathf.Max(result.maxCombo, combo);
     }
 
     private void RemoveNode(ref List<Node> nodes, ref int idx)
@@ -768,7 +786,7 @@ public class TrackPlayer : MonoBehaviour
         GameObject node = nodes[idx].note;
         nodes.RemoveAt(idx);
         idx--;
-        if(node != null) Destroy(node);
+        if (node != null) Destroy(node);
     }
 
     private void PlayNoteEffect(Judge judge, Vector3 pos)
