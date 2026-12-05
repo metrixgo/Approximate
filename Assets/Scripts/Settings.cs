@@ -31,7 +31,7 @@ public static class Settings
     public static float badRange = 0.18f;
 
     //MoveBox
-    public static float moveHeight = 0.6f;
+    public static float moveHeight = 1f;
     public static float moveSpeed = 1.5f;
     public static float moveFadeInTime = 1f;
     public static Color moveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.6f);
@@ -41,8 +41,14 @@ public static class Settings
     public static float moveFadeOutTime = 0.2f;
     public static float camSnapSpeed = 0.3f;
 
+    //Text
+    public static float fontSize = 25f;
+    public static float textFadeInTime = 0.2f;
+    public static float textFadeOutTime = 0.2f;
+    public static Vector3 textPosition = Vector3.zero;
+    public static Color textColor = Color.white;
+
     //Score
-    
     public static float goodMultiplier = 0.6f;
     public static int maxScore = 1000000;
     public static int chiScore = 980000;

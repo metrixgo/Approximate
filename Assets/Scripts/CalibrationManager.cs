@@ -38,10 +38,10 @@ public class CalibrationManager : MonoBehaviour
 
         foreach(Node note in notes)
         {
-            Vector3 pos = note.note.transform.position;
+            Vector3 pos = note.node.transform.position;
             float difference = t2 - note.time;
             pos.y = Settings.noteSpeed * -difference;
-            note.note.transform.position = pos;
+            note.node.transform.position = pos;
         }
 
         t += Time.deltaTime;

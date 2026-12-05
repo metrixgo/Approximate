@@ -189,8 +189,8 @@ touch;66.625;down;0.5
 touch;66.75;down;0.5
 touch;66.875;down;0.5
 touch;67;down;0.5
-move;60;down;4
-move;64;up;4
+move;60;down;3
+move;64;up;3
 
 //1st drop
 double;68;down;0.7
