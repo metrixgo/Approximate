@@ -17,7 +17,9 @@ MonoBehaviour:
   author: Xxjun
   thumbnail: {fileID: -4159373803895904690, guid: c4e097df5c4879849be1b826a153364c, type: 3}
   clip: {fileID: 8300000, guid: 7fa6746dc73747144b4cabae5cbd8897, type: 3}
+  previewStart: 15
   bpm: 140
   clipOffset: 2
   chartOffset: 0.024174
+  clipTail: 0
   chart: {fileID: 4900000, guid: 2d8bdf2e92723ff49b318014481e41f2, type: 3}

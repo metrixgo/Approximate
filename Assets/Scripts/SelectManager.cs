@@ -17,8 +17,13 @@ public class SelectSongManager : MonoBehaviour
     public TextMeshProUGUI level;
     public Image thumbnail;
 
+    private AudioSource ad;
+    private float t = 0f;
+
     private void Awake()
     {
+        ad = GetComponent<AudioSource>();
+
         SetTrack(idx);
     }
 
@@ -41,10 +46,30 @@ public class SelectSongManager : MonoBehaviour
             TrackPlayer.track = curTrack;
             SceneManager.LoadScene("PlayScene");
         }
+        if (Keyboard.current.cKey.wasPressedThisFrame || Keyboard.current.ctrlKey.wasPressedThisFrame)
+        {
+            SceneManager.LoadScene("CalibrationScene");
+        }
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             Application.Quit();
         }
+
+        if (t < Settings.previewBlend)
+            ad.volume = Mathf.Lerp(0f, Settings.musicVolume, t / Settings.previewBlend);
+        else if (t > Settings.previewLength - Settings.previewBlend)
+            ad.volume = Mathf.Lerp(0f, Settings.musicVolume, (Settings.previewLength - t) / Settings.previewBlend);
+        else
+            ad.volume = Settings.musicVolume;
+
+        if (t > Settings.previewLength)
+        {
+            t -= Settings.previewLength;
+            ad.Play();
+            ad.time = curTrack.previewStart;
+        }
+
+        t += Time.deltaTime;
     }
 
     private void SetTrack(int idx)
@@ -54,5 +79,10 @@ public class SelectSongManager : MonoBehaviour
         author.text = curTrack.author;
         level.text = curTrack.level;
         thumbnail.sprite = curTrack.thumbnail;
+
+        ad.clip = curTrack.clip;
+        ad.Play();
+        ad.time = curTrack.previewStart;
+        t = 0f;
     }
 }

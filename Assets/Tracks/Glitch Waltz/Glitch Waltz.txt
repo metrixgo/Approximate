@@ -484,9 +484,9 @@ tap;275;down;0.6
 tap;275.5;down;0.7
 tap;275.5;down;0.5
 tap;276;down;0.1
-hold;276;down;0.15;0.3
-tap;276.5;down;0.3
-hold;276.5;down;0.45;0.3
+hold;276;down;0.3;0.3
+tap;276.5;down;0.2
+hold;276.5;down;0.4;0.3
 tap;277;down;0.7
 tap;277.5;down;0.9
 tap;277.75;down;0.8

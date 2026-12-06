@@ -3,9 +3,11 @@ using UnityEngine;
 public static class Settings
 {
     //Audio
-    public static float musicVolume = 1f;
+    public static float musicVolume = 0.7f;
     public static float effectsVolume = 0f;
     public static float offset = 0.13f;
+    public static float previewLength = 15f;
+    public static float previewBlend = 2f;
 
     //Layout
     public static float boxWidth = 16f;

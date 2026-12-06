@@ -747,7 +747,7 @@ public class TrackPlayer : MonoBehaviour
 
             float strength = 1f;
             if (difference < 0f) strength = 1f + difference / Settings.moveFadeInTime;
-            else if (difference > move.length) strength = (difference - move.length) / Settings.moveFadeOutTime;
+            else if (difference > move.length) strength = 1f - (difference - move.length) / Settings.moveFadeOutTime;
 
             direction += edge * Settings.moveSpeed * strength;
 

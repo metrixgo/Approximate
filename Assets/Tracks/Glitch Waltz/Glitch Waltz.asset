@@ -17,6 +17,7 @@ MonoBehaviour:
   author: "\u5C3A\u6625"
   thumbnail: {fileID: 5047846735950796342, guid: 7a3cd38afaabcaa49ad699d29fdc9b62, type: 3}
   clip: {fileID: 8300000, guid: 7165f674a8aef1a4986cabf5f76ca986, type: 3}
+  previewStart: 100
   bpm: 150
   clipOffset: 2
   chartOffset: 0.85254

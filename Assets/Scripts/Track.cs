@@ -11,6 +11,7 @@ public class Track : ScriptableObject
 
     [Header("Audio")]
     public AudioClip clip;
+    public float previewStart;
     public float bpm;
     public float clipOffset;
     public float chartOffset;
