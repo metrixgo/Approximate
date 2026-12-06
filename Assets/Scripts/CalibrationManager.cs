@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -24,6 +25,10 @@ public class CalibrationManager : MonoBehaviour
     private Color perfectColor = new Color(0.65f, 1f, 0.65f);
     private Color goodColor = new Color(0.65f, 0.65f, 1f);
     private Color badColor = new Color(1f, 0.65f, 0.65f);
+
+    [Header("Placeholder")]
+    [SerializeField] private Transform canvas;
+    [SerializeField] private GameObject transition;
 
     private AudioSource ad;
 
@@ -78,7 +83,7 @@ public class CalibrationManager : MonoBehaviour
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            SceneManager.LoadScene("SelectScene");
+            StartCoroutine(Quit("SelectScene"));
         }
 
         JudgeNotes();
@@ -88,6 +93,13 @@ public class CalibrationManager : MonoBehaviour
     {
         Settings.offset = f / 1000f;
         offsetText.text = f.ToString() + "ms";
+    }
+
+    private IEnumerator Quit(string s)//PLACEHOLDER!!!
+    {
+        Instantiate(transition, canvas);
+        yield return new WaitForSeconds(Settings.transitionTime);
+        SceneManager.LoadScene(s);
     }
 
     private void JudgeNotes()

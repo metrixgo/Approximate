@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -102,6 +103,9 @@ public class TrackPlayer : MonoBehaviour
     private Color perfectColor = new Color(0.65f, 1f, 0.65f);
     private Color goodColor = new Color(0.65f, 0.65f, 1f);
     private Color badColor = new Color(1f, 0.65f, 0.65f);
+
+    [Header("Placeholder")]
+    [SerializeField] private GameObject transition;
 
     private double startTime;
     private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - Settings.offset;
@@ -210,12 +214,19 @@ public class TrackPlayer : MonoBehaviour
             result.score = (int)Mathf.Round(score);
             ResultManager.track = track;
             ResultManager.result = result;
-            SceneManager.LoadScene("ResultScene");
+            StartCoroutine(Quit("ResultScene"));
         }
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            SceneManager.LoadScene("SelectScene");
+            StartCoroutine(Quit("SelectScene"));
         }
+    }
+
+    private IEnumerator Quit(string s)//PLACEHOLDER!!!
+    {
+        Instantiate(transition, canvas);
+        yield return new WaitForSeconds(Settings.transitionTime);
+        SceneManager.LoadScene(s);
     }
 
     private Node ParseNode(string line)

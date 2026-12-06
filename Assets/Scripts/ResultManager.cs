@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -22,17 +23,26 @@ public class ResultManager : MonoBehaviour
     public static Result result;
 
     [Header("Info")]
-    public TextMeshProUGUI title;
-    public TextMeshProUGUI level;
-    public Image thumbnail;
+    [SerializeField] private TextMeshProUGUI title;
+    [SerializeField] private TextMeshProUGUI level;
+    [SerializeField] private Image thumbnail;
 
     [Header("Stats")]
-    public TextMeshProUGUI rank;
-    public TextMeshProUGUI score;
-    public TextMeshProUGUI accuracy;
-    public TextMeshProUGUI perfect;
-    public TextMeshProUGUI good;
-    public TextMeshProUGUI bad;
+    [SerializeField] private TextMeshProUGUI rank;
+    [SerializeField] private TextMeshProUGUI score;
+    [SerializeField] private TextMeshProUGUI accuracy;
+    [SerializeField] private TextMeshProUGUI perfect;
+    [SerializeField] private TextMeshProUGUI good;
+    [SerializeField] private TextMeshProUGUI bad;
+
+    [Header("Music")]
+    [SerializeField] private AudioClip resultMusic;
+
+    [Header("Placeholder")]
+    [SerializeField] private Transform canvas;
+    [SerializeField] private GameObject transition;
+
+    private AudioSource ad;
 
     private void Awake()
     {
@@ -54,17 +64,29 @@ public class ResultManager : MonoBehaviour
         perfect.text = "Perfect: " + result.perfect.ToString();
         good.text = "Good: " + result.good.ToString();
         bad.text = "Bad: " + result.bad.ToString();
+
+        ad = GetComponent<AudioSource>();
+        ad.volume = Settings.musicVolume;
+        ad.clip = resultMusic;
+        ad.Play();
     }
 
     private void Update()
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            SceneManager.LoadScene("SelectScene");
+            StartCoroutine(Quit("SelectScene"));
         }
         if (Keyboard.current.enterKey.wasPressedThisFrame)
         {
-            SceneManager.LoadScene("PlayScene");
+            StartCoroutine(Quit("PlayScene"));
         }
+    }
+
+    private IEnumerator Quit(string s)//PLACEHOLDER!!!
+    {
+        Instantiate(transition, canvas);
+        yield return new WaitForSeconds(Settings.transitionTime);
+        SceneManager.LoadScene(s);
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,6 +17,10 @@ public class SelectSongManager : MonoBehaviour
     public TextMeshProUGUI author;
     public TextMeshProUGUI level;
     public Image thumbnail;
+
+    [Header("Placeholder")]
+    [SerializeField] private Transform canvas;
+    [SerializeField] private GameObject transition;
 
     private AudioSource ad;
     private float t = 0f;
@@ -44,15 +49,15 @@ public class SelectSongManager : MonoBehaviour
         if (Keyboard.current.enterKey.wasPressedThisFrame)
         {
             TrackPlayer.track = curTrack;
-            SceneManager.LoadScene("PlayScene");
+            StartCoroutine(Quit("PlayScene"));
         }
         if (Keyboard.current.cKey.wasPressedThisFrame || Keyboard.current.ctrlKey.wasPressedThisFrame)
         {
-            SceneManager.LoadScene("CalibrationScene");
+            StartCoroutine(Quit("CalibrationScene"));
         }
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            Application.Quit();
+            StartCoroutine(Quit());
         }
 
         if (t < Settings.previewBlend)
@@ -84,5 +89,19 @@ public class SelectSongManager : MonoBehaviour
         ad.Play();
         ad.time = curTrack.previewStart;
         t = 0f;
+    }
+
+    private IEnumerator Quit(string s)//PLACEHOLDER!!!
+    {
+        Instantiate(transition, canvas);
+        yield return new WaitForSeconds(Settings.transitionTime);
+        SceneManager.LoadScene(s);
+    }
+
+    private IEnumerator Quit()//PLACEHOLDER!!!
+    {
+        Instantiate(transition, canvas);
+        yield return new WaitForSeconds(Settings.transitionTime);
+        Application.Quit();
     }
 }
