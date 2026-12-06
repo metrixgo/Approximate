@@ -19,7 +19,7 @@ public class NoteEffect : MonoBehaviour
     {
         if (t > l) Destroy(gameObject);
 
-        transform.localScale = Vector3.one * Mathf.Lerp(1f, 2.5f, t / l);
+        transform.localScale = Vector3.one * Mathf.Lerp(1.2f, 2.5f, t / l);
         sr.color = Color.Lerp(effectColor, finalColor, t / l);
 
         t += Time.deltaTime;

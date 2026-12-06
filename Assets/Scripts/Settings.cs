@@ -5,7 +5,7 @@ public static class Settings
     //Audio
     public static float musicVolume = 1f;
     public static float effectsVolume = 0f;
-    public static float offset = 0.15f;
+    public static float offset = 0.13f;
 
     //Layout
     public static float boxWidth = 16f;
@@ -14,32 +14,32 @@ public static class Settings
     public static float boxMargin = 1.5f;
 
     //Notes
-    public static float tapWidth = 2f;
-    public static float tapHeight = 0.2f;
-    public static float holdWidth = 2f;
-    public static float holdHeight = 0.2f;
+    public static float tapWidth = 2.5f;
+    public static float tapHeight = 0.3f;
+    public static float holdWidth = 2.5f;
+    public static float holdHeight = 0.3f;
     public static float holdTail = 0.25f;
     public static float holdEffectLength = 0.2f;
-    public static float touchWidth = 1.8f;
-    public static float touchHeight = 0.07f;
-    public static float doubleWidth = 2.2f;
-    public static float doubleHeight = 0.25f;
+    public static float touchWidth = 2.3f;
+    public static float touchHeight = 0.1f;
+    public static float doubleWidth = 2.8f;
+    public static float doubleHeight = 0.4f;
     public static float noteSpeed = 12f;
-    public static float noteEffectLength = 0.15f;
+    public static float noteEffectLength = 0.2f;
     public static float perfectRange = 0.06f;
     public static float goodRange = 0.12f;
     public static float badRange = 0.18f;
 
     //MoveBox
     public static float moveHeight = 1f;
-    public static float moveSpeed = 1.5f;
+    public static float moveSpeed = 2.5f;
     public static float moveFadeInTime = 1f;
     public static Color moveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.6f);
     public static float moveHighlightTime = 0.2f;
     public static Color moveHighlightColor = Color.white;
     public static Color moveColor = new Color(0f, 0.9f, 0.5f, 1f);
     public static float moveFadeOutTime = 0.2f;
-    public static float camSnapSpeed = 0.3f;
+    public static float camSnapSpeed = 0.5f;
 
     //Text
     public static float fontSize = 25f;
@@ -57,4 +57,7 @@ public static class Settings
     public static int gammaScore = 880000;
     public static int deltaScore = 820000;
     public static int comboScore = 60000;
+
+    //Screen
+    public static float transitionTime = 0.5f;
 }

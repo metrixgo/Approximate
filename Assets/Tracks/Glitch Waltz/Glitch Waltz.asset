@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: Glitch Waltz
   m_EditorClassIdentifier: Assembly-CSharp::Track
   title: Glitch Waltz
-  level: NM Lv.1
+  level: NM Lv.2
   author: "\u5C3A\u6625"
   thumbnail: {fileID: 5047846735950796342, guid: 7a3cd38afaabcaa49ad699d29fdc9b62, type: 3}
   clip: {fileID: 8300000, guid: 7165f674a8aef1a4986cabf5f76ca986, type: 3}
   bpm: 150
   clipOffset: 2
   chartOffset: 0.85254
+  clipTail: 2.5
   chart: {fileID: 4900000, guid: 8c186da2085f6af4ba9147ec9100c4de, type: 3}

@@ -41,6 +41,10 @@ public class SelectSongManager : MonoBehaviour
             TrackPlayer.track = curTrack;
             SceneManager.LoadScene("PlayScene");
         }
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            Application.Quit();
+        }
     }
 
     private void SetTrack(int idx)

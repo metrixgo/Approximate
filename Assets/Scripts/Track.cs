@@ -14,6 +14,7 @@ public class Track : ScriptableObject
     public float bpm;
     public float clipOffset;
     public float chartOffset;
+    public float clipTail;
 
     [Header("Chart")]
     public TextAsset chart;

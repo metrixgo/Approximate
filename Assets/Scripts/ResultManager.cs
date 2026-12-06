@@ -62,5 +62,9 @@ public class ResultManager : MonoBehaviour
         {
             SceneManager.LoadScene("SelectScene");
         }
+        if (Keyboard.current.enterKey.wasPressedThisFrame)
+        {
+            SceneManager.LoadScene("PlayScene");
+        }
     }
 }

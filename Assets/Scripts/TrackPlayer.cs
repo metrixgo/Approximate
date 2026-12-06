@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.SceneManagement;
-
 public enum NodeType
 {
     Tap,
@@ -206,12 +205,16 @@ public class TrackPlayer : MonoBehaviour
         HandleMoves();
         HandleEffects();
 
-        if(ChartTime > track.clip.length)
+        if(ChartTime > track.clip.length + track.clipTail)
         {
             result.score = (int)Mathf.Round(score);
             ResultManager.track = track;
             ResultManager.result = result;
             SceneManager.LoadScene("ResultScene");
+        }
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            SceneManager.LoadScene("SelectScene");
         }
     }
 
@@ -450,11 +453,20 @@ public class TrackPlayer : MonoBehaviour
     private void JudgeNotes()
     {
         int numPresses = 0;
+        bool pressed = false;
         foreach (KeyControl key in Keyboard.current.allKeys)
-            if (key.wasPressedThisFrame) numPresses++;
-        bool pressed = Keyboard.current.anyKey.isPressed;
+        {
+            if (key.keyCode == Key.UpArrow ||
+                key.keyCode == Key.DownArrow ||
+                key.keyCode == Key.LeftArrow ||
+                key.keyCode == Key.RightArrow)
+                continue;
 
-        curNotes.Sort(sortNotes);
+            if (key.wasPressedThisFrame) numPresses++;
+            if (key.isPressed) pressed = true;
+        }
+
+        //curNotes.Sort(sortNotes);
 
         for (int i = 0; i < curNotes.Count; i++)
         {

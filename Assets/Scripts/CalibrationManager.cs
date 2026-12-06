@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class CalibrationManager : MonoBehaviour
@@ -42,6 +44,11 @@ public class CalibrationManager : MonoBehaviour
             float difference = t2 - note.time;
             pos.y = Settings.noteSpeed * -difference;
             note.node.transform.position = pos;
+        }
+
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            SceneManager.LoadScene("SelectScene");
         }
 
         t += Time.deltaTime;
