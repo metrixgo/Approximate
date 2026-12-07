@@ -49,6 +49,7 @@ public static class Settings
     public static float textFadeOutTime = 0.2f;
     public static Vector3 textPosition = Vector3.zero;
     public static Color textColor = Color.white;
+    public static Color textColorClear = new Color(1f, 1f, 1f, 0f);
 
     //Score
     public static float goodMultiplier = 0.6f;

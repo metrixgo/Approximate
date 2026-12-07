@@ -808,11 +808,11 @@ public class TrackPlayer : MonoBehaviour
                     if (difference > effect.length + Settings.textFadeOutTime)
                         RemoveNode(ref curEffects, ref i);
                     else if (difference > effect.length)
-                        effect.tmp.color = Color.Lerp(Settings.textColor, Color.clear, (difference - effect.length) / Settings.textFadeOutTime);
+                        effect.tmp.color = Color.Lerp(Settings.textColor, Settings.textColorClear, (difference - effect.length) / Settings.textFadeOutTime);
                     else if (difference > 0f)
                         effect.tmp.color = Settings.textColor;
                     else
-                        effect.tmp.color = Color.Lerp(Color.clear, Settings.textColor, 1f + difference / Settings.textFadeInTime);
+                        effect.tmp.color = Color.Lerp(Settings.textColorClear, Settings.textColor, 1f + difference / Settings.textFadeInTime);
                     break;
                 default:
                 Debug.LogError("Unimplemented Effect: " + effect.type);
