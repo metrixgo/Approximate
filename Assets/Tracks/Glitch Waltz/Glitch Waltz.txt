@@ -529,9 +529,9 @@ tap;294;down;0.5
 tap;294.3333;down;0.2
 tap;294.3333;down;0.4
 tap;294.3333;down;0.6
-tap;294.6666;down;0.3
-tap;294.6666;down;0.5
-tap;294.6666;down;0.7
+tap;294.6667;down;0.3
+tap;294.6667;down;0.5
+tap;294.6667;down;0.7
 tap;295;down;0.4
 tap;295;down;0.6
 tap;295;down;0.8
