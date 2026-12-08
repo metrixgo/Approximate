@@ -20,6 +20,6 @@ MonoBehaviour:
   previewStart: 15
   bpm: 140
   clipOffset: 2
-  chartOffset: 0.024174
+  chartOffset: 1.738457
   clipTail: 0
   chart: {fileID: 4900000, guid: 2d8bdf2e92723ff49b318014481e41f2, type: 3}

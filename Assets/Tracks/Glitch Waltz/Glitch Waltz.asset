@@ -21,5 +21,5 @@ MonoBehaviour:
   bpm: 150
   clipOffset: 2
   chartOffset: 0.85254
-  clipTail: 2.5
+  clipTail: 1
   chart: {fileID: 4900000, guid: 8c186da2085f6af4ba9147ec9100c4de, type: 3}

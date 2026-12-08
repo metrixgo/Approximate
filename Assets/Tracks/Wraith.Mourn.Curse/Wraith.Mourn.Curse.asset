@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a821e5f11ec44941a1c46a0d70b8cb3, type: 3}
+  m_Name: Wraith.Mourn.Curse
+  m_EditorClassIdentifier: Assembly-CSharp::Track
+  title: Wraith.Mourn.Curse
+  level: EX Lv.8
+  author: Itz62iGD
+  thumbnail: {fileID: -2623843101004973443, guid: 7bc6665189a539f4d915d5f2d92328a3, type: 3}
+  clip: {fileID: 8300000, guid: 7146acde9c7e67d4aa93a9d331ceb187, type: 3}
+  previewStart: 48
+  bpm: 234
+  clipOffset: 2
+  chartOffset: 4.131956
+  clipTail: 0
+  chart: {fileID: 4900000, guid: c3b6104f328c8fe4abc6469a13ebfa3d, type: 3}

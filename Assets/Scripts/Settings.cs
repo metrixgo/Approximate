@@ -33,8 +33,8 @@ public static class Settings
     public static float badRange = 0.18f;
 
     //MoveBox
-    public static float moveHeight = 1f;
-    public static float moveSpeed = 2.5f;
+    public static float moveHeight = 1.2f;
+    public static float moveSpeed = 3f;
     public static float moveFadeInTime = 1f;
     public static Color moveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.6f);
     public static float moveHighlightTime = 0.2f;
