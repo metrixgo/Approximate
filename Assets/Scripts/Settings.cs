@@ -28,8 +28,8 @@ public static class Settings
     public static float doubleHeight = 0.4f;
     public static float noteSpeed = 12f;
     public static float noteEffectLength = 0.2f;
-    public static float perfectRange = 0.06f;
-    public static float goodRange = 0.12f;
+    public static float perfectRange = 0.08f;
+    public static float goodRange = 0.15f;
     public static float badRange = 0.18f;
 
     //MoveBox
@@ -52,7 +52,7 @@ public static class Settings
     public static Color textColorClear = new Color(1f, 1f, 1f, 0f);
 
     //Score
-    public static float goodMultiplier = 0.6f;
+    public static float goodMultiplier = 0.7f;
     public static int maxScore = 1000000;
     public static int chiScore = 980000;
     public static int alphaScore = 950000;
