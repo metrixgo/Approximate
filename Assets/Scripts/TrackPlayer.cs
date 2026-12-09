@@ -173,6 +173,8 @@ public class TrackPlayer : MonoBehaviour
 
     private void Update()
     {
+        titleText.text = ((int)(ChartTime / beatLength)).ToString();
+
         while (spawnIdx < chart.Count && ChartTime > chart[spawnIdx].spawnTime)
         {
             switch (chart[spawnIdx].type)
@@ -757,7 +759,7 @@ public class TrackPlayer : MonoBehaviour
             clearFadeOut.a = 0f;
 
             float strength = 1f;
-            if (difference < 0f) strength = 1f + difference / Settings.moveFadeInTime;
+            if (difference < 0f) strength = (1f + difference / Settings.moveFadeInTime) * Settings.moveFadeInStrength;
             else if (difference > move.length) strength = 1f - (difference - move.length) / Settings.moveFadeOutTime;
 
             direction += edge * Settings.moveSpeed * strength;
