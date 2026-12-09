@@ -17,18 +17,18 @@ public static class Settings
 
     //Notes
     public static float tapWidth = 2.5f;
-    public static float tapHeight = 0.3f;
+    public static float tapHeight = 0.2f;
     public static float holdWidth = 2.5f;
-    public static float holdHeight = 0.3f;
+    public static float holdHeight = 0.2f;
     public static float holdTail = 0.25f;
     public static float holdEffectLength = 0.2f;
     public static float touchWidth = 2.3f;
     public static float touchHeight = 0.1f;
     public static float doubleWidth = 2.8f;
-    public static float doubleHeight = 0.4f;
-    public static float noteSpeed = 12f;
+    public static float doubleHeight = 0.3f;
+    public static float noteSpeed = 15f;
     public static float noteEffectLength = 0.2f;
-    public static float perfectRange = 0.08f;
+    public static float perfectRange = 0.07f;
     public static float goodRange = 0.15f;
     public static float badRange = 0.18f;
 
