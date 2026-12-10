@@ -1,11 +1,11 @@
-text;0;Welcome to Approximate!;7.
-text;8;This is a tutorial chart to get you started.;7
-text;16;Notes will fall on edges of the box.\nYou may press any key on your keyboard to play.;11
-text;28;The first type of note is Tap.\nPress any key to hit it.;11
-text;60;The second type of note is Hold.\nPress any key to hit it, then hold any key until it's finished.;11
-text;92;The third type of note is Touch.\nHold any key to hit it.;11
-text;124;The fourth type of note is Double.\nPress two keys simultaneously to hit it.;11
-text;156;Let's combine all the notes together!;7
+text;0;Welcome to Approximate!;7
+text;8;This is a tutorial chart to get you started.;15
+text;16;Notes will fall on edges of the box.\nYou may press any key on your keyboard to play.;27
+text;28;The first type of note is Tap.\nPress any key to hit it.;39
+text;60;The second type of note is Hold.\nPress any key to hit it, then hold any key until it's finished.;71
+text;92;The third type of note is Touch.\nHold any key to hit it.;103
+text;124;The fourth type of note is Double.\nPress two keys simultaneously to hit it.;135
+text;156;Let's combine all the notes together!;163
 
 tap;32;down;0.5
 tap;33;down;0.5
@@ -40,37 +40,37 @@ tap;60;down;0.2
 tap;61;down;0.2
 tap;62;down;0.2
 
-hold;64;down;0.2;1
-hold;65;down;0.4;1
-hold;66;down;0.2;1
-hold;67;down;0.4;1
-hold;68;down;0.6;1
-hold;69;down;0.8;1
-hold;70;down;0.6;1
-hold;71;down;0.8;1
-hold;72;down;0.4;1
-hold;73;down;0.2;1
-hold;74;down;0.4;1
-hold;75;down;0.2;1
-hold;76;down;0.8;1
-hold;77;down;0.6;1
-hold;78;down;0.8;1
-hold;79;down;0.6;1
-hold;80;down;0.1;1
-hold;81;down;0.3;1
-hold;82;down;0.5;1
-hold;83;down;0.7;1
-hold;84;down;0.2;1
-hold;85;down;0.4;1
-hold;86;down;0.6;1
-hold;87;down;0.8;1
-hold;88;down;0.4;1
-hold;89;down;0.6;1
-hold;90;down;0.4;1
-hold;91;down;0.6;1
-hold;92;down;0.3;1
-hold;93;down;0.7;1
-hold;94;down;0.3;1
+hold;64;down;0.2;65
+hold;65;down;0.4;66
+hold;66;down;0.2;67
+hold;67;down;0.4;68
+hold;68;down;0.6;69
+hold;69;down;0.8;70
+hold;70;down;0.6;71
+hold;71;down;0.8;72
+hold;72;down;0.4;73
+hold;73;down;0.2;74
+hold;74;down;0.4;75
+hold;75;down;0.2;76
+hold;76;down;0.8;77
+hold;77;down;0.6;78
+hold;78;down;0.8;79
+hold;79;down;0.6;80
+hold;80;down;0.1;81
+hold;81;down;0.3;82
+hold;82;down;0.5;83
+hold;83;down;0.7;84
+hold;84;down;0.2;85
+hold;85;down;0.4;86
+hold;86;down;0.6;87
+hold;87;down;0.8;88
+hold;88;down;0.4;89
+hold;89;down;0.6;90
+hold;90;down;0.4;91
+hold;91;down;0.6;92
+hold;92;down;0.3;93
+hold;93;down;0.7;94
+hold;94;down;0.3;95
 
 touch;96.5;down;0.5
 touch;97.25;down;0.4
@@ -213,10 +213,10 @@ touch;159.5;down;0.65
 touch;159.75;down;0.7
 touch;160;down;0.75
 
-hold;160;down;0.3;1.5
+hold;160;down;0.3;161.5
 tap;161.5;down;0.7
 tap;161.75;down;0.4
-hold;162;down;0.7;4
+hold;162;down;0.7;166
 tap;164;down;0.5
 tap;165;down;0.4
 tap;166;down;0.3
@@ -237,13 +237,13 @@ tap;171;down;0.6
 tap;171.25;down;0.3
 tap;171.5;down;0.55
 tap;171.75;down;0.25
-hold;172;down;0.1;6
-hold;173;down;0.3;5
-hold;174;down;0.5;4
+hold;172;down;0.1;178
+hold;173;down;0.3;178
+hold;174;down;0.5;178
 tap;174.75;down;0.6
 tap;175;down;0.65
 tap;175.5;down;0.7
-hold;176;down;0.8;2
+hold;176;down;0.8;178
 tap;178.25;down;0.1
 tap;178.5;down;0.3
 tap;178.75;down;0.2
@@ -311,11 +311,11 @@ touch;191.5;down;0.6
 touch;191.75;down;0.5
 touch;192;down;0.4
 
-text;192;Sometimes the box will move around.\nPress arrow keys to keep up with the box!;11
-move;200;right;7
-move;208;left;7
-hold;208;down;0.5;7
-move;216;up;7
+text;192;Sometimes the box will move around.\nPress arrow keys to keep up with the box!;203
+move;200;right;207
+move;208;left;215
+hold;208;down;0.5;215
+move;216;up;223
 touch;216;down;0.5
 touch;217;down;0.5
 touch;218;down;0.5
@@ -324,7 +324,7 @@ touch;220;down;0.5
 touch;221;down;0.5
 touch;222;down;0.5
 touch;223;down;0.5
-move;224;right;15
+move;224;right;239
 tap;224;down;0.5
 tap;225;down;0.5
 tap;226;down;0.5
@@ -341,7 +341,7 @@ tap;236;down;0.5
 tap;237;down;0.5
 tap;238;down;0.5
 tap;239;down;0.5
-move;240;left;15
+move;240;left;255
 tap;240;down;0.35
 tap;240.5;down;0.65
 tap;241;down;0.35
@@ -389,7 +389,7 @@ touch;251;down;0.5
 touch;251.25;down;0.5
 touch;251.5;down;0.5
 touch;251.75;down;0.5
-text;252;Now it's your turn!;7
+text;252;Now it's your turn!;259
 touch;252;down;0.5
 touch;252.125;down;0.5
 touch;252.25;down;0.5
@@ -418,9 +418,9 @@ touch;255;down;0.5
 
 //drop
 tap;256;down;0.1
-hold;256;down;0.3;0.3
+hold;256;down;0.3;256.3
 tap;256.5;down;0.4
-hold;256.5;down;0.6;0.3
+hold;256.5;down;0.6;256.8
 tap;257;down;0.7
 tap;257.5;down;0.9
 tap;257.75;down;0.8
@@ -431,9 +431,9 @@ tap;259;down;0.4
 tap;259.5;down;0.3
 tap;259.5;down;0.5
 tap;260;down;0.2
-hold;260;down;0.4;0.3
+hold;260;down;0.4;260.3
 tap;260.5;down;0.3
-hold;260.5;down;0.5;0.3
+hold;260.5;down;0.5;260.8
 tap;261;down;0.7
 tap;261.5;down;0.9
 tap;261.75;down;0.8
@@ -444,9 +444,9 @@ tap;263;down;0.4
 tap;263.5;down;0.3
 tap;263.5;down;0.5
 tap;264;down;0.9
-hold;264;down;0.7;0.3
+hold;264;down;0.7;264.3
 tap;264.5;down;0.8
-hold;264.5;down;0.6;0.3
+hold;264.5;down;0.6;264.8
 tap;265;down;0.3
 tap;265.5;down;0.1
 tap;265.75;down;0.2
@@ -457,9 +457,9 @@ tap;267;down;0.6
 tap;267.5;down;0.7
 tap;267.5;down;0.5
 tap;268;down;0.9
-hold;268;down;0.6;0.3
+hold;268;down;0.6;268.3
 tap;268.5;down;0.8
-hold;268.5;down;0.5;0.3
+hold;268.5;down;0.5;268.8
 tap;269;down;0.7
 tap;269.5;down;0.9
 tap;269.75;down;0.8
@@ -484,9 +484,9 @@ tap;275;down;0.6
 tap;275.5;down;0.7
 tap;275.5;down;0.5
 tap;276;down;0.1
-hold;276;down;0.3;0.3
+hold;276;down;0.3;276.3
 tap;276.5;down;0.2
-hold;276.5;down;0.4;0.3
+hold;276.5;down;0.4;276.8
 tap;277;down;0.7
 tap;277.5;down;0.9
 tap;277.75;down;0.8
@@ -585,7 +585,7 @@ tap;310.75;down;0.4
 tap;311;down;0.4
 touch;311.5;down;0.5
 
-move;312;down;8
+move;312;down;320
 tap;312;down;0.4
 tap;312;down;0.6
 tap;313;down;0.4
@@ -743,7 +743,7 @@ tap;351.25;down;0.6
 tap;351.5;down;0.6
 tap;351.75;down;0.4
 
-hold;352;down;0.1;4
+hold;352;down;0.1;356
 tap;353;down;0.3
 tap;354;down;0.5
 tap;354.25;down;0.7
@@ -759,7 +759,7 @@ tap;358.5;down;0.3
 tap;358.75;down;0.4
 tap;359;down;0.3
 tap;359.5;down;0.5
-move;360;down;7
+move;360;down;367
 tap;360;down;0.7
 tap;361;down;0.3
 tap;362;down;0.5
@@ -776,7 +776,7 @@ tap;366.5;down;0.7
 tap;366.75;down;0.6
 tap;367;down;0.5
 tap;367.5;down;0.4
-move;368;left;7
+move;368;left;375
 tap;368;down;0.3
 tap;369;down;0.2
 tap;370;down;0.05
@@ -793,7 +793,7 @@ tap;374.5;down;0.85
 tap;374.75;down;0.8
 tap;375;down;0.85
 tap;375.5;down;0.95
-move;376;right;7
+move;376;right;383
 tap;376;down;0.7
 tap;377;down;0.6
 tap;378;down;0.4
@@ -812,4 +812,4 @@ tap;383.75;down;0.7
 tap;384;down;0.1
 double;384;down;0.9
 
-text;380;The tutorial ends here...\nBut your adventure in Approximate has just begun!;11
+text;380;The tutorial ends here...\nBut your adventure in Approximate has just begun!;391

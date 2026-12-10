@@ -19,4 +19,5 @@ public class Track : ScriptableObject
 
     [Header("Chart")]
     public TextAsset chart;
+    public TextAsset bpmChanges;
 }

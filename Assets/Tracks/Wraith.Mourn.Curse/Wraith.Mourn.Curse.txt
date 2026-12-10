@@ -170,7 +170,7 @@ tap;95;down;0.15
 tap;95.25;down;0.4
 tap;95.5;down;0.85
 tap;95.75;down;0.6
-hold;96;down;0.5;7
+hold;96;down;0.5;103
 move;96;down;7
 
 //break, start
@@ -743,7 +743,7 @@ tap;371;down;0.15
 tap;371.25;down;0.35
 tap;371.5;down;0.55
 tap;371.75;down;0.75
-hold;372;down;0.05;2
+hold;372;down;0.05;374
 move;372;down;2
 
 //start drop

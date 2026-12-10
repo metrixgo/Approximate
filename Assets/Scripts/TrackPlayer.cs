@@ -59,6 +59,31 @@ public class Node
     public TextMeshProUGUI tmp;
 }
 
+public class BPMChange
+{
+    public float time;
+    public float bpm;
+
+    public bool isLinear;
+    public float bpmEnd;
+    public float endTime;
+
+    public BPMChange(float time, float bpm)
+    {
+        this.time = time;
+        this.bpm = bpm;
+    }
+
+    public BPMChange(float time, float bpm, float bpmEnd, float endTime)
+    {
+        this.time = time;
+        this.bpm = bpm;
+        this.bpmEnd = bpmEnd;
+        this.endTime = endTime;
+        this.isLinear = true;
+    }
+}
+
 public class TrackPlayer : MonoBehaviour
 {
     [Header("Track")]
@@ -112,7 +137,7 @@ public class TrackPlayer : MonoBehaviour
     private double startTime;
     private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - Settings.offset;
 
-    private List<(float t, float bpm)> bpmChanges = new List<(float, float)>();
+    private List<BPMChange> bpmChanges = new List<BPMChange>();
 
     private List<Node> chart = new List<Node>();
     private List<Node> curNotes = new List<Node>();
@@ -148,7 +173,7 @@ public class TrackPlayer : MonoBehaviour
         levelText.text = track.level;
 
         startTime = AudioSettings.dspTime + track.clipOffset;
-        bpmChanges.Add((0, track.bpm));
+        bpmChanges.Add(new BPMChange(0f, track.bpm));
 
         music.clip = track.clip;
         music.PlayScheduled(startTime);
@@ -156,12 +181,13 @@ public class TrackPlayer : MonoBehaviour
         music.volume = Settings.musicVolume;
         effects.volume = Settings.effectsVolume;
 
-        string[] lines = track.chart.text.Split("\n");
-        foreach (string line in lines)
-        {
-            Node node = ParseNode(line);
-            if (node != null) chart.Add(node);
-        }
+        if(track.bpmChanges != null)
+            foreach (string line in track.bpmChanges.text.Split("\n"))
+                AddBPM(line);
+
+        foreach (string line in track.chart.text.Split("\n"))
+            AddChart(line);
+
         chart.Sort((a, b) => a.spawnTime.CompareTo(b.spawnTime));
 
         sortNotes = (a, b) =>
@@ -234,10 +260,39 @@ public class TrackPlayer : MonoBehaviour
         SceneManager.LoadScene(s);
     }
 
-    private Node ParseNode(string line)
+    private void AddBPM(string line)
     {
         string trimLine = line.Trim();
-        if (trimLine.StartsWith("//") || trimLine.StartsWith("#") || trimLine.Length == 0) return null;
+        if (trimLine.StartsWith("//") || trimLine.StartsWith("#") || trimLine.Length == 0) return;
+
+        string[] curLine = trimLine.Split(";");
+        for (int i = 0; i < curLine.Length; i++)
+            curLine[i] = curLine[i].Trim();
+
+        switch (curLine[0].ToLower())
+        {
+            case "point":
+                bpmChanges.Add(new BPMChange(B2T(float.Parse(curLine[1])), float.Parse(curLine[2])));
+                break;
+            case "linear":
+                bpmChanges.Add(new BPMChange(
+                    B2T(float.Parse(curLine[1])),
+                    float.Parse(curLine[2]),
+                    float.Parse(curLine[3]),
+                    B2T(float.Parse(curLine[4]))
+                    )
+                );
+                break;
+            default:
+                Debug.LogError("Unknown BPM Type: " + curLine[0]);
+                break;
+        }
+    }
+
+    private void AddChart(string line)
+    {
+        string trimLine = line.Trim();
+        if (trimLine.StartsWith("//") || trimLine.StartsWith("#") || trimLine.Length == 0) return;
 
         string[] curLine = trimLine.Split(";");
         for (int i = 0; i < curLine.Length; i++)
@@ -309,14 +364,14 @@ public class TrackPlayer : MonoBehaviour
             case "speed":
                 break;
             default:
-                Debug.LogError("Unknown Type: " + curLine[0]);
+                Debug.LogError("Unknown Node Type: " + curLine[0]);
                 break;
         }
 
-        return node;
+        chart.Add(node);
     }
 
-    private float beat2Time(float beat)
+    private float B2T(float b)
     {
 
     }
