@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor.TerrainTools;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -15,6 +14,8 @@ public enum NodeType
     Move,
     BackgroundColor,
     Text,
+    BPM,
+    Speed,
 }
 
 public enum Judge
@@ -110,7 +111,8 @@ public class TrackPlayer : MonoBehaviour
 
     private double startTime;
     private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - Settings.offset;
-    private float beatLength;
+
+    private List<(float t, float bpm)> bpmChanges = new List<(float, float)>();
 
     private List<Node> chart = new List<Node>();
     private List<Node> curNotes = new List<Node>();
@@ -146,7 +148,7 @@ public class TrackPlayer : MonoBehaviour
         levelText.text = track.level;
 
         startTime = AudioSettings.dspTime + track.clipOffset;
-        beatLength = 60f / track.bpm;
+        bpmChanges.Add((0, track.bpm));
 
         music.clip = track.clip;
         music.PlayScheduled(startTime);
@@ -301,12 +303,22 @@ public class TrackPlayer : MonoBehaviour
                 node.length = float.Parse(curLine[3]) * beatLength;
                 node.spawnTime = node.time - Settings.textFadeInTime;
                 break;
+            case "bpm":
+                bpmChanges.Add((float.Parse(curLine[1]) * beatLength, float.Parse(curLine[2])));
+                break;
+            case "speed":
+                break;
             default:
                 Debug.LogError("Unknown Type: " + curLine[0]);
                 break;
         }
 
         return node;
+    }
+
+    private float beat2Time(float beat)
+    {
+
     }
 
     private Edge ToEdge(string s)

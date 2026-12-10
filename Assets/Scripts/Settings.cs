@@ -11,7 +11,7 @@ public static class Settings
 
     //Layout
     public static float boxWidth = 16f;
-    public static float boxHeight = 9f;
+    public static float boxHeight = 10f;
     public static float boxThickness = 0.1f;
     public static float boxMargin = 1.5f;
 
@@ -26,7 +26,7 @@ public static class Settings
     public static float touchHeight = 0.1f;
     public static float doubleWidth = 2.8f;
     public static float doubleHeight = 0.3f;
-    public static float noteSpeed = 15f;
+    public static float noteSpeed = 16f;
     public static float noteEffectLength = 0.2f;
     public static float perfectRange = 0.07f;
     public static float goodRange = 0.15f;
