@@ -629,7 +629,7 @@ tap;255.75;right;0.7
 touch;255.875;right;0.7
 
 //drop 2
-backgroundcolor;256;264;black;#6379B9
+backgroundcolor;248;256;black;#6379B9
 hold;256;up;0.05;257
 hold;256.75;up;0.2;257.75
 hold;257.5;up;0.35;258.5
@@ -853,4 +853,4 @@ touch;348.75;down;0.9
 touch;349.5;down;0.5
 touch;350.25;down;0.5
 touch;351;down;0.5
-backgroundcolor;352;384;#6379B9;black
+backgroundcolor;320;352;#6379B9;black

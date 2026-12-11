@@ -23,3 +23,4 @@ MonoBehaviour:
   chartOffset: 4.131956
   clipTail: 0
   chart: {fileID: 4900000, guid: c3b6104f328c8fe4abc6469a13ebfa3d, type: 3}
+  bpmChanges: {fileID: 4900000, guid: 71e1df16b451b9747abe0c5df7f4ff72, type: 3}

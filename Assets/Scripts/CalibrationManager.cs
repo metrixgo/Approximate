@@ -122,7 +122,7 @@ public class CalibrationManager : MonoBehaviour
             Vector3 notePos = note.node.transform.localPosition;
             float difference = (float)ChartTime - note.time;
             notePos.y = Settings.noteSpeed * -difference;
-            if (note.type == NodeType.Hold) notePos.y += Settings.noteSpeed * note.length / 2f;
+            if (note.type == NodeType.Hold) notePos.y += Settings.noteSpeed * (note.endTime - note.time) / 2f;
             note.node.transform.localPosition = notePos;
 
             if (numPresses > 0 && Mathf.Abs(difference) < Settings.perfectRange)

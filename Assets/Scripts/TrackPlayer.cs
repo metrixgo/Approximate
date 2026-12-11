@@ -14,7 +14,6 @@ public enum NodeType
     Move,
     BackgroundColor,
     Text,
-    BPM,
     Speed,
 }
 
@@ -38,6 +37,7 @@ public class Node
     public NodeType type;
     public float time;
     public float spawnTime;
+    public float endTime;
 
     public GameObject node;
     public SpriteRenderer sprite;
@@ -46,7 +46,6 @@ public class Node
 
     public bool hit;
     public bool scored;
-    public float length;
     public float effectTime;
     public Judge judge;
 
@@ -57,31 +56,6 @@ public class Node
 
     public string text;
     public TextMeshProUGUI tmp;
-}
-
-public class BPMChange
-{
-    public float time;
-    public float bpm;
-
-    public bool isLinear;
-    public float bpmEnd;
-    public float endTime;
-
-    public BPMChange(float time, float bpm)
-    {
-        this.time = time;
-        this.bpm = bpm;
-    }
-
-    public BPMChange(float time, float bpm, float bpmEnd, float endTime)
-    {
-        this.time = time;
-        this.bpm = bpm;
-        this.bpmEnd = bpmEnd;
-        this.endTime = endTime;
-        this.isLinear = true;
-    }
 }
 
 public class TrackPlayer : MonoBehaviour
@@ -137,7 +111,7 @@ public class TrackPlayer : MonoBehaviour
     private double startTime;
     private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - Settings.offset;
 
-    private List<BPMChange> bpmChanges = new List<BPMChange>();
+    private List<(float beat, float bpm)> bpmChanges = new List<(float, float)>();
 
     private List<Node> chart = new List<Node>();
     private List<Node> curNotes = new List<Node>();
@@ -173,7 +147,6 @@ public class TrackPlayer : MonoBehaviour
         levelText.text = track.level;
 
         startTime = AudioSettings.dspTime + track.clipOffset;
-        bpmChanges.Add(new BPMChange(0f, track.bpm));
 
         music.clip = track.clip;
         music.PlayScheduled(startTime);
@@ -184,6 +157,8 @@ public class TrackPlayer : MonoBehaviour
         if(track.bpmChanges != null)
             foreach (string line in track.bpmChanges.text.Split("\n"))
                 AddBPM(line);
+
+        bpmChanges.Sort((a, b) => a.beat.CompareTo(b.beat));
 
         foreach (string line in track.chart.text.Split("\n"))
             AddChart(line);
@@ -202,7 +177,7 @@ public class TrackPlayer : MonoBehaviour
 
     private void Update()
     {
-        titleText.text = ((int)(ChartTime / beatLength)).ToString();
+        titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
 
         while (spawnIdx < chart.Count && ChartTime > chart[spawnIdx].spawnTime)
         {
@@ -269,24 +244,7 @@ public class TrackPlayer : MonoBehaviour
         for (int i = 0; i < curLine.Length; i++)
             curLine[i] = curLine[i].Trim();
 
-        switch (curLine[0].ToLower())
-        {
-            case "point":
-                bpmChanges.Add(new BPMChange(B2T(float.Parse(curLine[1])), float.Parse(curLine[2])));
-                break;
-            case "linear":
-                bpmChanges.Add(new BPMChange(
-                    B2T(float.Parse(curLine[1])),
-                    float.Parse(curLine[2]),
-                    float.Parse(curLine[3]),
-                    B2T(float.Parse(curLine[4]))
-                    )
-                );
-                break;
-            default:
-                Debug.LogError("Unknown BPM Type: " + curLine[0]);
-                break;
-        }
+        bpmChanges.Add(new(float.Parse(curLine[0]), float.Parse(curLine[1])));
     }
 
     private void AddChart(string line)
@@ -304,7 +262,7 @@ public class TrackPlayer : MonoBehaviour
         {
             case "tap":
                 node.type = NodeType.Tap;
-                node.time = float.Parse(curLine[1]) * beatLength;
+                node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
                 node.spawnTime = node.time - NoteTravelTime(node.edge);
@@ -312,17 +270,17 @@ public class TrackPlayer : MonoBehaviour
                 break;
             case "hold":
                 node.type = NodeType.Hold;
-                node.time = float.Parse(curLine[1]) * beatLength;
+                node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
-                node.length = float.Parse(curLine[4]) * beatLength;
+                node.endTime = B2T(float.Parse(curLine[4]));
                 node.spawnTime = node.time - NoteTravelTime(node.edge);
                 node.effectTime = Settings.holdEffectLength;
                 result.numNotes++;
                 break;
             case "touch":
                 node.type = NodeType.Touch;
-                node.time = float.Parse(curLine[1]) * beatLength;
+                node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
                 node.spawnTime = node.time - NoteTravelTime(node.edge);
@@ -330,7 +288,7 @@ public class TrackPlayer : MonoBehaviour
                 break;
             case "double":
                 node.type = NodeType.Double;
-                node.time = float.Parse(curLine[1]) * beatLength;
+                node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
                 node.spawnTime = node.time - NoteTravelTime(node.edge);
@@ -338,28 +296,25 @@ public class TrackPlayer : MonoBehaviour
                 break;
             case "move":
                 node.type = NodeType.Move;
-                node.time = float.Parse(curLine[1]) * beatLength;
+                node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
-                node.length = float.Parse(curLine[3]) * beatLength;
+                node.endTime = B2T(float.Parse(curLine[3]));
                 node.spawnTime = node.time - Settings.moveFadeInTime;
                 break;
             case "backgroundcolor":
                 node.type = NodeType.BackgroundColor;
-                node.time = float.Parse(curLine[1]) * beatLength;
-                node.length = float.Parse(curLine[2]) * beatLength;
+                node.time = B2T(float.Parse(curLine[1]));
+                node.endTime = B2T(float.Parse(curLine[2]));
                 ColorUtility.TryParseHtmlString(curLine[3], out node.startColor);
                 ColorUtility.TryParseHtmlString(curLine[4], out node.endColor);
-                node.spawnTime = node.time - node.length;
+                node.spawnTime = node.time;
                 break;
             case "text":
                 node.type = NodeType.Text;
-                node.time = float.Parse(curLine[1]) * beatLength;
+                node.time = B2T(float.Parse(curLine[1]));
                 node.text = curLine[2];
-                node.length = float.Parse(curLine[3]) * beatLength;
+                node.endTime= B2T(float.Parse(curLine[3]));
                 node.spawnTime = node.time - Settings.textFadeInTime;
-                break;
-            case "bpm":
-                bpmChanges.Add((float.Parse(curLine[1]) * beatLength, float.Parse(curLine[2])));
                 break;
             case "speed":
                 break;
@@ -373,7 +328,19 @@ public class TrackPlayer : MonoBehaviour
 
     private float B2T(float b)
     {
+        float t = 0f, prevBeat = 0f, curLength = 60f / track.bpm;
 
+        foreach((float beat, float bpm) bc in bpmChanges)
+        {
+            if (b < bc.beat - prevBeat) return t + b * curLength;
+
+            b -= (bc.beat - prevBeat);
+            t += (bc.beat - prevBeat) * curLength;
+            curLength = 60f / bc.bpm;
+            prevBeat = bc.beat;
+        }
+
+        return t + b * curLength;
     }
 
     private Edge ToEdge(string s)
@@ -444,10 +411,10 @@ public class TrackPlayer : MonoBehaviour
                 note.node = Instantiate(hold, edge);
                 note.node.transform.localPosition = new Vector3(
                     Mathf.Lerp(-range / 2f + Settings.holdWidth / 2f, range / 2f - Settings.holdWidth / 2f, note.position),
-                    length + Settings.noteSpeed * note.length / 2f,
+                    length + Settings.noteSpeed * (note.endTime - note.time) / 2f,
                     0f
                 );
-                note.node.transform.localScale = new Vector3(Settings.holdWidth, Settings.holdHeight + Settings.noteSpeed * note.length, 1f);
+                note.node.transform.localScale = new Vector3(Settings.holdWidth, Settings.holdHeight + Settings.noteSpeed * (note.endTime - note.time), 1f);
                 break;
             case NodeType.Touch:
                 note.node = Instantiate(touch, edge);
@@ -555,7 +522,7 @@ public class TrackPlayer : MonoBehaviour
             Vector3 notePos = note.node.transform.localPosition;
             float difference = (float)ChartTime - note.time;
             notePos.y = Settings.noteSpeed * -difference;
-            if (note.type == NodeType.Hold) notePos.y += Settings.noteSpeed * note.length / 2f;
+            if (note.type == NodeType.Hold) notePos.y += Settings.noteSpeed * (note.endTime - note.time) / 2f;
             note.node.transform.localPosition = notePos;
 
             switch (note.type)
@@ -597,9 +564,9 @@ public class TrackPlayer : MonoBehaviour
                     Vector3 effectPos = note.node.transform.parent.TransformPoint(new Vector3(note.node.transform.localPosition.x, 0f, 0f));
                     if (note.hit)
                     {
-                        if (difference > note.length - Settings.holdTail)
+                        if (difference + note.time > note.endTime - Settings.holdTail)
                         {
-                            if (difference > note.length && note.scored)
+                            if (difference + note.time > note.endTime && note.scored)
                             {
                                 RemoveNode(ref curNotes, ref i);
                             }
@@ -820,28 +787,28 @@ public class TrackPlayer : MonoBehaviour
                 _ => Vector3.up
             };
 
-            float difference = (float)ChartTime - move.time;
+            float chartTime = (float)ChartTime;
             Color clearFadeIn = Settings.moveFadeInColor;
             Color clearFadeOut = Settings.moveColor;
             clearFadeIn.a = 0f;
             clearFadeOut.a = 0f;
 
             float strength = 1f;
-            if (difference < 0f) strength = (1f + difference / Settings.moveFadeInTime) * Settings.moveFadeInStrength;
-            else if (difference > move.length) strength = 1f - (difference - move.length) / Settings.moveFadeOutTime;
+            if (chartTime < move.time) strength = (1f + (chartTime - move.time) / Settings.moveFadeInTime) * Settings.moveFadeInStrength;
+            else if (chartTime > move.endTime) strength = 1f - (chartTime - move.endTime) / Settings.moveFadeOutTime;
 
             direction += edge * Settings.moveSpeed * strength;
 
-            if (difference > move.length + Settings.moveFadeOutTime)
+            if (chartTime > move.endTime + Settings.moveFadeOutTime)
                 RemoveNode(ref curMoves, ref i);
-            else if (difference > move.length)
-                move.sprite.color = Color.Lerp(Settings.moveColor, clearFadeOut, (difference - move.length) / Settings.moveFadeOutTime);
-            else if (difference > Settings.moveHighlightTime)
+            else if (chartTime > move.endTime)
+                move.sprite.color = Color.Lerp(Settings.moveColor, clearFadeOut, (chartTime - move.endTime) / Settings.moveFadeOutTime);
+            else if (chartTime > move.time + Settings.moveHighlightTime)
                 move.sprite.color = Settings.moveColor;
-            else if (difference > 0f)
-                move.sprite.color = Color.Lerp(Settings.moveHighlightColor, Settings.moveColor, difference / Settings.moveHighlightTime);
+            else if (chartTime > move.time)
+                move.sprite.color = Color.Lerp(Settings.moveHighlightColor, Settings.moveColor, (chartTime - move.time) / Settings.moveHighlightTime);
             else
-                move.sprite.color = Color.Lerp(clearFadeIn, Settings.moveFadeInColor, 1f + difference / Settings.moveFadeInTime);
+                move.sprite.color = Color.Lerp(clearFadeIn, Settings.moveFadeInColor, 1f + (chartTime - move.time) / Settings.moveFadeInTime);
         }
 
         if (Keyboard.current.upArrowKey.isPressed)
@@ -864,25 +831,28 @@ public class TrackPlayer : MonoBehaviour
         for (int i = 0; i < curEffects.Count; i++)
         {
             Node effect = curEffects[i];
-            float difference = (float)ChartTime - effect.time;
+            float chartTime = (float)ChartTime;
 
             switch (effect.type)
             {
                 case NodeType.BackgroundColor:
-                    if (difference > 0f)
+                    if (ChartTime > effect.endTime)
+                    {
+                        cam.backgroundColor = effect.endColor;
                         RemoveNode(ref curEffects, ref i);
+                    }
                     else
-                        cam.backgroundColor = Color.Lerp(effect.startColor, effect.endColor, 1f + difference / effect.length);
+                        cam.backgroundColor = Color.Lerp(effect.startColor, effect.endColor, (chartTime - effect.time) / (effect.endTime - effect.time));
                     break;
                 case NodeType.Text:
-                    if (difference > effect.length + Settings.textFadeOutTime)
+                    if (chartTime > effect.endTime + Settings.textFadeOutTime)
                         RemoveNode(ref curEffects, ref i);
-                    else if (difference > effect.length)
-                        effect.tmp.color = Color.Lerp(Settings.textColor, Settings.textColorClear, (difference - effect.length) / Settings.textFadeOutTime);
-                    else if (difference > 0f)
+                    else if (chartTime > effect.endTime)
+                        effect.tmp.color = Color.Lerp(Settings.textColor, Settings.textColorClear, (chartTime - effect.endTime) / Settings.textFadeOutTime);
+                    else if (chartTime > effect.time)
                         effect.tmp.color = Settings.textColor;
                     else
-                        effect.tmp.color = Color.Lerp(Settings.textColorClear, Settings.textColor, 1f + difference / Settings.textFadeInTime);
+                        effect.tmp.color = Color.Lerp(Settings.textColorClear, Settings.textColor, 1f + (chartTime - effect.time) / Settings.textFadeInTime);
                     break;
                 default:
                 Debug.LogError("Unimplemented Effect: " + effect.type);
