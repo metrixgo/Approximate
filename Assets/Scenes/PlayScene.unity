@@ -280,7 +280,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -110, y: 25}
+  m_AnchoredPosition: {x: -105, y: 20}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &470186699
@@ -1008,7 +1008,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 110, y: -20}
+  m_AnchoredPosition: {x: 105, y: -15}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1117889610
@@ -1145,7 +1145,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 110, y: 25}
+  m_AnchoredPosition: {x: 105, y: 20}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1131803937
@@ -1490,8 +1490,8 @@ MonoBehaviour:
   comboText: {fileID: 1117889610}
   titleText: {fileID: 1131803937}
   levelText: {fileID: 470186699}
-  music: {fileID: 754270388}
-  effects: {fileID: 2066856383}
+  musicPlayer: {fileID: 754270388}
+  effectsPlayer: {fileID: 2066856383}
   tap: {fileID: 3836476672853796546, guid: b5a45c54d91aa8944aa1f5eeba82bddf, type: 3}
   tapSound: {fileID: 8300000, guid: 6ec3772f72f74e14d971b3618a7e114e, type: 3}
   hold: {fileID: 3836476672853796546, guid: c35a6bfa661dcf44fbca1a5e5b611989, type: 3}
@@ -1570,7 +1570,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -110, y: -20}
+  m_AnchoredPosition: {x: -105, y: -15}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1779469718

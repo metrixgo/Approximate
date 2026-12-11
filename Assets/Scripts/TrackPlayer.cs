@@ -36,7 +36,6 @@ public class Node
 {
     public NodeType type;
     public float time;
-    public float spawnTime;
     public float endTime;
 
     public GameObject node;
@@ -85,10 +84,10 @@ public class TrackPlayer : MonoBehaviour
     [SerializeField] private TextMeshProUGUI comboText;
     [SerializeField] private TextMeshProUGUI titleText;
     [SerializeField] private TextMeshProUGUI levelText;
-    
+
     [Header("AudioSources")]
-    [SerializeField] private AudioSource music;
-    [SerializeField] private AudioSource effects;
+    [SerializeField] private AudioSource musicPlayer;
+    [SerializeField] private AudioSource effectsPlayer;
 
     [Header("Nodes")]
     [SerializeField] private GameObject tap;
@@ -116,12 +115,16 @@ public class TrackPlayer : MonoBehaviour
     private Color curColor = Settings.backgroundColor;
     private float curSpeed = Settings.noteSpeed;
 
-    private List<Node> chart = new List<Node>();
+    private List<Node> notes = new List<Node>();
+    private int notesIdx = 0;
+    private List<Node> moves = new List<Node>();
+    private int movesIdx = 0;
+    private List<Node> effects = new List<Node>();
+    private int effectsIdx = 0;
     private List<Node> curNotes = new List<Node>();
     private List<Node> curMoves = new List<Node>();
     private List<Node> curEffects = new List<Node>();
-    private System.Comparison<Node> sortNotes;
-    private int spawnIdx = 0;
+    //private System.Comparison<Node> sortNotes;
 
     private float score = 0;
     private int combo = 0;
@@ -151,13 +154,13 @@ public class TrackPlayer : MonoBehaviour
 
         startTime = AudioSettings.dspTime + track.clipOffset;
 
-        music.clip = track.clip;
-        music.PlayScheduled(startTime);
+        musicPlayer.clip = track.clip;
+        musicPlayer.PlayScheduled(startTime);
 
-        music.volume = Settings.musicVolume;
-        effects.volume = Settings.effectsVolume;
+        musicPlayer.volume = Settings.musicVolume;
+        effectsPlayer.volume = Settings.effectsVolume;
 
-        if(track.bpmChanges != null)
+        if (track.bpmChanges != null)
             foreach (string line in track.bpmChanges.text.Split("\n"))
                 AddBPM(line);
 
@@ -166,62 +169,56 @@ public class TrackPlayer : MonoBehaviour
         foreach (string line in track.chart.text.Split("\n"))
             AddChart(line);
 
-        chart.Sort((a, b) => a.spawnTime.CompareTo(b.spawnTime));
+        notes.Sort((a, b) =>
+        {
+            float aTime = a.time - NoteTravelTime(a);
+            float bTime = b.time - NoteTravelTime(b);
+            return aTime.CompareTo(bTime);
+        }
+        );
+        moves.Sort((a, b) => a.time.CompareTo(b.time));
+        effects.Sort((a, b) =>
+        {
+            float aTime = a.time;
+            float bTime = b.time;
+            if (a.type == NodeType.Text) aTime -= Settings.textFadeInTime;
+            if (b.type == NodeType.Text) bTime -= Settings.textFadeInTime;
+            return aTime.CompareTo(bTime);
+        }
+        );
 
-        sortNotes = (a, b) =>
+        /*sortNotes = (a, b) =>
         {
             float curTime = (float)ChartTime;
             float aTime = Mathf.Abs(a.time - curTime);
             float bTime = Mathf.Abs(b.time - curTime);
             if (aTime == bTime) return a.type.CompareTo(b.type);
             return aTime.CompareTo(bTime);
-        };
+        };*/
     }
 
     private void Update()
     {
         titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
 
-        while (spawnIdx < chart.Count && ChartTime > chart[spawnIdx].spawnTime)
-        {
-            switch (chart[spawnIdx].type)
-            {
-                case NodeType.Tap:
-                    SpawnNote(spawnIdx);
-                    break;
-                case NodeType.Hold:
-                    SpawnNote(spawnIdx);
-                    break;
-                case NodeType.Touch:
-                    SpawnNote(spawnIdx);
-                    break;
-                case NodeType.Double:
-                    SpawnNote(spawnIdx);
-                    break;
-                case NodeType.Move:
-                    SpawnMove(spawnIdx);
-                    break;
-                case NodeType.BackgroundColor:
-                    SpawnEffect(spawnIdx);
-                    break;
-                case NodeType.Text:
-                    SpawnEffect(spawnIdx);
-                    break;
-                case NodeType.Speed:
-                    SpawnEffect(spawnIdx);
-                    break;
-                default:
-                    Debug.LogError("Unimplemented Type: " + chart[spawnIdx].type);
-                    break;
-            }
-            spawnIdx++;
-        }
+        while (notesIdx < notes.Count &&
+            ChartTime > notes[notesIdx].time - NoteTravelTime(notes[notesIdx]))
+                SpawnNote();
+
+        while (movesIdx < moves.Count &&
+            ChartTime > moves[movesIdx].time - Settings.moveFadeInTime)
+                SpawnMove();
+
+        while (effectsIdx < effects.Count &&
+            ((effects[effectsIdx].type == NodeType.Text && ChartTime > effects[effectsIdx].time - Settings.textFadeInTime) ||
+                ChartTime > effects[effectsIdx].time))
+                SpawnEffect();
 
         HandleNotes();
         HandleMoves();
         HandleEffects();
 
-        if(ChartTime > track.clip.length + track.clipTail)
+        if (ChartTime > track.clip.length + track.clipTail)
         {
             result.score = (int)Mathf.Round(score);
             ResultManager.track = track;
@@ -271,8 +268,8 @@ public class TrackPlayer : MonoBehaviour
                 node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
-                node.spawnTime = node.time - NoteTravelTime(node.edge);
                 result.numNotes++;
+                notes.Add(node);
                 break;
             case "hold":
                 node.type = NodeType.Hold;
@@ -280,46 +277,46 @@ public class TrackPlayer : MonoBehaviour
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
                 node.endTime = B2T(float.Parse(curLine[4]));
-                node.spawnTime = node.time - NoteTravelTime(node.edge);
                 node.effectTime = Settings.holdEffectLength;
                 result.numNotes++;
+                notes.Add(node);
                 break;
             case "touch":
                 node.type = NodeType.Touch;
                 node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
-                node.spawnTime = node.time - NoteTravelTime(node.edge);
                 result.numNotes++;
+                notes.Add(node);
                 break;
             case "double":
                 node.type = NodeType.Double;
                 node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
-                node.spawnTime = node.time - NoteTravelTime(node.edge);
                 result.numNotes++;
+                notes.Add(node);
                 break;
             case "move":
                 node.type = NodeType.Move;
                 node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.endTime = B2T(float.Parse(curLine[3]));
-                node.spawnTime = node.time - Settings.moveFadeInTime;
+                moves.Add(node);
                 break;
             case "backgroundcolor":
                 node.type = NodeType.BackgroundColor;
                 node.time = B2T(float.Parse(curLine[1]));
                 node.endTime = B2T(float.Parse(curLine[2]));
                 ColorUtility.TryParseHtmlString(curLine[3], out node.endColor);
-                node.spawnTime = node.time;
+                effects.Add(node);
                 break;
             case "text":
                 node.type = NodeType.Text;
                 node.time = B2T(float.Parse(curLine[1]));
                 node.text = curLine[2];
-                node.endTime= B2T(float.Parse(curLine[3]));
-                node.spawnTime = node.time - Settings.textFadeInTime;
+                node.endTime = B2T(float.Parse(curLine[3]));
+                effects.Add(node);
                 break;
             case "speed":
                 node.type = NodeType.Speed;
@@ -327,21 +324,19 @@ public class TrackPlayer : MonoBehaviour
                 node.endTime = B2T(float.Parse(curLine[2]));
                 if (curLine[3].ToLower() == "reset") node.endSpeed = Settings.noteSpeed;
                 else node.endSpeed = float.Parse(curLine[3]);
-                node.spawnTime = node.time;
+                effects.Add(node);
                 break;
             default:
                 Debug.LogError("Unknown Node Type: " + curLine[0]);
                 break;
         }
-
-        chart.Add(node);
     }
 
     private float B2T(float b)
     {
         float t = 0f, prevBeat = 0f, curLength = 60f / track.bpm;
 
-        foreach((float beat, float bpm) bc in bpmChanges)
+        foreach ((float beat, float bpm) bc in bpmChanges)
         {
             if (b < bc.beat - prevBeat) return t + b * curLength;
 
@@ -366,17 +361,19 @@ public class TrackPlayer : MonoBehaviour
         return Edge.Up;
     }
 
-    private float NoteTravelTime(Edge edge)
+    private float NoteTravelTime(Node note)
     {
+        Edge edge = note.edge;
+
         if (edge == Edge.Up || edge == Edge.Down) return Settings.boxHeight / curSpeed;
         else if (edge == Edge.Left || edge == Edge.Right) return Settings.boxWidth / curSpeed;
         else Debug.LogError("Unknown Edge: " + edge);
         return 0f;
     }
 
-    private void SpawnNote(int idx)
+    private void SpawnNote()
     {
-        Node note = chart[idx];
+        Node note = notes[notesIdx++];
         Transform edge = upLane;
         float range = Settings.boxWidth;
         float length = Settings.boxHeight;
@@ -454,12 +451,12 @@ public class TrackPlayer : MonoBehaviour
         curNotes.Add(note);
     }
 
-    private void SpawnMove(int idx)
+    private void SpawnMove()
     {
-        Node note = chart[idx];
+        Node move = moves[movesIdx++];
         Transform edge = upLane;
         float range = Settings.boxWidth;
-        switch (note.edge)
+        switch (move.edge)
         {
             case Edge.Up:
                 edge = upLane;
@@ -478,20 +475,20 @@ public class TrackPlayer : MonoBehaviour
                 range = Settings.boxHeight;
                 break;
             default:
-                Debug.LogError("Unknown Edge: " + note.edge);
+                Debug.LogError("Unknown Edge: " + move.edge);
                 break;
         }
 
-        note.node = Instantiate(move, edge);
-        note.node.transform.localPosition = new Vector3(0f, -Settings.moveHeight / 2f - Settings.boxThickness / 2f, 1f);
-        note.node.transform.localScale = new Vector3(range + Settings.boxThickness * 2f, Settings.moveHeight, 1f);
-        note.sprite = note.node.GetComponent<SpriteRenderer>();
-        curMoves.Add(note);
+        move.node = Instantiate(this.move, edge);
+        move.node.transform.localPosition = new Vector3(0f, -Settings.moveHeight / 2f - Settings.boxThickness / 2f, 1f);
+        move.node.transform.localScale = new Vector3(range + Settings.boxThickness * 2f, Settings.moveHeight, 1f);
+        move.sprite = move.node.GetComponent<SpriteRenderer>();
+        curMoves.Add(move);
     }
 
-    private void SpawnEffect(int idx)
+    private void SpawnEffect()
     {
-        Node effect = chart[idx];
+        Node effect = effects[effectsIdx++];
 
         switch (effect.type)
         {
@@ -510,7 +507,7 @@ public class TrackPlayer : MonoBehaviour
                 break;
         }
 
-        curEffects.Add(chart[idx]);
+        curEffects.Add(effect);
     }
 
     private void HandleNotes()
@@ -537,7 +534,11 @@ public class TrackPlayer : MonoBehaviour
             Vector3 notePos = note.node.transform.localPosition;
             float difference = (float)ChartTime - note.time;
             notePos.y = curSpeed * -difference;
-            if (note.type == NodeType.Hold) notePos.y += curSpeed * (note.endTime - note.time) / 2f;
+            if (note.type == NodeType.Hold)
+            {
+                notePos.y += curSpeed * (note.endTime - note.time) / 2f;
+                note.node.transform.localScale = new Vector3(Settings.holdWidth, Settings.holdHeight + curSpeed * (note.endTime - note.time), 1f);
+            }
             note.node.transform.localPosition = notePos;
 
             switch (note.type)
@@ -548,7 +549,7 @@ public class TrackPlayer : MonoBehaviour
                         ScoreNote(Judge.Perfect);
                         PlayNoteEffect(Judge.Perfect, note.node.transform.position);
                         RemoveNode(ref curNotes, ref i);
-                        effects.PlayOneShot(tapSound);
+                        effectsPlayer.PlayOneShot(tapSound);
                         numPresses--;
                     }
                     else if (numPresses > 0 && Mathf.Abs(difference) < Settings.goodRange)
@@ -556,7 +557,7 @@ public class TrackPlayer : MonoBehaviour
                         ScoreNote(Judge.Good);
                         PlayNoteEffect(Judge.Good, note.node.transform.position);
                         RemoveNode(ref curNotes, ref i);
-                        effects.PlayOneShot(tapSound);
+                        effectsPlayer.PlayOneShot(tapSound);
                         numPresses--;
                     }
                     else if (numPresses > 0 && Mathf.Abs(difference) < Settings.badRange)
@@ -564,7 +565,7 @@ public class TrackPlayer : MonoBehaviour
                         ScoreNote(Judge.Bad);
                         PlayNoteEffect(Judge.Bad, note.node.transform.position);
                         RemoveNode(ref curNotes, ref i);
-                        effects.PlayOneShot(tapSound);
+                        effectsPlayer.PlayOneShot(tapSound);
                         numPresses--;
                     }
                     else if (difference > Settings.goodRange)
@@ -645,7 +646,7 @@ public class TrackPlayer : MonoBehaviour
                             PlayNoteEffect(Judge.Perfect, effectPos);
                             note.hit = true;
                             note.judge = Judge.Perfect;
-                            effects.PlayOneShot(holdSound);
+                            effectsPlayer.PlayOneShot(holdSound);
                             numPresses--;
                         }
                         else if (numPresses > 0 && Mathf.Abs(difference) < Settings.goodRange)
@@ -653,7 +654,7 @@ public class TrackPlayer : MonoBehaviour
                             PlayNoteEffect(Judge.Good, effectPos);
                             note.hit = true;
                             note.judge = Judge.Good;
-                            effects.PlayOneShot(holdSound);
+                            effectsPlayer.PlayOneShot(holdSound);
                             numPresses--;
                         }
                         else if (difference > Settings.goodRange)
@@ -681,7 +682,7 @@ public class TrackPlayer : MonoBehaviour
                     {
                         ScoreNote(Judge.Perfect);
                         PlayNoteEffect(Judge.Perfect, note.node.transform.position);
-                        effects.PlayOneShot(touchSound);
+                        effectsPlayer.PlayOneShot(touchSound);
                         RemoveNode(ref curNotes, ref i);
                     }
                     break;
@@ -695,7 +696,7 @@ public class TrackPlayer : MonoBehaviour
                                 ScoreNote(note.judge);
                                 PlayNoteEffect(note.judge, note.node.transform.position);
                                 RemoveNode(ref curNotes, ref i);
-                                effects.PlayOneShot(doubleSound);
+                                effectsPlayer.PlayOneShot(doubleSound);
                                 numPresses--;
                             }
                             else if (numPresses > 1)
@@ -703,7 +704,7 @@ public class TrackPlayer : MonoBehaviour
                                 ScoreNote(Judge.Perfect);
                                 PlayNoteEffect(Judge.Perfect, note.node.transform.position);
                                 RemoveNode(ref curNotes, ref i);
-                                effects.PlayOneShot(doubleSound);
+                                effectsPlayer.PlayOneShot(doubleSound);
                                 numPresses -= 2;
                             }
                             else
@@ -721,7 +722,7 @@ public class TrackPlayer : MonoBehaviour
                                 ScoreNote(judge);
                                 PlayNoteEffect(judge, note.node.transform.position);
                                 RemoveNode(ref curNotes, ref i);
-                                effects.PlayOneShot(doubleSound);
+                                effectsPlayer.PlayOneShot(doubleSound);
                                 numPresses--;
                             }
                             else if (numPresses > 1)
@@ -729,7 +730,7 @@ public class TrackPlayer : MonoBehaviour
                                 ScoreNote(Judge.Good);
                                 PlayNoteEffect(Judge.Good, note.node.transform.position);
                                 RemoveNode(ref curNotes, ref i);
-                                effects.PlayOneShot(doubleSound);
+                                effectsPlayer.PlayOneShot(doubleSound);
                                 numPresses -= 2;
                             }
                             else
@@ -746,7 +747,7 @@ public class TrackPlayer : MonoBehaviour
                                 ScoreNote(Judge.Bad);
                                 PlayNoteEffect(Judge.Bad, note.node.transform.position);
                                 RemoveNode(ref curNotes, ref i);
-                                effects.PlayOneShot(doubleSound);
+                                effectsPlayer.PlayOneShot(doubleSound);
                                 numPresses--;
                             }
                             else if (numPresses > 1)
@@ -754,7 +755,7 @@ public class TrackPlayer : MonoBehaviour
                                 ScoreNote(Judge.Bad);
                                 PlayNoteEffect(Judge.Bad, note.node.transform.position);
                                 RemoveNode(ref curNotes, ref i);
-                                effects.PlayOneShot(doubleSound);
+                                effectsPlayer.PlayOneShot(doubleSound);
                                 numPresses -= 2;
                             }
                             else
@@ -880,8 +881,8 @@ public class TrackPlayer : MonoBehaviour
                         curSpeed = Mathf.Lerp(effect.startSpeed, effect.endSpeed, (chartTime - effect.time) / (effect.endTime - effect.time));
                     break;
                 default:
-                Debug.LogError("Unimplemented Effect: " + effect.type);
-                break;
+                    Debug.LogError("Unimplemented Effect: " + effect.type);
+                    break;
             }
         }
     }
