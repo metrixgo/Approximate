@@ -244,7 +244,7 @@ public class TrackPlayer : MonoBehaviour
         for (int i = 0; i < curLine.Length; i++)
             curLine[i] = curLine[i].Trim();
 
-        bpmChanges.Add(new(float.Parse(curLine[0]), float.Parse(curLine[1])));
+        bpmChanges.Add((float.Parse(curLine[0]), float.Parse(curLine[1])));
     }
 
     private void AddChart(string line)

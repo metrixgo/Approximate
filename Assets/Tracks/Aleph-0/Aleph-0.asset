@@ -20,7 +20,7 @@ MonoBehaviour:
   previewStart: 25
   bpm: 250
   clipOffset: 2
-  chartOffset: -0.027
+  chartOffset: 6.72
   clipTail: 0
   chart: {fileID: 4900000, guid: 56bca500274619b4abf0676244b7007c, type: 3}
   bpmChanges: {fileID: 4900000, guid: 34fd02f5d6005bc4fba8146471c9c738, type: 3}
