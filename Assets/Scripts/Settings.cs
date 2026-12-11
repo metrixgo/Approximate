@@ -63,5 +63,6 @@ public static class Settings
     public static int comboScore = 60000;
 
     //Screen
+    public static Color backgroundColor = Color.black;
     public static float transitionTime = 0.5f;
 }

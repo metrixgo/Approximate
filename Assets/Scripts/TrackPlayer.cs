@@ -49,7 +49,8 @@ public class Node
     public float effectTime;
     public Judge judge;
 
-    public float speed;
+    public float startSpeed;
+    public float endSpeed;
 
     public Color startColor;
     public Color endColor;
@@ -112,6 +113,8 @@ public class TrackPlayer : MonoBehaviour
     private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - Settings.offset;
 
     private List<(float beat, float bpm)> bpmChanges = new List<(float, float)>();
+    private Color curColor = Settings.backgroundColor;
+    private float curSpeed = Settings.noteSpeed;
 
     private List<Node> chart = new List<Node>();
     private List<Node> curNotes = new List<Node>();
@@ -204,6 +207,9 @@ public class TrackPlayer : MonoBehaviour
                 case NodeType.Text:
                     SpawnEffect(spawnIdx);
                     break;
+                case NodeType.Speed:
+                    SpawnEffect(spawnIdx);
+                    break;
                 default:
                     Debug.LogError("Unimplemented Type: " + chart[spawnIdx].type);
                     break;
@@ -211,7 +217,7 @@ public class TrackPlayer : MonoBehaviour
             spawnIdx++;
         }
 
-        JudgeNotes();
+        HandleNotes();
         HandleMoves();
         HandleEffects();
 
@@ -305,8 +311,7 @@ public class TrackPlayer : MonoBehaviour
                 node.type = NodeType.BackgroundColor;
                 node.time = B2T(float.Parse(curLine[1]));
                 node.endTime = B2T(float.Parse(curLine[2]));
-                ColorUtility.TryParseHtmlString(curLine[3], out node.startColor);
-                ColorUtility.TryParseHtmlString(curLine[4], out node.endColor);
+                ColorUtility.TryParseHtmlString(curLine[3], out node.endColor);
                 node.spawnTime = node.time;
                 break;
             case "text":
@@ -317,6 +322,12 @@ public class TrackPlayer : MonoBehaviour
                 node.spawnTime = node.time - Settings.textFadeInTime;
                 break;
             case "speed":
+                node.type = NodeType.Speed;
+                node.time = B2T(float.Parse(curLine[1]));
+                node.endTime = B2T(float.Parse(curLine[2]));
+                if (curLine[3].ToLower() == "reset") node.endSpeed = Settings.noteSpeed;
+                else node.endSpeed = float.Parse(curLine[3]);
+                node.spawnTime = node.time;
                 break;
             default:
                 Debug.LogError("Unknown Node Type: " + curLine[0]);
@@ -357,8 +368,8 @@ public class TrackPlayer : MonoBehaviour
 
     private float NoteTravelTime(Edge edge)
     {
-        if (edge == Edge.Up || edge == Edge.Down) return Settings.boxHeight / Settings.noteSpeed;
-        else if (edge == Edge.Left || edge == Edge.Right) return Settings.boxWidth / Settings.noteSpeed;
+        if (edge == Edge.Up || edge == Edge.Down) return Settings.boxHeight / curSpeed;
+        else if (edge == Edge.Left || edge == Edge.Right) return Settings.boxWidth / curSpeed;
         else Debug.LogError("Unknown Edge: " + edge);
         return 0f;
     }
@@ -411,10 +422,10 @@ public class TrackPlayer : MonoBehaviour
                 note.node = Instantiate(hold, edge);
                 note.node.transform.localPosition = new Vector3(
                     Mathf.Lerp(-range / 2f + Settings.holdWidth / 2f, range / 2f - Settings.holdWidth / 2f, note.position),
-                    length + Settings.noteSpeed * (note.endTime - note.time) / 2f,
+                    length + curSpeed * (note.endTime - note.time) / 2f,
                     0f
                 );
-                note.node.transform.localScale = new Vector3(Settings.holdWidth, Settings.holdHeight + Settings.noteSpeed * (note.endTime - note.time), 1f);
+                note.node.transform.localScale = new Vector3(Settings.holdWidth, Settings.holdHeight + curSpeed * (note.endTime - note.time), 1f);
                 break;
             case NodeType.Touch:
                 note.node = Instantiate(touch, edge);
@@ -485,6 +496,7 @@ public class TrackPlayer : MonoBehaviour
         switch (effect.type)
         {
             case NodeType.BackgroundColor:
+                effect.startColor = curColor;
                 break;
             case NodeType.Text:
                 effect.node = Instantiate(text, canvas);
@@ -493,12 +505,15 @@ public class TrackPlayer : MonoBehaviour
                 effect.tmp.text = effect.text;
                 effect.tmp.color = Color.clear;
                 break;
+            case NodeType.Speed:
+                effect.startSpeed = curSpeed;
+                break;
         }
 
         curEffects.Add(chart[idx]);
     }
 
-    private void JudgeNotes()
+    private void HandleNotes()
     {
         int numPresses = 0;
         bool pressed = false;
@@ -521,8 +536,8 @@ public class TrackPlayer : MonoBehaviour
             Node note = curNotes[i];
             Vector3 notePos = note.node.transform.localPosition;
             float difference = (float)ChartTime - note.time;
-            notePos.y = Settings.noteSpeed * -difference;
-            if (note.type == NodeType.Hold) notePos.y += Settings.noteSpeed * (note.endTime - note.time) / 2f;
+            notePos.y = curSpeed * -difference;
+            if (note.type == NodeType.Hold) notePos.y += curSpeed * (note.endTime - note.time) / 2f;
             note.node.transform.localPosition = notePos;
 
             switch (note.type)
@@ -839,6 +854,7 @@ public class TrackPlayer : MonoBehaviour
                     if (ChartTime > effect.endTime)
                     {
                         cam.backgroundColor = effect.endColor;
+                        curColor = effect.endColor;
                         RemoveNode(ref curEffects, ref i);
                     }
                     else
@@ -853,6 +869,15 @@ public class TrackPlayer : MonoBehaviour
                         effect.tmp.color = Settings.textColor;
                     else
                         effect.tmp.color = Color.Lerp(Settings.textColorClear, Settings.textColor, 1f + (chartTime - effect.time) / Settings.textFadeInTime);
+                    break;
+                case NodeType.Speed:
+                    if (ChartTime > effect.endTime)
+                    {
+                        curSpeed = effect.endSpeed;
+                        RemoveNode(ref curEffects, ref i);
+                    }
+                    else
+                        curSpeed = Mathf.Lerp(effect.startSpeed, effect.endSpeed, (chartTime - effect.time) / (effect.endTime - effect.time));
                     break;
                 default:
                 Debug.LogError("Unimplemented Effect: " + effect.type);

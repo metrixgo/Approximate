@@ -2,6 +2,10 @@ tap;0;down;0.2
 tap;0;down;0.4
 tap;0;down;0.6
 tap;0;down;0.8
+//speed;3.3;1
+//speed;3.4375;reset
+//need to implement stuff to let note enter faster
+
 tap;10;down;0.2
 tap;10;down;0.4
 tap;11;down;0.4
@@ -202,6 +206,9 @@ tap;91.9375;down;0.4
 hold;92.5;down;0.4;100
 hold;92.5;down;0.6;100
 tap;115;down;0.6
+
+//start speeding up
+speed;116;266;25
 tap;116;down;0.2
 tap;116;down;0.8
 tap;117;down;0.8
@@ -474,6 +481,8 @@ tap;265;down;0.2
 tap;265.5;down;0.8
 tap;266;down;0.2
 tap;266;down;0.8
+
+//TEPMTATION
 tap;282;down;0.2
 tap;282.5;down;0.8
 tap;283;down;0.6
