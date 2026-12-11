@@ -14,7 +14,7 @@ tap;11;down;0.15
 tap;11.25;down;0.4
 tap;11.5;down;0.6
 tap;11.75;down;0.85
-tap;12;down;0.8
+tap;12;down;0.4
 tap;13;down;0.4
 tap;13.5;down;0.4
 tap;14;down;0.1
@@ -84,8 +84,12 @@ tap;45.5;down;0.5
 tap;46;down;0.4
 tap;46.5;down;0.6
 tap;47;down;0.8
-double;48;down;0.4
-double;48;down;0.6
+double;48;down;0.2
+double;48;down;0.7
+move;48;up;48.5
+move;48;up;48.5
+move;48;up;48.5
+move;48;up;48.5
 
 speed;48;48;0.5
 speed;50;50;reset
@@ -223,7 +227,7 @@ speed;95.8125;95.8125;0.5
 speed;95.9375;95.9375;1
 speed;96.125;96.125;reset
 speed;98.3125;98.3125;1
-speed;98.4;116;6
+speed;98.4;100;6
 
 tap;115;down;0.6
 //start speeding up
@@ -259,6 +263,7 @@ tap;131;down;0.5
 tap;131;down;0.8
 tap;132;down;0.1
 tap;132;down;0.8
+
 tap;133;down;0.3
 tap;133.5;down;0.6
 tap;134;down;0.5
@@ -288,6 +293,7 @@ tap;147;down;0.5
 tap;147;down;0.8
 tap;148;down;0.1
 tap;148;down;0.6
+
 tap;149;down;0.7
 tap;149.5;down;0.4
 tap;150;down;0.1
@@ -317,6 +323,7 @@ tap;163;down;0.1
 tap;163;down;0.3
 tap;164;down;0.3
 tap;164;down;0.5
+
 tap;165;down;0.6
 tap;165.5;down;0.9
 tap;166;down;0.8
@@ -344,6 +351,8 @@ tap;178;down;0.5
 tap;178;down;0.3
 tap;179;down;0.2
 tap;179;down;0.8
+
+//faster half
 tap;180;down;0.2
 tap;180.5;down;0.6
 tap;181;down;0.2
@@ -351,7 +360,7 @@ tap;181.5;down;0.8
 tap;182;down;0.1
 tap;182.5;down;0.5
 tap;183;down;0.7
-tap;184;down;0.9
+tap;184;down;0.9 
 tap;184.5;down;0.5
 tap;185;down;0.3
 tap;185.5;down;0.7
@@ -373,6 +382,7 @@ tap;194;down;0.3
 tap;194;down;0.6
 tap;195;down;0.4
 tap;195;down;0.7
+
 tap;196;down;0.9
 tap;196.5;down;0.6
 tap;197;down;0.4
@@ -402,6 +412,7 @@ tap;210;down;0.4
 tap;210;down;0.7
 tap;211;down;0.5
 tap;211;down;0.8
+
 tap;212;down;0.9
 tap;212.5;down;0.7
 tap;213;down;0.9
@@ -421,7 +432,7 @@ tap;220.5;down;0.7
 tap;221;down;0.4
 tap;221.5;down;0.4
 tap;222;down;0.1
-tap;222.5;down;0.5
+tap;222.5;down;0.1
 tap;223;down;0.8
 tap;224;down;0.4
 tap;224;down;0.7
@@ -431,6 +442,7 @@ tap;226;down;0.6
 tap;226;down;0.9
 tap;227;down;0.7
 tap;227;down;1
+
 tap;228;down;0.8
 tap;228.5;down;0.4
 tap;229;down;0.6
@@ -445,12 +457,12 @@ tap;233.5;down;0.4
 tap;234;down;0.2
 tap;234.5;down;0.7
 tap;235;down;0.5
-tap;236;down;0.9
+tap;236;down;0.7
 tap;236.5;down;0.7
 tap;237;down;0.2
-tap;237.5;down;0.6
+tap;237.5;down;0.2
 tap;238;down;0.8
-tap;238.5;down;0.4
+tap;238.5;down;0.8
 tap;239;down;0.1
 tap;240;down;0.4
 tap;240;down;0.6
@@ -501,7 +513,7 @@ tap;265.5;down;0.7
 tap;266;down;0.3
 tap;266;down;0.5
 
-//TEPMTATION
+//TEMPTATION
 tap;282;down;0.9
 tap;282.5;down;0.7
 tap;283;down;0.75
@@ -538,6 +550,7 @@ hold;298;down;0.5;304
 move;298;down;304
 speed;298;298;reset
 
+//start jumping
 tap;305;down;0.6
 tap;306;down;0.2
 tap;306;down;0.6
@@ -548,7 +561,8 @@ tap;307.5;down;0.8
 tap;308;down;0.8
 tap;308.5;down;0.4
 tap;309;down;0.2
-hold;309;down;0.8;313
+hold;309;down;0.8;312
+move;309;down;312
 speed;309;309;6
 speed;312;312;reset
 tap;313;down;0.6
@@ -561,7 +575,8 @@ tap;315.5;down;0.6
 tap;316;down;0.2
 tap;316.5;down;0.4
 tap;317;down;0.8
-hold;317;down;0.2;319
+hold;317;down;0.2;318
+move;317;down;318
 speed;317;317;6
 speed;318;318;reset
 tap;319;down;0.6
@@ -580,7 +595,8 @@ tap;323.5;down;0.8
 tap;324;down;0.8
 tap;324.5;down;0.6
 tap;325;down;0.2
-hold;325;down;0.8;329
+hold;325;down;0.8;328
+move;325;down;328
 speed;325;325;6
 speed;328;328;reset
 tap;329;down;0.4
@@ -593,7 +609,8 @@ tap;331.5;down;0.4
 tap;332;down;0.2
 tap;332.5;down;0.6
 tap;333;down;0.8
-hold;333;down;0.2;335
+hold;333;down;0.2;334
+move;333;down;334
 speed;333;333;6
 speed;334;334;reset
 tap;335;down;0.4
@@ -611,6 +628,7 @@ tap;342;down;0.6
 tap;343;down;0.4
 tap;344;down;0.2
 tap;345;down;0.8
+tap;345;down;0.8
 
 speed;346;354;6
 hold;346;down;0.4;347
@@ -622,30 +640,31 @@ hold;351;down;0.2;352
 hold;352;down;0.6;353
 tap;353;down;0.8
 
-//middle transition
-hold;354;down;0.1;360
-hold;358;down;0.3;362
-hold;360;down;0.5;364
-hold;362;down;0.7;368
-hold;366;down;0.3;370
-hold;368;down;0.9;372
-hold;370;down;0.7;376
-hold;374;down;0.2;378
-hold;376;down;0.4;380
-hold;378;down;0.8;382
-hold;380;down;0.6;384
-hold;382;down;0.1;386
-hold;384;down;0.9;388
-hold;386;down;0.5;392
-hold;390;down;0.8;394
-hold;392;down;0.3;396
-hold;394;down;0.1;398
-hold;396;down;0.9;400
-hold;398;down;0.5;404
-hold;402;down;0.3;412
-hold;410;down;0.8;416
-hold;414;down;0.4;418
-hold;416;down;0.6;418
+//prep
+move;354;up;416
+hold;354;up;0.1;360
+hold;358;up;0.3;362
+hold;360;up;0.5;364
+hold;362;up;0.7;368
+hold;366;up;0.3;370
+hold;368;up;0.9;372
+hold;370;up;0.7;376
+hold;374;up;0.2;378
+hold;376;up;0.4;380
+hold;378;up;0.8;382
+hold;380;up;0.6;384
+hold;382;up;0.1;386
+hold;384;up;0.9;388
+hold;386;up;0.5;392
+hold;390;up;0.8;394
+hold;392;up;0.3;396
+hold;394;up;0.1;398
+hold;396;up;0.9;400
+hold;398;up;0.5;404
+hold;402;up;0.3;412
+hold;410;up;0.8;416
+hold;414;up;0.4;418
+hold;416;up;0.6;418
 
 speed;418;418;20
 //drop
