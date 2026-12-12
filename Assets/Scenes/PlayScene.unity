@@ -1492,13 +1492,10 @@ MonoBehaviour:
   levelText: {fileID: 470186699}
   musicPlayer: {fileID: 754270388}
   effectsPlayer: {fileID: 2066856383}
-  tap: {fileID: 3836476672853796546, guid: b5a45c54d91aa8944aa1f5eeba82bddf, type: 3}
+  note: {fileID: 3836476672853796546, guid: b5a45c54d91aa8944aa1f5eeba82bddf, type: 3}
   tapSound: {fileID: 8300000, guid: 6ec3772f72f74e14d971b3618a7e114e, type: 3}
-  hold: {fileID: 3836476672853796546, guid: c35a6bfa661dcf44fbca1a5e5b611989, type: 3}
   holdSound: {fileID: 8300000, guid: 96d70de2ef8945c4299216eabd45db2e, type: 3}
-  touch: {fileID: 3836476672853796546, guid: 06db6e0dbc187da45b8d5388adc7563a, type: 3}
   touchSound: {fileID: 8300000, guid: f2b2b69fc3ad1164a911611cf55e8daf, type: 3}
-  double: {fileID: 3836476672853796546, guid: db0b1b9d3fbb51e419046ad71948bd8e, type: 3}
   doubleSound: {fileID: 8300000, guid: 7671c9cb3f8ff2641a108ff7c5c8a481, type: 3}
   noteEffect: {fileID: 2431838945485498645, guid: a3ae9947742f4d34ca859732af245ed7, type: 3}
   move: {fileID: 6202448122236759661, guid: c322c58804fa1a14abca89aae7aa6aab, type: 3}
