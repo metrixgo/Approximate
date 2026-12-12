@@ -20,7 +20,8 @@ public static class Settings
     public static float tapHeight = 0.25f;
     public static float holdWidth = 2.5f;
     public static float holdHeight = 0.25f;
-    public static float holdTail = 0.25f;
+    public static float holdTail = 0.2f;
+    public static float holdRelease = 0.05f;
     public static float holdEffectLength = 0.2f;
     public static float touchWidth = 2.3f;
     public static float touchHeight = 0.1f;
@@ -42,7 +43,7 @@ public static class Settings
     public static Color moveHighlightColor = Color.white;
     public static Color moveColor = new Color(0f, 0.9f, 0.5f, 1f);
     public static float moveFadeOutTime = 0.2f;
-    public static float camSnapSpeed = 0.4f;
+    public static float camSnapSpeed = 0.5f;
 
     //Text
     public static float fontSize = 25f;

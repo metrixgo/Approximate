@@ -712,7 +712,9 @@ hold;410;up;0.8;416
 hold;414;up;0.4;418
 hold;416;up;0.6;418
 
-speed;418;418;20
+speed;414;414;10
+speed;416;416;15
+speed;418;418;22
 //drop
 tap;418;down;0.1
 tap;418;down;0.2
@@ -740,8 +742,8 @@ tap;425;down;0.3
 tap;425.5;down;0.8
 hold;426;down;0.5;430
 move;426;down;427
-speed;426;426;6
-speed;430;430;20
+speed;426;426;8
+speed;430;430;22
 
 tap;430;down;0.1
 tap;430;down;0.9
@@ -792,7 +794,7 @@ hold;446;down;0.8;448
 hold;448;down;0.6;450
 move;446;down;447
 speed;446;446;6
-speed;450;450;20
+speed;450;450;22
 
 tap;450;down;0.4
 tap;450;down;1
@@ -819,8 +821,8 @@ tap;457.5;down;0.5
 hold;458;down;0.4;460
 hold;460;down;0.8;462
 move;458;down;459
-speed;458;458;6
-speed;462;462;20
+speed;458;458;8
+speed;462;462;22
 
 tap;462;down;0.6
 tap;462;down;0
@@ -870,7 +872,7 @@ tap;477.5;down;0.6
 hold;478;down;0.6;480
 hold;480;down;0.2;482
 move;478;down;514
-speed;478;478;6
+speed;478;478;8
 tap;482;down;0.4
 hold;482;down;0.8;514
 

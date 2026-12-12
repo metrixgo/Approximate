@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Assertions.Must;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.SceneManagement;
@@ -46,6 +47,7 @@ public class Node
     public bool hit;
     public bool scored;
     public float effectTime;
+    public float releaseTime;
     public Judge judge;
 
     public float startSpeed;
@@ -569,9 +571,12 @@ public class TrackPlayer : MonoBehaviour
                     break;
 
                 case NodeType.Hold:
-                    Vector3 effectPos = note.node.transform.parent.TransformPoint(new Vector3(note.node.transform.localPosition.x, 0f, 0f));
                     if (note.hit)
                     {
+                        Vector3 effectPos = note.node.transform.parent.TransformPoint(
+                            new Vector3(note.node.transform.localPosition.x, 0f, 0f)
+                        );
+
                         if (difference + note.time > note.endTime - Settings.holdTail)
                         {
                             if (difference + note.time > note.endTime && note.scored)
@@ -597,28 +602,22 @@ public class TrackPlayer : MonoBehaviour
                                 }
                                 note.scored = true;
                             }
-
-                            if (note.effectTime < 0f)
-                            {
-                                if (note.judge == Judge.Perfect)
-                                    PlayNoteEffect(Judge.Perfect, effectPos);
-                                else if (note.judge == Judge.Good)
-                                    PlayNoteEffect(Judge.Good, effectPos);
-                                note.effectTime = Settings.holdEffectLength;
-                            }
-                            else
-                            {
-                                note.effectTime -= Time.deltaTime;
-                            }
                         }
                         else if (!pressed)
                         {
-                            ScoreNote(Judge.Bad);
-                            PlayNoteEffect(Judge.Bad, effectPos);
-                            RemoveNode(ref curNotes, ref i);
-
+                            if (note.releaseTime > Settings.holdRelease)
+                            {
+                                ScoreNote(Judge.Bad);
+                                PlayNoteEffect(Judge.Bad, effectPos);
+                                RemoveNode(ref curNotes, ref i);
+                            }
+                            else
+                                note.releaseTime += Time.deltaTime;
                         }
-                        else if (note.effectTime < 0f)
+                        else
+                            note.releaseTime = 0f;
+
+                        if (note.effectTime < 0f)
                         {
                             if (note.judge == Judge.Perfect)
                                 PlayNoteEffect(Judge.Perfect, effectPos);
@@ -627,12 +626,14 @@ public class TrackPlayer : MonoBehaviour
                             note.effectTime = Settings.holdEffectLength;
                         }
                         else
-                        {
                             note.effectTime -= Time.deltaTime;
-                        }
                     }
                     else
                     {
+                        Vector3 effectPos = note.node.transform.parent.TransformPoint(
+                            new Vector3(note.node.transform.localPosition.x, note.node.transform.localPosition.y - curSpeed * (note.endTime - note.time) / 2f, 0f)
+                        );
+
                         if (numPresses > 0 && Mathf.Abs(difference) < Settings.perfectRange)
                         {
                             PlayNoteEffect(Judge.Perfect, effectPos);
@@ -669,8 +670,7 @@ public class TrackPlayer : MonoBehaviour
                     {
                         note.hit = true;
                     }
-
-                    if (note.hit && difference > 0f)
+                    else if (note.hit && difference > 0f)
                     {
                         ScoreNote(Judge.Perfect);
                         PlayNoteEffect(Judge.Perfect, note.node.transform.position);
