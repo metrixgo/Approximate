@@ -509,13 +509,21 @@ tap;223;down;0.4
 tap;223.5;down;0.25
 
 tap;192;left;0.3
+move;192;left;195
 tap;196;right;0.7
+move;196;right;199
 tap;200;left;0.3
+move;200;left;203
 tap;204;right;0.7
+move;204;right;207
 tap;208;left;0.3
+move;208;left;211
 tap;212;right;0.7
+move;212;right;215
 tap;216;left;0.3
+move;216;left;219
 tap;220;right;0.7
+move;220;right;223
 
 //build up 2
 move;224;up;256

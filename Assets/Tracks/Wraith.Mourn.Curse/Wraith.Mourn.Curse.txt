@@ -1290,6 +1290,7 @@ tap;535.25;down;0.6
 tap;535.5;down;0.3
 tap;535.75;down;0.6
 
+speed;536;578;6
 //bpm;215
 move;536;down;537
 tap;536;down;0.2

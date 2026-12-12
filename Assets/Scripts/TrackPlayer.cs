@@ -199,7 +199,7 @@ public class TrackPlayer : MonoBehaviour
 
     private void Update()
     {
-        titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
+        //titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
 
         while (notesIdx < notes.Count &&
             ChartTime > notes[notesIdx].time - NoteTravelTime(notes[notesIdx]))
@@ -512,19 +512,11 @@ public class TrackPlayer : MonoBehaviour
 
     private void HandleNotes()
     {
+        bool pressed = Keyboard.current.anyKey.isPressed;
         int numPresses = 0;
-        bool pressed = false;
         foreach (KeyControl key in Keyboard.current.allKeys)
-        {
-            if (key.keyCode == Key.UpArrow ||
-                key.keyCode == Key.DownArrow ||
-                key.keyCode == Key.LeftArrow ||
-                key.keyCode == Key.RightArrow)
-                continue;
-
-            if (key.wasPressedThisFrame) numPresses++;
-            if (key.isPressed) pressed = true;
-        }
+            if (key.wasPressedThisFrame)
+                numPresses++;
 
         //curNotes.Sort(sortNotes);
 

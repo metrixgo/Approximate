@@ -34,15 +34,15 @@ public static class Settings
 
     //MoveBox
     public static float moveHeight = 1.2f;
-    public static float moveSpeed = 3f;
-    public static float moveFadeInStrength = 0.3f;
-    public static float moveFadeInTime = 1f;
-    public static Color moveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.6f);
+    public static float moveSpeed = 2.5f;
+    public static float moveFadeInStrength = 0.4f;
+    public static float moveFadeInTime = 0.6f;
+    public static Color moveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.5f);
     public static float moveHighlightTime = 0.2f;
     public static Color moveHighlightColor = Color.white;
     public static Color moveColor = new Color(0f, 0.9f, 0.5f, 1f);
     public static float moveFadeOutTime = 0.2f;
-    public static float camSnapSpeed = 0.7f;
+    public static float camSnapSpeed = 0.4f;
 
     //Text
     public static float fontSize = 25f;
