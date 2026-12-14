@@ -61,9 +61,6 @@ public class Node
 
 public class TrackPlayer : MonoBehaviour
 {
-    [Header("Track")]
-    public static Track track;
-
     [Header("Box")]
     [SerializeField] private Transform box;
     [SerializeField] private Transform boxMask;
@@ -100,8 +97,7 @@ public class TrackPlayer : MonoBehaviour
     [SerializeField] private GameObject move;
     [SerializeField] private GameObject text;
 
-    [Header("Placeholder")]
-    [SerializeField] private GameObject transition;
+    private Track track;
 
     private double startTime;
     private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - Settings.GlobalOffset;
@@ -127,6 +123,8 @@ public class TrackPlayer : MonoBehaviour
 
     private void Awake()
     {
+        track = MM.Ins.Track;
+
         boxMask.localScale = new Vector3(Settings.BoxWidth, Settings.BoxHeight, 1f);
         upLane.position = new Vector3(0f, Settings.BoxHeight / 2f + Settings.BoxThickness / 2f, 0f);
         upLine.transform.localScale = new Vector3(Settings.BoxWidth + Settings.BoxThickness * 2f, Settings.BoxThickness, 1f);
@@ -216,21 +214,13 @@ public class TrackPlayer : MonoBehaviour
         if (ChartTime > track.clip.length + track.clipTail)
         {
             result.score = (int)Mathf.Round(score);
-            ResultManager.track = track;
-            ResultManager.result = result;
-            StartCoroutine(Quit("ResultScene"));
+            MM.Ins.Result = result;
+            MM.Ins.LoadScene("ResultScene", true);
         }
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            StartCoroutine(Quit("SelectScene"));
+            MM.Ins.LoadScene("SelectScene", false);
         }
-    }
-
-    private IEnumerator Quit(string s)//PLACEHOLDER!!!
-    {
-        Instantiate(transition, canvas);
-        yield return new WaitForSeconds(Settings.TransitionTime);
-        SceneManager.LoadScene(s);
     }
 
     private void AddBPM(string line)

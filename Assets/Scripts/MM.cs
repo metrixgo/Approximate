@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -38,6 +39,8 @@ public class MM : MonoBehaviour
 
         up.offsetMin = up.offsetMax = new Vector2(0f, canvas.rect.size.y + margin);
         down.offsetMin = down.offsetMax = new Vector2(0f, -canvas.rect.size.y - margin);
+        up.gameObject.SetActive(false);
+        down.gameObject.SetActive(false);
     }
 
     public void LoadScene(string scene, bool simple)
@@ -45,71 +48,82 @@ public class MM : MonoBehaviour
         if (!transitioning)
         {
             transitioning = true;
-            if(simple)
-                StartCoroutine(Load(scene, simple));
+            if (simple)
+                StartCoroutine(SimpleLoad(scene));
+            else
+                StartCoroutine(Load(scene));
         }
     }
 
-    private IEnumerator SimpleLoad(string scene, bool simple)
+    private IEnumerator SimpleLoad(string scene)
     {
-        transitioning = true;
-
         float t = 0f;
         while (t < Settings.TransitionTime)
         {
-            if (simple)
-                screen.color = Color.Lerp(Color.clear, Color.black, t / Settings.TransitionTime);
-            else
-            {
-                float pos = Mathf.Lerp(canvas.rect.size.y + margin, canvas.rect.size.y * closeScale, t / Settings.TransitionTime);
-                up.offsetMin = up.offsetMax = new Vector2(0f, pos);
-                down.offsetMin = down.offsetMax = new Vector2(0f, -pos);
-            }
+            screen.color = Color.Lerp(Color.clear, Color.black, t / Settings.TransitionTime);
             t += Time.deltaTime;
             yield return null;
         }
 
-
-        up.offsetMin = up.offsetMax = new Vector2(0f, canvas.rect.size.y * closeScale);
-        down.offsetMin = down.offsetMax = new Vector2(0f, -canvas.rect.size.y * closeScale);
-
+        screen.color = Color.black;
         yield return new WaitForSeconds(Settings.TransitionWaitTime);
-        SceneManager.LoadScene(scene);
+        if(scene.Trim().ToLower() == "quit")
+            Application.Quit();
+        else
+            SceneManager.LoadScene(scene);
         yield return new WaitForSeconds(Settings.TransitionWaitTime);
 
-
+        t = 0f;
+        while (t < Settings.TransitionTime)
+        {
+            screen.color = Color.Lerp(Color.black, Color.clear, t / Settings.TransitionTime);
+            t += Time.deltaTime;
+            yield return null;
+        }
 
         transitioning = false;
     }
 
-    private IEnumerator Load(string scene, bool simple)
+    private IEnumerator Load(string scene)
     {
-        transitioning = true;
+        up.gameObject.SetActive(true);
+        down.gameObject.SetActive(true);
 
+        EffectsPlayer.PlayOneShot(close);
         float t = 0f;
         while (t < Settings.TransitionTime)
         {
-            if (simple)
-                screen.color = Color.Lerp(Color.clear, Color.black, t / Settings.TransitionTime);
-            else
-            {
-                float pos = Mathf.Lerp(canvas.rect.size.y + margin, canvas.rect.size.y * closeScale, t / Settings.TransitionTime);
-                up.offsetMin = up.offsetMax = new Vector2(0f, pos);
-                down.offsetMin = down.offsetMax = new Vector2(0f, -pos);
-            }
+            float pos = Mathf.Lerp(canvas.rect.size.y + margin, canvas.rect.size.y * closeScale, t / Settings.TransitionTime);
+            up.offsetMin = up.offsetMax = new Vector2(0f, pos);
+            down.offsetMin = down.offsetMax = new Vector2(0f, -pos);
             t += Time.deltaTime;
             yield return null;
         }
 
-
         up.offsetMin = up.offsetMax = new Vector2(0f, canvas.rect.size.y * closeScale);
         down.offsetMin = down.offsetMax = new Vector2(0f, -canvas.rect.size.y * closeScale);
-
         yield return new WaitForSeconds(Settings.TransitionWaitTime);
-        SceneManager.LoadScene(scene);
+        if (scene.Trim().ToLower() == "quit")
+            Application.Quit();
+        else
+            SceneManager.LoadScene(scene);
         yield return new WaitForSeconds(Settings.TransitionWaitTime);
 
+        EffectsPlayer.PlayOneShot(open);
+        t = 0f;
+        while (t < Settings.TransitionTime)
+        {
+            float pos = Mathf.Lerp(canvas.rect.size.y * closeScale, canvas.rect.size.y + margin, t / Settings.TransitionTime);
+            up.offsetMin = up.offsetMax = new Vector2(0f, pos);
+            down.offsetMin = down.offsetMax = new Vector2(0f, -pos);
+            t += Time.deltaTime;
+            yield return null;
+        }
 
+        up.offsetMin = up.offsetMax = new Vector2(0f, canvas.rect.size.y + margin);
+        down.offsetMin = down.offsetMax = new Vector2(0f, -canvas.rect.size.y - margin);
+        up.gameObject.SetActive(false);
+        down.gameObject.SetActive(false);
 
         transitioning = false;
     }

@@ -18,10 +18,6 @@ public class Result
 
 public class ResultManager : MonoBehaviour
 {
-    [Header("Track")]
-    public static Track track;
-    public static Result result;
-
     [Header("Info")]
     [SerializeField] private TextMeshProUGUI title;
     [SerializeField] private TextMeshProUGUI level;
@@ -38,14 +34,16 @@ public class ResultManager : MonoBehaviour
     [Header("Music")]
     [SerializeField] private AudioClip resultMusic;
 
-    [Header("Placeholder")]
-    [SerializeField] private Transform canvas;
-    [SerializeField] private GameObject transition;
+    private Track track;
+    private static Result result;
 
     private AudioSource ad;
 
     private void Awake()
     {
+        track = MM.Ins.Track;
+        result = MM.Ins.Result;
+
         title.text = track.title;
         level.text = track.level;
         thumbnail.sprite = track.thumbnail;
@@ -74,19 +72,8 @@ public class ResultManager : MonoBehaviour
     private void Update()
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            StartCoroutine(Quit("SelectScene"));
-        }
+            MM.Ins.LoadScene("SelectScene", false);
         if (Keyboard.current.enterKey.wasPressedThisFrame)
-        {
-            StartCoroutine(Quit("PlayScene"));
-        }
-    }
-
-    private IEnumerator Quit(string s)//PLACEHOLDER!!!
-    {
-        Instantiate(transition, canvas);
-        yield return new WaitForSeconds(Settings.TransitionTime);
-        SceneManager.LoadScene(s);
+            MM.Ins.LoadScene("PlayScene", false);
     }
 }
