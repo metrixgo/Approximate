@@ -39,7 +39,7 @@ public class CalibrationManager : MonoBehaviour
     private List<Node> curNotes = new List<Node>();
 
     private double startTime = 2.0;
-    private double ChartTime => AudioSettings.dspTime - startTime - Settings.offset;
+    private double ChartTime => AudioSettings.dspTime - startTime - Settings.GlobalOffset;
     private double ClipTime => AudioSettings.dspTime - startTime;
     private int nextBeat = 2;
     private int nextLoopBeat = 4;
@@ -50,26 +50,26 @@ public class CalibrationManager : MonoBehaviour
         ad.clip = CLoop;
         startTime += AudioSettings.dspTime;
         ad.PlayScheduled(startTime);
-        ad.volume = Settings.musicVolume;
+        ad.volume = Settings.MusicVolume;
 
-        downLane.position = new Vector3(0f, -Settings.boxHeight / 2f - Settings.boxThickness / 2f, 0f);
-        downLine.transform.localScale = new Vector3(Settings.boxWidth + Settings.boxThickness * 2f, Settings.boxThickness, 1f);
+        downLane.position = new Vector3(0f, -Settings.BoxHeight / 2f - Settings.BoxThickness / 2f, 0f);
+        downLine.transform.localScale = new Vector3(Settings.BoxWidth + Settings.BoxThickness * 2f, Settings.BoxThickness, 1f);
 
-        if (cam.aspect > (Settings.boxWidth + Settings.boxMargin * 2f) / (Settings.boxHeight + Settings.boxMargin * 2f))
-            cam.orthographicSize = (Settings.boxHeight + Settings.boxMargin * 2f) / 2f;
+        if (cam.aspect > (Settings.BoxWidth + Settings.BoxMargin * 2f) / (Settings.BoxHeight + Settings.BoxMargin * 2f))
+            cam.orthographicSize = (Settings.BoxHeight + Settings.BoxMargin * 2f) / 2f;
         else
-            cam.orthographicSize = (Settings.boxWidth + Settings.boxMargin * 2f) / cam.aspect / 2f;
+            cam.orthographicSize = (Settings.BoxWidth + Settings.BoxMargin * 2f) / cam.aspect / 2f;
 
         height = cam.orthographicSize * 2f;
-        distance = height - Settings.boxMargin;
+        distance = height - Settings.BoxMargin;
 
-        offsetSlider.value = (int)(Settings.offset * 1000f);
-        offsetText.text = ((int)(Settings.offset * 1000f)).ToString() + "ms";
+        offsetSlider.value = (int)(Settings.GlobalOffset * 1000f);
+        offsetText.text = ((int)(Settings.GlobalOffset * 1000f)).ToString() + "ms";
     }
 
     private void Update()
     {
-        while(ChartTime > nextBeat * beatLength - distance / Settings.noteSpeed)
+        while(ChartTime > nextBeat * beatLength - distance / Settings.NoteSpeed)
         {
             SpawnNote();
             nextBeat += 4;
@@ -91,14 +91,14 @@ public class CalibrationManager : MonoBehaviour
 
     public void SetOffset(float f)
     {
-        Settings.offset = f / 1000f;
+        Settings.GlobalOffset = f / 1000f;
         offsetText.text = f.ToString() + "ms";
     }
 
     private IEnumerator Quit(string s)//PLACEHOLDER!!!
     {
         Instantiate(transition, canvas);
-        yield return new WaitForSeconds(Settings.transitionTime);
+        yield return new WaitForSeconds(Settings.TransitionTime);
         SceneManager.LoadScene(s);
     }
 
@@ -121,29 +121,29 @@ public class CalibrationManager : MonoBehaviour
             Node note = curNotes[i];
             Vector3 notePos = note.node.transform.localPosition;
             float difference = (float)ChartTime - note.time;
-            notePos.y = Settings.noteSpeed * -difference;
-            if (note.type == NodeType.Hold) notePos.y += Settings.noteSpeed * (note.endTime - note.time) / 2f;
+            notePos.y = Settings.NoteSpeed * -difference;
+            if (note.type == NodeType.Hold) notePos.y += Settings.NoteSpeed * (note.endTime - note.time) / 2f;
             note.node.transform.localPosition = notePos;
 
-            if (numPresses > 0 && Mathf.Abs(difference) < Settings.perfectRange)
+            if (numPresses > 0 && Mathf.Abs(difference) < Settings.PerfectRange)
             {
                 PlayNoteEffect(Judge.Perfect, note.node.transform.position);
                 RemoveNode(ref curNotes, ref i);
                 numPresses--;
             }
-            else if (numPresses > 0 && Mathf.Abs(difference) < Settings.goodRange)
+            else if (numPresses > 0 && Mathf.Abs(difference) < Settings.GoodRange)
             {
                 PlayNoteEffect(Judge.Good, note.node.transform.position);
                 RemoveNode(ref curNotes, ref i);
                 numPresses--;
             }
-            else if (numPresses > 0 && Mathf.Abs(difference) < Settings.badRange)
+            else if (numPresses > 0 && Mathf.Abs(difference) < Settings.BadRange)
             {
                 PlayNoteEffect(Judge.Bad, note.node.transform.position);
                 RemoveNode(ref curNotes, ref i);
                 numPresses--;
             }
-            else if (difference > Settings.goodRange)
+            else if (difference > Settings.GoodRange)
             {
                 PlayNoteEffect(Judge.Bad, note.node.transform.position);
                 RemoveNode(ref curNotes, ref i);
@@ -157,7 +157,7 @@ public class CalibrationManager : MonoBehaviour
         note.time = nextBeat * beatLength;
         note.node = Instantiate(tap, downLane);
         note.node.transform.localPosition = new Vector3(0f, distance, 0f);
-        note.node.transform.localScale = new Vector3(Settings.tapWidth, Settings.tapHeight, 1f);
+        note.node.transform.localScale = new Vector3(Settings.TapWidth, Settings.TapHeight, 1f);
         note.sprite = note.node.GetComponent<SpriteRenderer>();
         curNotes.Add(note);
     }

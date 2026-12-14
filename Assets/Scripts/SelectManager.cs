@@ -60,16 +60,16 @@ public class SelectSongManager : MonoBehaviour
             StartCoroutine(Quit());
         }
 
-        if (t < Settings.previewBlend)
-            ad.volume = Mathf.Lerp(0f, Settings.musicVolume, t / Settings.previewBlend);
-        else if (t > Settings.previewLength - Settings.previewBlend)
-            ad.volume = Mathf.Lerp(0f, Settings.musicVolume, (Settings.previewLength - t) / Settings.previewBlend);
+        if (t < Settings.PreviewBlend)
+            ad.volume = Mathf.Lerp(0f, Settings.MusicVolume, t / Settings.PreviewBlend);
+        else if (t > Settings.PreviewLength - Settings.PreviewBlend)
+            ad.volume = Mathf.Lerp(0f, Settings.MusicVolume, (Settings.PreviewLength - t) / Settings.PreviewBlend);
         else
-            ad.volume = Settings.musicVolume;
+            ad.volume = Settings.MusicVolume;
 
-        if (t > Settings.previewLength)
+        if (t > Settings.PreviewLength)
         {
-            t -= Settings.previewLength;
+            t -= Settings.PreviewLength;
             ad.Play();
             ad.time = curTrack.previewStart;
         }
@@ -94,14 +94,14 @@ public class SelectSongManager : MonoBehaviour
     private IEnumerator Quit(string s)//PLACEHOLDER!!!
     {
         Instantiate(transition, canvas);
-        yield return new WaitForSeconds(Settings.transitionTime);
+        yield return new WaitForSeconds(Settings.TransitionTime);
         SceneManager.LoadScene(s);
     }
 
     private IEnumerator Quit()//PLACEHOLDER!!!
     {
         Instantiate(transition, canvas);
-        yield return new WaitForSeconds(Settings.transitionTime);
+        yield return new WaitForSeconds(Settings.TransitionTime);
         Application.Quit();
     }
 }

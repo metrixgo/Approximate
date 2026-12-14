@@ -6,7 +6,7 @@ public class PlaceholderTransition : MonoBehaviour
     [SerializeField] private bool disappear = true;
 
     private float t = 0f;
-    private float l = Settings.transitionTime;
+    private float l = Settings.TransitionTime;
     private Image img;
 
     private void Awake()

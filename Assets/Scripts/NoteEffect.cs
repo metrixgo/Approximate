@@ -5,7 +5,7 @@ public class NoteEffect : MonoBehaviour
     private SpriteRenderer sr;
 
     private float t = 0f;
-    private float l = Settings.noteEffectLength;
+    private float l = Settings.NoteEffectLength;
     private Color effectColor = Color.white;
     private Color finalColor = Color.clear;
 
@@ -19,7 +19,7 @@ public class NoteEffect : MonoBehaviour
     {
         if (t > l) Destroy(gameObject);
 
-        transform.localScale = Vector3.one * Mathf.Lerp(1.2f, 2.5f, t / l);
+        transform.localScale = Vector3.one * Mathf.Lerp(1.4f, 2.7f, t / l);
         sr.color = Color.Lerp(effectColor, finalColor, t / l);
 
         t += Time.deltaTime;
