@@ -1,19 +1,18 @@
-using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+[System.Serializable]
 public class Result
 {
-    public int score;
-    public float accuracy;
-    public int maxCombo;
-    public int numNotes;
-    public int perfect;
-    public int good;
-    public int bad;
+    public int Score;
+    public float Accuracy;
+    public int MaxCombo;
+    public int NumNotes;
+    public int Perfect;
+    public int Good;
+    public int Bad;
 }
 
 public class ResultManager : MonoBehaviour
@@ -39,29 +38,24 @@ public class ResultManager : MonoBehaviour
 
     private AudioSource ad;
 
-    private void Awake()
+    private void Start()
     {
         track = MM.Ins.Track;
         result = MM.Ins.Result;
+        MM.Ins.StoreScore();
 
         title.text = track.title;
         level.text = track.level;
         thumbnail.sprite = track.thumbnail;
 
-        if (result.score == Settings.MaxScore) rank.text = "¡Ö";
-        else if (result.score >= Settings.ChiScore) rank.text = "¦Ö";
-        else if (result.score >= Settings.AlphaScore) rank.text = "¦Á";
-        else if (result.score >= Settings.BetaScore) rank.text = "¦Â";
-        else if (result.score >= Settings.GammaScore) rank.text = "¦Ã";
-        else if (result.score >= Settings.DeltaScore) rank.text = "¦Ä";
-        else rank.text = "¦Å";
+        rank.text = MM.Ins.Rank(result.Score);
 
-        score.text = result.score.ToString("D7");
-        accuracy.text = (result.accuracy * 100f).ToString("F2") + "%";
+        score.text = result.Score.ToString("D7");
+        accuracy.text = (result.Accuracy * 100f).ToString("F2") + "%";
 
-        perfect.text = "Perfect: " + result.perfect.ToString();
-        good.text = "Good: " + result.good.ToString();
-        bad.text = "Bad: " + result.bad.ToString();
+        perfect.text = "Perfect: " + result.Perfect.ToString();
+        good.text = "Good: " + result.Good.ToString();
+        bad.text = "Bad: " + result.Bad.ToString();
 
         ad = GetComponent<AudioSource>();
         ad.volume = Settings.MusicVolume;

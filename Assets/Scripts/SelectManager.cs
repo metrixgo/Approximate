@@ -19,7 +19,7 @@ public class SelectSongManager : MonoBehaviour
     private AudioSource ad;
     private float t = 0f;
 
-    private void Awake()
+    private void Start()
     {
         ad = GetComponent<AudioSource>();
 

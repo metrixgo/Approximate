@@ -1,0 +1,1 @@
+double;0;down;0.5

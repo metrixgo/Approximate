@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
 
-public class CalibrationManager : MonoBehaviour
+public class SettingsManager : MonoBehaviour
 {
     [Header("Clip")]
     [SerializeField] private AudioClip CLoop;
@@ -38,7 +38,7 @@ public class CalibrationManager : MonoBehaviour
     private int nextBeat = 2;
     private int nextLoopBeat = 4;
 
-    private void Awake()
+    private void Start()
     {
         ad = GetComponent<AudioSource>();
         ad.clip = CLoop;
@@ -83,7 +83,7 @@ public class CalibrationManager : MonoBehaviour
 
     public void SetOffset(float f)
     {
-        Settings.GlobalOffset = f / 1000f;
+        MM.Ins.Data.GlobalOffset = f / 1000f;
         offsetText.text = f.ToString() + "ms";
     }
 

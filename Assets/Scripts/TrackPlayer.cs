@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -121,7 +120,7 @@ public class TrackPlayer : MonoBehaviour
     private int combo = 0;
     private Result result = new Result();
 
-    private void Awake()
+    private void Start()
     {
         track = MM.Ins.Track;
 
@@ -213,7 +212,7 @@ public class TrackPlayer : MonoBehaviour
 
         if (ChartTime > track.clip.length + track.clipTail)
         {
-            result.score = (int)Mathf.Round(score);
+            result.Score = (int)Mathf.Round(score);
             MM.Ins.Result = result;
             MM.Ins.LoadScene("ResultScene", true);
         }
@@ -253,7 +252,7 @@ public class TrackPlayer : MonoBehaviour
                 node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
-                result.numNotes++;
+                result.NumNotes++;
                 notes.Add(node);
                 break;
             case "hold":
@@ -263,7 +262,7 @@ public class TrackPlayer : MonoBehaviour
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
                 node.endTime = B2T(float.Parse(curLine[4]));
                 node.effectTime = Settings.HoldEffectLength;
-                result.numNotes++;
+                result.NumNotes++;
                 notes.Add(node);
                 break;
             case "touch":
@@ -271,7 +270,7 @@ public class TrackPlayer : MonoBehaviour
                 node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
-                result.numNotes++;
+                result.NumNotes++;
                 notes.Add(node);
                 break;
             case "double":
@@ -279,7 +278,7 @@ public class TrackPlayer : MonoBehaviour
                 node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.position = Mathf.Clamp01(float.Parse(curLine[3]));
-                result.numNotes++;
+                result.NumNotes++;
                 notes.Add(node);
                 break;
             case "move":
@@ -570,10 +569,9 @@ public class TrackPlayer : MonoBehaviour
 
                 case NodeType.Hold:
 
-                    Vector3 effectPos = note.node.transform.parent.TransformPoint(
+                    Vector3 effectPos = difference > 0f ? note.node.transform.parent.TransformPoint(
                             new Vector3(note.node.transform.localPosition.x, 0f, 0f)
-                        );
-                    Vector3 noteEndPos = note.node.transform.parent.TransformPoint(
+                        ) : note.node.transform.parent.TransformPoint(
                             new Vector3(note.node.transform.localPosition.x, note.node.transform.localPosition.y - curSpeed * (note.endTime - note.time) / 2f, 0f)
                         );
 
@@ -596,7 +594,8 @@ public class TrackPlayer : MonoBehaviour
                                         ScoreNote(Judge.Good);
                                         break;
                                     case Judge.Bad:
-                                        Debug.LogError("Didn't do bad for hold yet");
+                                        ScoreNote(Judge.Bad);
+                                        Debug.LogError("Hold Had Bad Judge");
                                         break;
                                     default:
                                         Debug.LogError("Unimplemented Judge: " + note.judge);
@@ -634,7 +633,7 @@ public class TrackPlayer : MonoBehaviour
                     {
                         if (numPresses > 0 && Mathf.Abs(difference) < Settings.PerfectRange)
                         {
-                            PlayNoteEffect(Judge.Perfect, noteEndPos);
+                            PlayNoteEffect(Judge.Perfect, effectPos);
                             note.hit = true;
                             note.judge = Judge.Perfect;
                             effectsPlayer.PlayOneShot(holdSound);
@@ -642,7 +641,7 @@ public class TrackPlayer : MonoBehaviour
                         }
                         else if (numPresses > 0 && Mathf.Abs(difference) < Settings.GoodRange)
                         {
-                            PlayNoteEffect(Judge.Good, noteEndPos);
+                            PlayNoteEffect(Judge.Good, effectPos);
                             note.hit = true;
                             note.judge = Judge.Good;
                             effectsPlayer.PlayOneShot(holdSound);
@@ -883,24 +882,24 @@ public class TrackPlayer : MonoBehaviour
         {
             case Judge.Perfect:
                 combo++;
-                result.perfect++;
+                result.Perfect++;
                 break;
             case Judge.Good:
                 combo++;
-                result.good++;
+                result.Good++;
                 break;
             case Judge.Bad:
                 combo = 0;
-                result.bad++;
+                result.Bad++;
                 break;
             default:
                 Debug.LogError("Unimplemented Judge: " + judge);
                 break;
         }
 
-        result.accuracy = (result.perfect + result.good * Settings.GoodMultiplier) / result.numNotes;
-        result.maxCombo = Mathf.Max(result.maxCombo, combo);
-        score = (Settings.MaxScore - Settings.ComboScore) * result.accuracy + Settings.ComboScore * result.maxCombo / result.numNotes;
+        result.Accuracy = (result.Perfect + result.Good * Settings.GoodMultiplier) / result.NumNotes;
+        result.MaxCombo = Mathf.Max(result.MaxCombo, combo);
+        score = (Settings.MaxScore - Settings.ComboScore) * result.Accuracy + Settings.ComboScore * result.MaxCombo / result.NumNotes;
         scoreText.text = ((int)Mathf.Round(score)).ToString("D7");
         comboText.text = combo.ToString() + " combo";
     }

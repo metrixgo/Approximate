@@ -76,4 +76,7 @@ public static class Settings
     public static Color BackgroundColor = Color.black;
     public static float TransitionTime = 0.5f;
     public static float TransitionWaitTime = 0.5f;
+
+    //Data
+    public static string DataFile = "/approximate.json";
 }

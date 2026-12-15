@@ -655,7 +655,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1640244181}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: CalibrationManager, Assembly-CSharp
         m_MethodName: SetOffset
         m_Mode: 0
@@ -1152,10 +1152,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1640244180}
-  - component: {fileID: 1640244181}
   - component: {fileID: 1640244182}
+  - component: {fileID: 1640244183}
   m_Layer: 0
-  m_Name: CalibrationManager
+  m_Name: SettingsManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1178,26 +1178,6 @@ Transform:
   - {fileID: 2066856382}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1640244181
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1640244178}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d1962821d62f871489b35e5a5c207584, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CalibrationManager
-  CLoop: {fileID: 8300000, guid: bb3b836975964484e86af9414baab454, type: 3}
-  downLane: {fileID: 1195133464}
-  downLine: {fileID: 872197249}
-  cam: {fileID: 519420031}
-  offsetText: {fileID: 809986312}
-  offsetSlider: {fileID: 757604266}
-  tap: {fileID: 3836476672853796546, guid: b5a45c54d91aa8944aa1f5eeba82bddf, type: 3}
-  noteEffect: {fileID: 2431838945485498645, guid: a3ae9947742f4d34ca859732af245ed7, type: 3}
 --- !u!82 &1640244182
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1295,6 +1275,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1640244183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640244178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1962821d62f871489b35e5a5c207584, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CalibrationManager
+  CLoop: {fileID: 8300000, guid: bb3b836975964484e86af9414baab454, type: 3}
+  downLane: {fileID: 1195133464}
+  downLine: {fileID: 872197249}
+  cam: {fileID: 519420031}
+  offsetText: {fileID: 809986312}
+  offsetSlider: {fileID: 757604266}
+  tap: {fileID: 3836476672853796546, guid: b5a45c54d91aa8944aa1f5eeba82bddf, type: 3}
+  noteEffect: {fileID: 2431838945485498645, guid: a3ae9947742f4d34ca859732af245ed7, type: 3}
 --- !u!1 &1755738049
 GameObject:
   m_ObjectHideFlags: 0

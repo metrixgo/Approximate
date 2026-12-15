@@ -1,8 +1,26 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
-using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+
+[Serializable]
+public class Data
+{
+    public List<HighScore> HighScores = new List<HighScore>();
+    public float GlobalOffset;
+}
+
+[Serializable]
+public class HighScore
+{
+    public Track Track;
+    public int Score;
+    public string Rank = "-";
+    public float Accuracy;
+}
 
 public class MM : MonoBehaviour
 {
@@ -26,6 +44,7 @@ public class MM : MonoBehaviour
 
     public Track Track;
     public Result Result;
+    public Data Data;
     
     private void Awake()
     {
@@ -41,6 +60,62 @@ public class MM : MonoBehaviour
         down.offsetMin = down.offsetMax = new Vector2(0f, -canvas.rect.size.y - margin);
         up.gameObject.SetActive(false);
         down.gameObject.SetActive(false);
+
+        string dataPath = Application.persistentDataPath + Settings.DataFile;
+
+        if (File.Exists(dataPath))
+        {
+            try
+            {
+                Data = JsonUtility.FromJson<Data>(File.ReadAllText(dataPath));
+                if (Data == null) Data = new Data();
+                Settings.GlobalOffset = Data.GlobalOffset;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("Save File Is Corrupted: " + e.Message);
+                Data = new Data();
+            }
+        }
+        else
+        {
+            Data = new Data();
+            Data.GlobalOffset = Settings.GlobalOffset;
+            File.WriteAllText(dataPath, JsonUtility.ToJson(Data));
+        }
+    }
+
+    public void StoreScore()
+    {
+        foreach(HighScore hs in Data.HighScores)
+        {
+            if (hs.Track.title == Track.title)
+            {
+                hs.Score = Mathf.Max(hs.Score, Result.Score);
+                hs.Accuracy = Mathf.Max(hs.Accuracy, Result.Accuracy);
+                return;
+            }
+        }
+
+        Debug.LogError("Track Not Found: " + Track.title);
+    }
+
+    public string Rank(int score)
+    {
+        if (score == Settings.MaxScore) return "<color=#868686>¡Ö</color>";
+        else if (score >= Settings.ChiScore) return "¦Ö";
+        else if (score >= Settings.AlphaScore) return "¦Á";
+        else if (score >= Settings.BetaScore) return "¦Â";
+        else if (score >= Settings.GammaScore) return "¦Ã";
+        else if (score >= Settings.DeltaScore) return "¦Ä";
+        else return "¦Å";
+    }
+
+    public void SaveData()
+    {
+        Settings.GlobalOffset = Data.GlobalOffset;
+        string dataPath = Application.persistentDataPath + Settings.DataFile;
+        File.WriteAllText(dataPath, JsonUtility.ToJson(Data));
     }
 
     public void LoadScene(string scene, bool simple)
@@ -127,5 +202,4 @@ public class MM : MonoBehaviour
 
         transitioning = false;
     }
-
 }
