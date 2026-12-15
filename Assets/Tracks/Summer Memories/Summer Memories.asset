@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a821e5f11ec44941a1c46a0d70b8cb3, type: 3}
   m_Name: Summer Memories
   m_EditorClassIdentifier: Assembly-CSharp::Track
+  id: 2
   title: Summer Memories
   level: NM Lv.3
   author: Xxjun
@@ -23,3 +24,4 @@ MonoBehaviour:
   chartOffset: 1.738457
   clipTail: 0
   chart: {fileID: 4900000, guid: 2d8bdf2e92723ff49b318014481e41f2, type: 3}
+  bpmChanges: {fileID: 0}

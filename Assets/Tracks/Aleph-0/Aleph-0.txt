@@ -519,6 +519,11 @@ tap;242;down;0.2
 tap;242;down;0.8
 tap;243;down;0.1
 tap;243;down;0.9
+move;240;up;240
+move;241;up;241
+move;242;up;242
+move;243;up;243
+
 tap;244;down;0.2
 tap;244.5;down;0.4
 tap;245;down;0.2

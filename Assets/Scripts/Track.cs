@@ -1,8 +1,12 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Track", menuName = "Rhythm Game/Track")]
+[System.Serializable]
 public class Track : ScriptableObject
 {
+    [Header("ID")]
+    public int id;
+
     [Header("Info")]
     public string title;
     public string level;

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a821e5f11ec44941a1c46a0d70b8cb3, type: 3}
   m_Name: Breaking Dawn
   m_EditorClassIdentifier: Assembly-CSharp::Track
+  id: 5
   title: "Breaking Dawn feat. \u68D7\u3044\u3064\u304D"
   level: HD Lv.4
   author: Getty & Kobaryo
@@ -23,3 +24,4 @@ MonoBehaviour:
   chartOffset: 0.904693
   clipTail: 0
   chart: {fileID: 4900000, guid: 4a1e86f650d6c0342b2f9aee3758e94d, type: 3}
+  bpmChanges: {fileID: 0}

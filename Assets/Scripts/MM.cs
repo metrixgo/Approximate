@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -10,7 +9,7 @@ using UnityEngine.UI;
 [Serializable]
 public class Data
 {
-    public Dictionary<Track, HighScore> highScores = new Dictionary<Track, HighScore>();
+    public List<HighScore> highScores = new List<HighScore>();
     public float GlobalOffset = Settings.GlobalOffset;
 }
 
@@ -18,14 +17,17 @@ public class Data
 public class HighScore
 {
     public Track Track;
-    public int Score = 0;
-    public string Rank = "-";
-    public float Accuracy = 0f;
+    public int Score;
+    public string Rank;
+    public float Accuracy;
 }
 
 public class MM : MonoBehaviour
 {
     public static MM Ins;
+
+    [Header("Tracks")]
+    public List<Track> Tracks;
 
     [Header("Transition")]
     [SerializeField] private Image screen;
@@ -46,11 +48,9 @@ public class MM : MonoBehaviour
     public Track Track;
     public Result Result;
     public Data Data;
-    
+
     private void Awake()
     {
-        Debug.Log(Application.persistentDataPath);
-
         if (Ins != null && Ins != this)
             Destroy(gameObject);
         else
@@ -64,51 +64,58 @@ public class MM : MonoBehaviour
         up.gameObject.SetActive(false);
         down.gameObject.SetActive(false);
 
+        Tracks.Sort((a, b) => a.id.CompareTo(b.id));
+
         string dataPath = Application.persistentDataPath + Settings.DataFile;
 
         if (File.Exists(dataPath))
         {
             try
             {
-                Data = JsonConvert.DeserializeObject<Data>(File.ReadAllText(dataPath));
+                Data = JsonUtility.FromJson<Data>(File.ReadAllText(dataPath));
                 if (Data == null)
-                {
-                    Data = new Data();
-                    SaveData();
-                }
-                
+                    SaveData(true);
                 Settings.GlobalOffset = Data.GlobalOffset;
             }
             catch (Exception e)
             {
+                SaveData(true);
                 Debug.LogError("Save File Is Corrupted: " + e.Message);
-                Data = new Data();
-                SaveData();
             }
         }
         else
-        {
-            Data = new Data();
-            SaveData();
-        }
+            SaveData(true);
     }
 
     public void StoreScore()
     {
-        if (!Data.highScores.ContainsKey(Track))
-            Data.highScores[Track] = new HighScore();
-
-        HighScore hs = Data.highScores[Track];
-        hs.Score = Mathf.Max(hs.Score, Result.Score);
-        hs.Accuracy = Mathf.Max(hs.Accuracy, Result.Accuracy);
+        try
+        {
+            HighScore hs = Data.highScores[Track.id];
+            hs.Score = Mathf.Max(hs.Score, Result.Score);
+            hs.Accuracy = Mathf.Max(hs.Accuracy, Result.Accuracy);
+            SaveData();
+        }
+        catch (Exception e)
+        {
+            SaveData(true);
+            Debug.LogError("Save File Is Corrupted: " + e.Message);
+        }
+        
     }
 
     public HighScore GetScore()
     {
-        if (!Data.highScores.ContainsKey(Track))
-            Data.highScores[Track] = new HighScore();
-
-        return Data.highScores[Track];
+        try
+        {
+            return Data.highScores[Track.id];
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Save File Is Corrupted: " + e.Message);
+            SaveData(true);
+            return Data.highScores[Track.id];
+        }
     }
 
     public string Rank(int score)
@@ -122,8 +129,16 @@ public class MM : MonoBehaviour
         else return "¦Å";
     }
 
-    public void SaveData()
+    public void SaveData() => SaveData(false);
+
+    public void SaveData(bool create)
     {
+        if (create)
+        {
+            Data = new Data();
+            for (int i = 0; i < Tracks.Count; i++) Data.highScores.Add(new HighScore());
+        }
+
         Settings.GlobalOffset = Data.GlobalOffset;
         string dataPath = Application.persistentDataPath + Settings.DataFile;
         File.WriteAllText(dataPath, JsonUtility.ToJson(Data));
@@ -153,7 +168,7 @@ public class MM : MonoBehaviour
 
         screen.color = Color.black;
         yield return new WaitForSeconds(Settings.TransitionWaitTime);
-        if(scene.Trim().ToLower() == "quit")
+        if (scene.Trim().ToLower() == "quit")
             Application.Quit();
         else
             SceneManager.LoadScene(scene);

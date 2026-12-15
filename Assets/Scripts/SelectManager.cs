@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -5,25 +6,25 @@ using UnityEngine.UI;
 
 public class SelectManager : MonoBehaviour
 {
-    [Header("Tracks")]
-    public Track[] tracks;
-    private Track curTrack;
-    private int idx = 0;
-
     [Header("UI")]
-    public TextMeshProUGUI title;
-    public TextMeshProUGUI author;
-    public TextMeshProUGUI level;
-    public TextMeshProUGUI score;
-    public TextMeshProUGUI rank;
-    public TextMeshProUGUI accuracy;
-    public Image thumbnail;
+    [SerializeField] private TextMeshProUGUI title;
+    [SerializeField] private TextMeshProUGUI author;
+    [SerializeField] private TextMeshProUGUI level;
+    [SerializeField] private TextMeshProUGUI score;
+    [SerializeField] private TextMeshProUGUI rank;
+    [SerializeField] private TextMeshProUGUI accuracy;
+    [SerializeField] private Image thumbnail;
+
+    private List<Track> tracks = new List<Track>();
+    private int idx = 0;
+    private Track curTrack;
 
     private AudioSource ad;
     private float t = 0f;
 
     private void Start()
     {
+        tracks = MM.Ins.Tracks;
         ad = GetComponent<AudioSource>();
 
         SetTrack(idx);
@@ -33,13 +34,13 @@ public class SelectManager : MonoBehaviour
     {
         if (Keyboard.current.upArrowKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
         {
-            if (idx == 0) idx = tracks.Length - 1;
+            if (idx == 0) idx = tracks.Count - 1;
             else idx--;
             SetTrack(idx);
         }
         if (Keyboard.current.downArrowKey.wasPressedThisFrame || Keyboard.current.sKey.wasPressedThisFrame)
         {
-            if (idx == tracks.Length - 1) idx = 0;
+            if (idx == tracks.Count - 1) idx = 0;
             else idx++;
             SetTrack(idx);
         }
