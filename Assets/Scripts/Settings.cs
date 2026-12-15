@@ -5,7 +5,7 @@ public static class Settings
     //Audio
     public static float MusicVolume = 0.7f;
     public static float EffectsVolume = 0f;
-    public static float GlobalOffset = 0.13f;
+    public static float GlobalOffsetMS = 130f;
     public static float PreviewLength = 15f;
     public static float PreviewBlend = 2f;
 

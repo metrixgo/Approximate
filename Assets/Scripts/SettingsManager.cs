@@ -33,7 +33,7 @@ public class SettingsManager : MonoBehaviour
     private List<Node> curNotes = new List<Node>();
 
     private double startTime = 2.0;
-    private double ChartTime => AudioSettings.dspTime - startTime - Settings.GlobalOffset;
+    private double ChartTime => AudioSettings.dspTime - startTime - Settings.GlobalOffsetMS / 1000f;
     private double ClipTime => AudioSettings.dspTime - startTime;
     private int nextBeat = 2;
     private int nextLoopBeat = 4;
@@ -57,8 +57,8 @@ public class SettingsManager : MonoBehaviour
         height = cam.orthographicSize * 2f;
         distance = height - Settings.BoxMargin;
 
-        offsetSlider.value = (int)(Settings.GlobalOffset * 1000f);
-        offsetText.text = ((int)(Settings.GlobalOffset * 1000f)).ToString() + "ms";
+        offsetSlider.value = (int)(Settings.GlobalOffsetMS);
+        offsetText.text = ((int)Settings.GlobalOffsetMS).ToString() + "ms";
     }
 
     private void Update()
@@ -85,7 +85,7 @@ public class SettingsManager : MonoBehaviour
     {
         offsetText.text = f.ToString() + "ms";
 
-        MM.Ins.Data.GlobalOffset = f / 1000f;
+        MM.Ins.Data.GlobalOffsetMS = f;
         MM.Ins.SaveData();
     }
 

@@ -10,7 +10,7 @@ using UnityEngine.UI;
 public class Data
 {
     public List<HighScore> highScores = new List<HighScore>();
-    public float GlobalOffset = Settings.GlobalOffset;
+    public float GlobalOffsetMS = Settings.GlobalOffsetMS;
 }
 
 [Serializable]
@@ -18,7 +18,6 @@ public class HighScore
 {
     public Track Track;
     public int Score;
-    public string Rank;
     public float Accuracy;
 }
 
@@ -75,7 +74,7 @@ public class MM : MonoBehaviour
                 Data = JsonUtility.FromJson<Data>(File.ReadAllText(dataPath));
                 if (Data == null)
                     SaveData(true);
-                Settings.GlobalOffset = Data.GlobalOffset;
+                Settings.GlobalOffsetMS = Data.GlobalOffsetMS;
             }
             catch (Exception e)
             {
@@ -120,7 +119,7 @@ public class MM : MonoBehaviour
 
     public string Rank(int score)
     {
-        if (score == Settings.MaxScore) return "<color=#868686>¡Ö</color>";
+        if (score == Settings.MaxScore) return "¡Ö";
         else if (score >= Settings.ChiScore) return "¦Ö";
         else if (score >= Settings.AlphaScore) return "¦Á";
         else if (score >= Settings.BetaScore) return "¦Â";
@@ -139,7 +138,7 @@ public class MM : MonoBehaviour
             for (int i = 0; i < Tracks.Count; i++) Data.highScores.Add(new HighScore());
         }
 
-        Settings.GlobalOffset = Data.GlobalOffset;
+        Settings.GlobalOffsetMS = Data.GlobalOffsetMS;
         string dataPath = Application.persistentDataPath + Settings.DataFile;
         File.WriteAllText(dataPath, JsonUtility.ToJson(Data));
     }

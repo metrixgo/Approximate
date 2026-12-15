@@ -49,7 +49,7 @@ public class SelectManager : MonoBehaviour
         }
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            MM.Ins.LoadScene("Quit", true);
+            MM.Ins.LoadScene("StartingScene", true);
         }
 
         if (t < Settings.PreviewBlend)
