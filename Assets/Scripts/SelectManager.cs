@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,18 +14,14 @@ public class SelectManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI accuracy;
     [SerializeField] private Image thumbnail;
 
-    private List<Track> tracks = new List<Track>();
     private int idx = 0;
-    private Track curTrack;
 
     private AudioSource ad;
     private float t = 0f;
 
     private void Start()
     {
-        tracks = MM.Ins.Tracks;
         ad = GetComponent<AudioSource>();
-
         SetTrack(idx);
     }
 
@@ -34,13 +29,13 @@ public class SelectManager : MonoBehaviour
     {
         if (Keyboard.current.upArrowKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
         {
-            if (idx == 0) idx = tracks.Count - 1;
+            if (idx == 0) idx = MM.Ins.Tracks.Count - 1;
             else idx--;
             SetTrack(idx);
         }
         if (Keyboard.current.downArrowKey.wasPressedThisFrame || Keyboard.current.sKey.wasPressedThisFrame)
         {
-            if (idx == tracks.Count - 1) idx = 0;
+            if (idx == MM.Ins.Tracks.Count - 1) idx = 0;
             else idx++;
             SetTrack(idx);
         }
@@ -68,7 +63,7 @@ public class SelectManager : MonoBehaviour
         {
             t -= Settings.PreviewLength;
             ad.Play();
-            ad.time = curTrack.previewStart;
+            ad.time = MM.Ins.Tracks[idx].previewStart;
         }
 
         t += Time.deltaTime;
@@ -76,7 +71,7 @@ public class SelectManager : MonoBehaviour
 
     private void SetTrack(int idx)
     {
-        curTrack = tracks[idx];
+        Track curTrack = MM.Ins.Tracks[idx];
         MM.Ins.Track = curTrack;
         title.text = curTrack.title;
         author.text = curTrack.author;

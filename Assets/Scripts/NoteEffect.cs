@@ -9,7 +9,7 @@ public class NoteEffect : MonoBehaviour
     private Color effectColor = Color.white;
     private Color finalColor = Color.clear;
 
-    private void Start()
+    private void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
         transform.localScale = Vector3.one;
@@ -29,5 +29,6 @@ public class NoteEffect : MonoBehaviour
     {
         effectColor = color;
         finalColor = new Color(effectColor.r, effectColor.g, effectColor.b, 0f);
+        sr.color = effectColor;
     }
 }
