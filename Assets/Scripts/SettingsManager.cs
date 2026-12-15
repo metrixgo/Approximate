@@ -83,8 +83,10 @@ public class SettingsManager : MonoBehaviour
 
     public void SetOffset(float f)
     {
-        MM.Ins.Data.GlobalOffset = f / 1000f;
         offsetText.text = f.ToString() + "ms";
+
+        MM.Ins.Data.GlobalOffset = f / 1000f;
+        MM.Ins.SaveData();
     }
 
     private void JudgeNotes()

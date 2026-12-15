@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class SelectSongManager : MonoBehaviour
+public class SelectManager : MonoBehaviour
 {
     [Header("Tracks")]
     public Track[] tracks;
@@ -14,6 +14,9 @@ public class SelectSongManager : MonoBehaviour
     public TextMeshProUGUI title;
     public TextMeshProUGUI author;
     public TextMeshProUGUI level;
+    public TextMeshProUGUI score;
+    public TextMeshProUGUI rank;
+    public TextMeshProUGUI accuracy;
     public Image thumbnail;
 
     private AudioSource ad;
@@ -42,12 +45,11 @@ public class SelectSongManager : MonoBehaviour
         }
         if (Keyboard.current.enterKey.wasPressedThisFrame)
         {
-            MM.Ins.Track = curTrack;
             MM.Ins.LoadScene("PlayScene", false);
         }
         if (Keyboard.current.cKey.wasPressedThisFrame || Keyboard.current.ctrlKey.wasPressedThisFrame)
         {
-            MM.Ins.LoadScene("CalibrationScene", true);
+            MM.Ins.LoadScene("SettingsScene", true);
         }
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -74,10 +76,16 @@ public class SelectSongManager : MonoBehaviour
     private void SetTrack(int idx)
     {
         curTrack = tracks[idx];
+        MM.Ins.Track = curTrack;
         title.text = curTrack.title;
         author.text = curTrack.author;
         level.text = curTrack.level;
         thumbnail.sprite = curTrack.thumbnail;
+
+        HighScore hs = MM.Ins.GetScore();
+        score.text = hs.Score.ToString("D7");
+        rank.text = MM.Ins.Rank(hs.Score);
+        accuracy.text = (hs.Accuracy * 100f).ToString("F2") + "%";
 
         ad.clip = curTrack.clip;
         ad.Play();

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,17 +10,17 @@ using UnityEngine.UI;
 [Serializable]
 public class Data
 {
-    public List<HighScore> HighScores = new List<HighScore>();
-    public float GlobalOffset;
+    public Dictionary<Track, HighScore> highScores = new Dictionary<Track, HighScore>();
+    public float GlobalOffset = Settings.GlobalOffset;
 }
 
 [Serializable]
 public class HighScore
 {
     public Track Track;
-    public int Score;
+    public int Score = 0;
     public string Rank = "-";
-    public float Accuracy;
+    public float Accuracy = 0f;
 }
 
 public class MM : MonoBehaviour
@@ -48,6 +49,8 @@ public class MM : MonoBehaviour
     
     private void Awake()
     {
+        Debug.Log(Application.persistentDataPath);
+
         if (Ins != null && Ins != this)
             Destroy(gameObject);
         else
@@ -67,37 +70,45 @@ public class MM : MonoBehaviour
         {
             try
             {
-                Data = JsonUtility.FromJson<Data>(File.ReadAllText(dataPath));
-                if (Data == null) Data = new Data();
+                Data = JsonConvert.DeserializeObject<Data>(File.ReadAllText(dataPath));
+                if (Data == null)
+                {
+                    Data = new Data();
+                    SaveData();
+                }
+                
                 Settings.GlobalOffset = Data.GlobalOffset;
             }
             catch (Exception e)
             {
                 Debug.LogError("Save File Is Corrupted: " + e.Message);
                 Data = new Data();
+                SaveData();
             }
         }
         else
         {
             Data = new Data();
-            Data.GlobalOffset = Settings.GlobalOffset;
-            File.WriteAllText(dataPath, JsonUtility.ToJson(Data));
+            SaveData();
         }
     }
 
     public void StoreScore()
     {
-        foreach(HighScore hs in Data.HighScores)
-        {
-            if (hs.Track.title == Track.title)
-            {
-                hs.Score = Mathf.Max(hs.Score, Result.Score);
-                hs.Accuracy = Mathf.Max(hs.Accuracy, Result.Accuracy);
-                return;
-            }
-        }
+        if (!Data.highScores.ContainsKey(Track))
+            Data.highScores[Track] = new HighScore();
 
-        Debug.LogError("Track Not Found: " + Track.title);
+        HighScore hs = Data.highScores[Track];
+        hs.Score = Mathf.Max(hs.Score, Result.Score);
+        hs.Accuracy = Mathf.Max(hs.Accuracy, Result.Accuracy);
+    }
+
+    public HighScore GetScore()
+    {
+        if (!Data.highScores.ContainsKey(Track))
+            Data.highScores[Track] = new HighScore();
+
+        return Data.highScores[Track];
     }
 
     public string Rank(int score)
@@ -156,6 +167,7 @@ public class MM : MonoBehaviour
             yield return null;
         }
 
+        screen.color = Color.clear;
         transitioning = false;
     }
 
