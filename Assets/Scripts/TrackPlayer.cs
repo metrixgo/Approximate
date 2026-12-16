@@ -114,7 +114,7 @@ public class TrackPlayer : MonoBehaviour
     private List<Node> curNotes = new List<Node>();
     private List<Node> curMoves = new List<Node>();
     private List<Node> curEffects = new List<Node>();
-    //private System.Comparison<Node> sortNotes;
+    private System.Comparison<Node> sortNotes;
 
     private float score = 0;
     private int combo = 0;
@@ -178,6 +178,11 @@ public class TrackPlayer : MonoBehaviour
             return aTime.CompareTo(bTime);
         }
         );
+
+        sortNotes = (a, b) =>
+        {
+            return a.time.CompareTo(b.time);
+        };
 
         /*sortNotes = (a, b) =>
         {
@@ -498,7 +503,7 @@ public class TrackPlayer : MonoBehaviour
             if (key.wasPressedThisFrame)
                 numPresses++;
 
-        //curNotes.Sort(sortNotes);
+        curNotes.Sort(sortNotes);
 
         for (int i = 0; i < curNotes.Count; i++)
         {
