@@ -53,9 +53,9 @@ public class ResultManager : MonoBehaviour
         score.text = result.Score.ToString("D7");
         accuracy.text = (result.Accuracy * 100f).ToString("F2") + "%";
 
-        perfect.text = "Perfect: " + result.Perfect.ToString();
-        good.text = "Good: " + result.Good.ToString();
-        bad.text = "Bad: " + result.Bad.ToString();
+        perfect.text = result.Perfect.ToString();
+        good.text = result.Good.ToString();
+        bad.text = result.Bad.ToString();
 
         ad = GetComponent<AudioSource>();
         ad.volume = Settings.MusicVolume;

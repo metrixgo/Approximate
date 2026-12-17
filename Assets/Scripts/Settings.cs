@@ -49,8 +49,8 @@ public static class Settings
     public static float MoveFadeInTime = 0.6f;
     public static Color MoveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.5f);
     public static float MoveHighlightTime = 0.2f;
-    public static Color MoveHighlightColor = Color.white;
-    public static Color MoveColor = new Color(0f, 0.9f, 0.5f, 1f);
+    public static Color MoveHighlightColor = new Color(1f, 1f, 1f, 0.8f);
+    public static Color MoveColor = new Color(0f, 0.9f, 0.5f, 0.8f);
     public static float MoveFadeOutTime = 0.2f;
     public static float CamSnapSpeed = 0.5f;
 
@@ -59,7 +59,7 @@ public static class Settings
     public static float TextFadeInTime = 0.2f;
     public static float TextFadeOutTime = 0.2f;
     public static Vector3 TextPosition = Vector3.zero;
-    public static Color TextColor = Color.white;
+    public static Color TextColor = new Color(1f, 1f, 1f, 0.8f);
     public static Color TextColorClear = new Color(1f, 1f, 1f, 0f);
 
     //Score
@@ -74,8 +74,8 @@ public static class Settings
 
     //Screen
     public static Color BackgroundColor = Color.black;
-    public static float TransitionTime = 0.5f;
-    public static float TransitionWaitTime = 0.5f;
+    public static float TransitionTime = 0.4f;
+    public static float TransitionWaitTime = 0.2f;
 
     //Data
     public static string DataFile = "/approximate.json";

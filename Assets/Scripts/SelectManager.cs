@@ -27,6 +27,8 @@ public class SelectManager : MonoBehaviour
 
     private void Update()
     {
+        if (MM.Ins.Transitioning) return;
+
         if (Keyboard.current.upArrowKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
         {
             if (idx == 0) idx = MM.Ins.Tracks.Count - 1;

@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
-using UnityEngine.SceneManagement;
 public enum NodeType
 {
     Tap,
@@ -80,7 +79,8 @@ public class TrackPlayer : MonoBehaviour
     [SerializeField] private Camera cam;
 
     [Header("UI")]
-    [SerializeField] private Transform canvas;
+    [SerializeField] private RectTransform canvas;
+    [SerializeField] private RectTransform timeBar;
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI comboText;
     [SerializeField] private TextMeshProUGUI titleText;
@@ -215,7 +215,11 @@ public class TrackPlayer : MonoBehaviour
         HandleMoves();
         HandleEffects();
 
-        if (ChartTime > track.clip.length + track.clipTail)
+        float prog = (float)ChartTime / (track.clip.length + track.clipTail);
+
+        timeBar.offsetMax = new Vector2(-canvas.rect.size.x * (1f - prog), timeBar.offsetMax.y);
+
+        if (prog > 1f)
         {
             result.Score = (int)Mathf.Round(score);
             MM.Ins.Result = result;

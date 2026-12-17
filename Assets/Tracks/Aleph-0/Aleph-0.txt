@@ -719,8 +719,7 @@ hold;416;up;0.6;418
 
 speed;418;418;22
 //drop
-tap;418;down;0.1
-tap;418;down;0.3
+tap;418;down;0.2
 tap;418.25;down;0.5
 tap;418.5;down;0.1
 tap;419;down;0.9
@@ -731,14 +730,12 @@ tap;421;down;0.7
 tap;421.25;down;0.3
 tap;421.5;down;0.5
 tap;421.75;down;0.1
-tap;422;down;0.9
-tap;422;down;0.6
+tap;422;down;0.75
 tap;422.25;down;0.4
 tap;422.5;down;0.6
 tap;423;down;0.2
 tap;423.5;down;0.3
-tap;424;down;0.6
-tap;424;down;0.9
+tap;424;down;0.75
 tap;424.25;down;0.7
 tap;424.5;down;0.5
 tap;425;down;0.3
@@ -748,20 +745,17 @@ move;426;down;427
 speed;426;426;8
 speed;430;430;22
 
-tap;430;down;0.1
-tap;430;down;0.9
+tap;430;down;0.5
 tap;430.5;down;0.7
 tap;431;down;0.3
 tap;431.25;down;0.5
 tap;431.5;down;0.7
 tap;431.75;down;0.1
-tap;432;down;0.55
-tap;432;down;0.35
+tap;432;down;0.45
 tap;432.5;down;0.7
 tap;433;down;0.3
 tap;433.5;down;0.6
-tap;434;down;0.5
-tap;434;down;0.3
+tap;434;down;0.4
 tap;434.25;down;0.7
 tap;434.5;down;0.9
 tap;435;down;0.3
@@ -771,24 +765,20 @@ tap;436;down;0.2
 tap;436.5;down;0.2
 tap;437;down;0.8
 tap;437.5;down;0.8
-tap;438;down;0.4
-tap;438;down;0.2
+tap;438;down;0.3
 tap;438.5;down;0.5
 tap;439;down;0.7
 tap;439.5;down;0.1
-tap;440;down;0.4
-tap;440;down;0.9
+tap;440;down;0.65
 tap;440.5;down;0.6
 tap;441;down;0.7
 tap;441.25;down;0.5
 tap;441.5;down;0.8
-tap;442;down;0.6
-tap;442;down;0.4
+tap;442;down;0.5
 tap;442.5;down;0.2
 tap;443;down;0.9
 tap;443.5;down;0.5
-tap;444;down;0.4
-tap;444;down;0.1
+tap;444;down;0.25
 tap;444.25;down;0.7
 tap;444.5;down;0.4
 tap;445;down;0.1
@@ -799,8 +789,7 @@ move;446;down;447
 speed;446;446;8
 speed;450;450;22
 
-tap;450;down;0.4
-tap;450;down;1
+tap;450;down;0.8
 tap;450.5;down;0.3
 tap;451;down;0.1
 tap;451.5;down;0.1
@@ -810,14 +799,12 @@ tap;453;down;0.4
 tap;453.25;down;0.7
 tap;453.5;down;0.3
 tap;453.75;down;0.9
-tap;454;down;0.2
-tap;454;down;1
+tap;454;down;0.6
 tap;454.25;down;0.4
 tap;454.5;down;0.7
 tap;455;down;0.9
 tap;455.5;down;0.9
-tap;456;down;0.3
-tap;456;down;0.7
+tap;456;down;0.5
 tap;456.5;down;0.2
 tap;457;down;0.6
 tap;457.5;down;0.5
@@ -827,8 +814,7 @@ move;458;down;459
 speed;458;458;8
 speed;462;462;22
 
-tap;462;down;0.6
-tap;462;down;0
+tap;462;down;0.3
 tap;462.25;down;0.6
 tap;462.5;down;0.8
 tap;463;down;1
@@ -839,8 +825,7 @@ tap;464;down;1
 tap;464.5;down;0.3
 tap;465;down;0.1
 tap;465.5;down;0.1
-tap;466;down;0.5
-tap;466;down;0.9
+tap;466;down;0.7
 tap;466.25;down;0.7
 tap;466.5;down;1
 tap;467;down;0.5
@@ -860,8 +845,7 @@ tap;472.5;down;0.3
 tap;473;down;0.9
 tap;473.25;down;0.1
 tap;473.5;down;0.5
-tap;474;down;0.1
-tap;474;down;0.95
+tap;474;down;0.3
 tap;474.25;down;0.8
 tap;474.5;down;0.3
 tap;475;down;0.1

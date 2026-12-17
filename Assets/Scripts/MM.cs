@@ -42,7 +42,7 @@ public class MM : MonoBehaviour
     [SerializeField] private AudioSource MusicPlayer;
     [SerializeField] private AudioSource EffectsPlayer;
 
-    private bool transitioning;
+    public bool Transitioning;
 
     public Track Track;
     public Result Result;
@@ -145,9 +145,9 @@ public class MM : MonoBehaviour
 
     public void LoadScene(string scene, bool simple)
     {
-        if (!transitioning)
+        if (!Transitioning)
         {
-            transitioning = true;
+            Transitioning = true;
             if (simple)
                 StartCoroutine(SimpleLoad(scene));
             else
@@ -182,7 +182,7 @@ public class MM : MonoBehaviour
         }
 
         screen.color = Color.clear;
-        transitioning = false;
+        Transitioning = false;
     }
 
     private IEnumerator Load(string scene)
@@ -226,6 +226,6 @@ public class MM : MonoBehaviour
         up.gameObject.SetActive(false);
         down.gameObject.SetActive(false);
 
-        transitioning = false;
+        Transitioning = false;
     }
 }
