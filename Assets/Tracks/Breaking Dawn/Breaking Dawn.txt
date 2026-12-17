@@ -365,7 +365,7 @@ tap;118;down;0.9
 tap;118.5;down;0.7
 tap;119;down;0.75
 tap;119.5;down;0.55
-double;120;down;0.5
+tap;120;down;0.5
 
 //start singing
 tap;120;down;0.1
@@ -395,10 +395,10 @@ hold;133;down;0.44;134.25
 tap;133;down;0.2
 hold;134;down;0.18;135.25
 tap;134;down;0.69
-hold;135;down;0.58;137.25
-tap;135;down;0.38
+hold;135;down;0.5;137.25
+tap;135;down;0.78
 tap;136;down;0.93
-hold;137;down;0.8;138.25
+hold;137;down;0.73;138.25
 tap;137;down;0.07
 hold;138;down;0.98;139.25
 tap;138;down;0.27
@@ -783,8 +783,8 @@ tap;327;down;0.66
 hold;327.5;down;0.52;328.5
 tap;328;down;0.87
 
-tap;328;down;0.2
-tap;328.5;down;0.7
+tap;328;down;0.3
+tap;328.5;down;0.75
 tap;329;down;0.3
 tap;329.5;down;0.9
 tap;330;down;0.1
@@ -903,15 +903,15 @@ double;375;down;0.96
 hold;375.5;down;0.38;376
 double;375.5;down;0.95
 
-touch;376;down;0.8
-touch;376.167;down;0.7
-touch;376.333;down;0.6
-touch;376.5;down;0.5
-touch;376.667;down;0.4
-touch;376.833;down;0.3
-touch;377;down;0.2
-double;377;down;0.4
-double;377;down;0.7
+touch;376;down;0.95
+touch;376.167;down;0.85
+touch;376.333;down;0.75
+touch;376.5;down;0.65
+touch;376.667;down;0.55
+touch;376.833;down;0.45
+touch;377;down;0.35
+double;377;down;0.1
+double;377;down;0.6
 
 hold;378;down;0.26;378.5
 tap;378;down;0.71
@@ -967,7 +967,7 @@ tap;400.5;down;0.71
 hold;401;down;0.81;401.5
 hold;403;down;0.18;403.5
 hold;403.5;down;0.84;404
-tap;401;down;0.4
+tap;401;down;0.5
 tap;401.5;down;0.6
 tap;402;down;0.4
 tap;402.25;down;0.6
@@ -976,7 +976,7 @@ tap;402.75;down;0.6
 tap;403;down;0.4
 tap;403.25;down;0.6
 tap;403.5;down;0.4
-double;403.5;down;0.65
+tap;403.5;down;0.6
 hold;404.5;down;0.29;405
 hold;405;down;0.98;405.5
 hold;405.5;down;0.73;406
@@ -1129,29 +1129,10 @@ tap;458;down;0.05
 tap;459;down;0.95
 tap;459.5;down;0.9
 tap;460.5;down;0.15
-tap;461.5;down;0.05
-tap;462.5;down;0.1
-tap;463;down;0.05
-tap;463.5;down;0.1
-tap;464.5;down;0.15
-tap;465;down;0.85
-
-touch;460;down;0.35
-touch;460.25;down;0.65
-touch;460.5;down;0.35
-touch;460.75;down;0.65
-touch;461;down;0.35
-touch;461.25;down;0.65
-touch;461.5;down;0.35
-touch;461.75;down;0.65
-touch;462;down;0.35
-touch;462.25;down;0.65
-touch;462.5;down;0.35
-touch;462.75;down;0.65
-touch;463;down;0.35
-touch;463.25;down;0.65
-touch;463.5;down;0.35
-touch;463.75;down;0.65
+tap;461.5;down;0.8
+tap;462.5;down;0.3
+tap;463;down;0.95
+tap;463.5;down;0.13
 tap;464;down;0.35
 tap;464.25;down;0.65
 tap;464.5;down;0.35
@@ -1177,3 +1158,9 @@ hold;471;down;0.2;471.5
 tap;472;down;0.3
 double;472;down;0.6
 move;472;down;472
+
+backgroundcolor;0;184;#130C0A
+backgroundcolor;184;248;#2A1C1F
+backgroundcolor;248;344;#28170E
+backgroundcolor;344;408;#1D292B
+backgroundcolor;408;472;#83A5B7

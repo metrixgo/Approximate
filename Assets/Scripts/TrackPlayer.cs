@@ -102,7 +102,7 @@ public class TrackPlayer : MonoBehaviour
     private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - Settings.GlobalOffsetMS / 1000f;
 
     private List<(float beat, float bpm)> bpmChanges = new List<(float, float)>();
-    private Color curColor = Settings.BackgroundColor;
+    private Color prevColor = Settings.BackgroundColor;
     private float curSpeed = Settings.NoteSpeed;
 
     private List<Node> notes = new List<Node>();
@@ -478,7 +478,8 @@ public class TrackPlayer : MonoBehaviour
         switch (effect.type)
         {
             case NodeType.BackgroundColor:
-                effect.startColor = curColor;
+                effect.startColor = prevColor;
+                prevColor = effect.endColor;
                 break;
             case NodeType.Text:
                 effect.node = Instantiate(text, canvas);
@@ -849,7 +850,6 @@ public class TrackPlayer : MonoBehaviour
                     if (ChartTime > effect.endTime)
                     {
                         cam.backgroundColor = effect.endColor;
-                        curColor = effect.endColor;
                         RemoveNode(ref curEffects, ref i);
                     }
                     else

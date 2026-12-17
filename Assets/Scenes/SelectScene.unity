@@ -2220,7 +2220,7 @@ MonoBehaviour:
     Bad: 0
   Data:
     highScores: []
-    GlobalOffset: 0
+    GlobalOffsetMS: 130
 --- !u!1 &1851115566
 GameObject:
   m_ObjectHideFlags: 0
