@@ -27,6 +27,24 @@ public class SelectManager : MonoBehaviour
 
     private void Update()
     {
+        if (MM.Ins.Transitioning)
+            ad.volume = 0f;
+        if (t < Settings.PreviewBlend)
+            ad.volume = Mathf.Lerp(0f, Settings.MusicVolume, t / Settings.PreviewBlend);
+        else if (t > Settings.PreviewLength - Settings.PreviewBlend)
+            ad.volume = Mathf.Lerp(0f, Settings.MusicVolume, (Settings.PreviewLength - t) / Settings.PreviewBlend);
+        else
+            ad.volume = Settings.MusicVolume;
+
+        if (t > Settings.PreviewLength)
+        {
+            t -= Settings.PreviewLength;
+            ad.Play();
+            ad.time = MM.Ins.Tracks[idx].previewStart;
+        }
+
+        t += Time.deltaTime;
+
         if (MM.Ins.Transitioning) return;
 
         if (Keyboard.current.upArrowKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
@@ -53,22 +71,6 @@ public class SelectManager : MonoBehaviour
         {
             MM.Ins.LoadScene("StartingScene", true);
         }
-
-        if (t < Settings.PreviewBlend)
-            ad.volume = Mathf.Lerp(0f, Settings.MusicVolume, t / Settings.PreviewBlend);
-        else if (t > Settings.PreviewLength - Settings.PreviewBlend)
-            ad.volume = Mathf.Lerp(0f, Settings.MusicVolume, (Settings.PreviewLength - t) / Settings.PreviewBlend);
-        else
-            ad.volume = Settings.MusicVolume;
-
-        if (t > Settings.PreviewLength)
-        {
-            t -= Settings.PreviewLength;
-            ad.Play();
-            ad.time = MM.Ins.Tracks[idx].previewStart;
-        }
-
-        t += Time.deltaTime;
     }
 
     private void SetTrack(int idx)

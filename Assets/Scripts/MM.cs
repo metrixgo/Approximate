@@ -63,6 +63,9 @@ public class MM : MonoBehaviour
         up.gameObject.SetActive(false);
         down.gameObject.SetActive(false);
 
+        MusicPlayer.volume = Settings.MusicVolume;
+        EffectsPlayer.volume = Settings.EffectsVolume;
+
         Tracks.Sort((a, b) => a.id.CompareTo(b.id));
 
         string dataPath = Application.persistentDataPath + Settings.DataFile;

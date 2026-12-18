@@ -2205,10 +2205,11 @@ MonoBehaviour:
   canvas: {fileID: 924010165}
   up: {fileID: 1851115567}
   down: {fileID: 1520795385}
-  close: {fileID: 8300000, guid: 7671c9cb3f8ff2641a108ff7c5c8a481, type: 3}
-  open: {fileID: 8300000, guid: 7671c9cb3f8ff2641a108ff7c5c8a481, type: 3}
+  close: {fileID: 8300000, guid: 995927b8486729c459825d5f5b348e2f, type: 3}
+  open: {fileID: 8300000, guid: ac5fc0a33804eea4b92f8fe97a8e7288, type: 3}
   MusicPlayer: {fileID: 814063158}
   EffectsPlayer: {fileID: 464684333}
+  Transitioning: 0
   Track: {fileID: 11400000, guid: 13d6377717561184b90d2fbf776a159d, type: 2}
   Result:
     Score: 0

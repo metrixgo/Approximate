@@ -1480,10 +1480,10 @@ MonoBehaviour:
   titleText: {fileID: 1131803937}
   levelText: {fileID: 470186699}
   note: {fileID: 3836476672853796546, guid: b5a45c54d91aa8944aa1f5eeba82bddf, type: 3}
-  tapSound: {fileID: 8300000, guid: 6ec3772f72f74e14d971b3618a7e114e, type: 3}
-  holdSound: {fileID: 8300000, guid: 96d70de2ef8945c4299216eabd45db2e, type: 3}
-  touchSound: {fileID: 8300000, guid: f2b2b69fc3ad1164a911611cf55e8daf, type: 3}
-  doubleSound: {fileID: 8300000, guid: 7671c9cb3f8ff2641a108ff7c5c8a481, type: 3}
+  tapSound: {fileID: 8300000, guid: fbf7b5bb733502446946d0f51d0dd8c3, type: 3}
+  holdSound: {fileID: 8300000, guid: 3ae7468cd7e002f4fbc8af5e39d67131, type: 3}
+  touchSound: {fileID: 8300000, guid: 85d89a5dbca54384fa1a2532a14bbb8a, type: 3}
+  doubleSound: {fileID: 8300000, guid: f7d33a2d33455d443b0999e9640a4edb, type: 3}
   noteEffect: {fileID: 2431838945485498645, guid: a3ae9947742f4d34ca859732af245ed7, type: 3}
   move: {fileID: 6202448122236759661, guid: c322c58804fa1a14abca89aae7aa6aab, type: 3}
   text: {fileID: 3920184100048921961, guid: e53b146670c99164ea142aeffcf1e481, type: 3}
