@@ -58,7 +58,6 @@ public class ResultManager : MonoBehaviour
         bad.text = result.Bad.ToString();
 
         ad = GetComponent<AudioSource>();
-        ad.volume = Settings.MusicVolume;
         ad.clip = resultMusic;
         ad.Play();
     }

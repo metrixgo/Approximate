@@ -44,7 +44,6 @@ public class SettingsManager : MonoBehaviour
         ad.clip = CLoop;
         startTime += AudioSettings.dspTime;
         ad.PlayScheduled(startTime);
-        ad.volume = Settings.MusicVolume;
 
         downLane.position = new Vector3(0f, -Settings.BoxHeight / 2f - Settings.BoxThickness / 2f, 0f);
         downLine.transform.localScale = new Vector3(Settings.BoxWidth + Settings.BoxThickness * 2f, Settings.BoxThickness, 1f);

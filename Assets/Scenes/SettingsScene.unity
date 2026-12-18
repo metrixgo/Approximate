@@ -477,7 +477,7 @@ AudioSource:
   m_GameObject: {fileID: 754270386}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7543694901234814733, guid: 7fcc0fe7f247a264ca2e6345f2db435d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -1187,7 +1187,7 @@ AudioSource:
   m_GameObject: {fileID: 1640244178}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7543694901234814733, guid: 7fcc0fe7f247a264ca2e6345f2db435d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -1486,7 +1486,7 @@ AudioSource:
   m_GameObject: {fileID: 2066856381}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -1509804686841537257, guid: 7fcc0fe7f247a264ca2e6345f2db435d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0

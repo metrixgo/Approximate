@@ -27,14 +27,12 @@ public class SelectManager : MonoBehaviour
 
     private void Update()
     {
-        if (MM.Ins.Transitioning)
-            ad.volume = 0f;
         if (t < Settings.PreviewBlend)
-            ad.volume = Mathf.Lerp(0f, Settings.MusicVolume, t / Settings.PreviewBlend);
+            ad.volume = Mathf.Lerp(0f, 1f, t / Settings.PreviewBlend);
         else if (t > Settings.PreviewLength - Settings.PreviewBlend)
-            ad.volume = Mathf.Lerp(0f, Settings.MusicVolume, (Settings.PreviewLength - t) / Settings.PreviewBlend);
+            ad.volume = Mathf.Lerp(0f, 1f, (Settings.PreviewLength - t) / Settings.PreviewBlend);
         else
-            ad.volume = Settings.MusicVolume;
+            ad.volume = 1f;
 
         if (t > Settings.PreviewLength)
         {

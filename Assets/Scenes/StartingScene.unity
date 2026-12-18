@@ -296,10 +296,12 @@ MonoBehaviour:
   canvas: {fileID: 1131484555}
   up: {fileID: 1518480312}
   down: {fileID: 1367898835}
-  close: {fileID: 8300000, guid: 7671c9cb3f8ff2641a108ff7c5c8a481, type: 3}
-  open: {fileID: 8300000, guid: 7671c9cb3f8ff2641a108ff7c5c8a481, type: 3}
+  close: {fileID: 8300000, guid: 995927b8486729c459825d5f5b348e2f, type: 3}
+  open: {fileID: 8300000, guid: ac5fc0a33804eea4b92f8fe97a8e7288, type: 3}
+  audioMixer: {fileID: 24100000, guid: 7fcc0fe7f247a264ca2e6345f2db435d, type: 2}
   MusicPlayer: {fileID: 1927454507}
   EffectsPlayer: {fileID: 1477766318}
+  Transitioning: 0
   Track: {fileID: 11400000, guid: 13d6377717561184b90d2fbf776a159d, type: 2}
   Result:
     Score: 0
@@ -976,7 +978,7 @@ AudioSource:
   m_GameObject: {fileID: 1477766317}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -1509804686841537257, guid: 7fcc0fe7f247a264ca2e6345f2db435d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -1180,7 +1182,7 @@ AudioSource:
   m_GameObject: {fileID: 1927454506}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7543694901234814733, guid: 7fcc0fe7f247a264ca2e6345f2db435d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0

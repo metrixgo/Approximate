@@ -149,9 +149,6 @@ public class TrackPlayer : MonoBehaviour
         musicPlayer.clip = track.clip;
         musicPlayer.PlayScheduled(startTime);
 
-        musicPlayer.volume = Settings.MusicVolume;
-        effectsPlayer.volume = Settings.EffectsVolume;
-
         if (track.bpmChanges != null)
             foreach (string line in track.bpmChanges.text.Split("\n"))
                 AddBPM(line);

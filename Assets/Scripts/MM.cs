@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -39,6 +40,7 @@ public class MM : MonoBehaviour
     private float margin = 10f;//potential placeholder?
 
     [Header("Sounds")]
+    [SerializeField] private AudioMixer audioMixer;
     [SerializeField] private AudioSource MusicPlayer;
     [SerializeField] private AudioSource EffectsPlayer;
 
@@ -63,8 +65,8 @@ public class MM : MonoBehaviour
         up.gameObject.SetActive(false);
         down.gameObject.SetActive(false);
 
-        MusicPlayer.volume = Settings.MusicVolume;
-        EffectsPlayer.volume = Settings.EffectsVolume;
+        SetMusic(Settings.MusicVolume);
+        SetEffects(Settings.EffectsVolume);
 
         Tracks.Sort((a, b) => a.id.CompareTo(b.id));
 
@@ -88,6 +90,10 @@ public class MM : MonoBehaviour
         else
             SaveData(true);
     }
+
+    private float ToDb(float volume) => volume <= 0.0001f ? -80f : 20f * Mathf.Log10(volume);
+    private void SetMusic(float volume) => audioMixer.SetFloat("Music", ToDb(volume));
+    private void SetEffects(float volume) => audioMixer.SetFloat("Effects", ToDb(volume));
 
     public void StoreScore()
     {
@@ -164,11 +170,13 @@ public class MM : MonoBehaviour
         while (t < Settings.TransitionTime)
         {
             screen.color = Color.Lerp(Color.clear, Color.black, t / Settings.TransitionTime);
+            SetMusic(Mathf.Lerp(Settings.MusicVolume, 0f, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
 
         screen.color = Color.black;
+        SetMusic(0f);
         yield return new WaitForSeconds(Settings.TransitionWaitTime);
         if (scene.Trim().ToLower() == "quit")
             Application.Quit();
@@ -180,11 +188,13 @@ public class MM : MonoBehaviour
         while (t < Settings.TransitionTime)
         {
             screen.color = Color.Lerp(Color.black, Color.clear, t / Settings.TransitionTime);
+            SetMusic(Mathf.Lerp(0f, Settings.MusicVolume, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
 
         screen.color = Color.clear;
+        SetMusic(Settings.MusicVolume);
         Transitioning = false;
     }
 
@@ -200,12 +210,14 @@ public class MM : MonoBehaviour
             float pos = Mathf.Lerp(canvas.rect.size.y + margin, canvas.rect.size.y * closeScale, t / Settings.TransitionTime);
             up.offsetMin = up.offsetMax = new Vector2(0f, pos);
             down.offsetMin = down.offsetMax = new Vector2(0f, -pos);
+            SetMusic(Mathf.Lerp(Settings.MusicVolume, 0f, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
 
         up.offsetMin = up.offsetMax = new Vector2(0f, canvas.rect.size.y * closeScale);
         down.offsetMin = down.offsetMax = new Vector2(0f, -canvas.rect.size.y * closeScale);
+        SetMusic(0f);
         yield return new WaitForSeconds(Settings.TransitionWaitTime);
         if (scene.Trim().ToLower() == "quit")
             Application.Quit();
@@ -220,6 +232,7 @@ public class MM : MonoBehaviour
             float pos = Mathf.Lerp(canvas.rect.size.y * closeScale, canvas.rect.size.y + margin, t / Settings.TransitionTime);
             up.offsetMin = up.offsetMax = new Vector2(0f, pos);
             down.offsetMin = down.offsetMax = new Vector2(0f, -pos);
+            SetMusic(Mathf.Lerp(0f, Settings.MusicVolume, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
@@ -228,7 +241,7 @@ public class MM : MonoBehaviour
         down.offsetMin = down.offsetMax = new Vector2(0f, -canvas.rect.size.y - margin);
         up.gameObject.SetActive(false);
         down.gameObject.SetActive(false);
-
+        SetMusic(Settings.MusicVolume);
         Transitioning = false;
     }
 }
