@@ -22,6 +22,9 @@ public class SelectManager : MonoBehaviour
     private void Start()
     {
         ad = GetComponent<AudioSource>();
+
+        if (MM.Ins.Track != null) idx = MM.Ins.Track.id;
+
         SetTrack(idx);
     }
 

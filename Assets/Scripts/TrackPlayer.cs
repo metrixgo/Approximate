@@ -905,7 +905,7 @@ public class TrackPlayer : MonoBehaviour
 
         result.Accuracy = (result.Perfect + result.Good * Settings.GoodMultiplier) / result.NumNotes;
         result.MaxCombo = Mathf.Max(result.MaxCombo, combo);
-        score = (Settings.MaxScore - Settings.ComboScore) * result.Accuracy + Settings.ComboScore * result.MaxCombo / result.NumNotes;
+        score = (Settings.MaxScore - Settings.ComboScore) * result.Accuracy + (float)Settings.ComboScore * result.MaxCombo / result.NumNotes;
         scoreText.text = ((int)Mathf.Round(score)).ToString("D7");
         comboText.text = combo.ToString() + " combo";
     }

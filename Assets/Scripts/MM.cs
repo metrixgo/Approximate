@@ -17,7 +17,6 @@ public class Data
 [Serializable]
 public class HighScore
 {
-    public Track Track;
     public int Score;
     public float Accuracy;
 }
@@ -53,7 +52,10 @@ public class MM : MonoBehaviour
     private void Awake()
     {
         if (Ins != null && Ins != this)
+        {
             Destroy(gameObject);
+            return;
+        }
         else
         {
             Ins = this;

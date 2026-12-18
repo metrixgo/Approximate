@@ -92,15 +92,8 @@ public class SettingsManager : MonoBehaviour
     {
         int numPresses = 0;
         foreach (KeyControl key in Keyboard.current.allKeys)
-        {
-            if (key.keyCode == Key.UpArrow ||
-                key.keyCode == Key.DownArrow ||
-                key.keyCode == Key.LeftArrow ||
-                key.keyCode == Key.RightArrow)
-                continue;
-
-            if (key.wasPressedThisFrame) numPresses++;
-        }
+            if (key.wasPressedThisFrame)
+                numPresses++;
 
         for (int i = 0; i < curNotes.Count; i++)
         {
