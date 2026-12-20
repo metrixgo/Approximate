@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a821e5f11ec44941a1c46a0d70b8cb3, type: 3}
+  m_Name: IOIX
+  m_EditorClassIdentifier: Assembly-CSharp::Track
+  id: 6
+  unlock: -1
+  title: I:O:IX
+  level: EX Lv.7
+  author: NonNam
+  thumbnail: {fileID: 1320561610631701109, guid: 61c7abb80086c7c48be1f828ba437527, type: 3}
+  clip: {fileID: 8300000, guid: eea478da6adfce849b7981ca513efa42, type: 3}
+  previewStart: 15.7
+  bpm: 109
+  clipOffset: 2
+  chartOffset: 0.130734
+  clipTail: 0
+  chart: {fileID: 4900000, guid: 980a2fa474ab00f4c9a019eb2311017d, type: 3}
+  bpmChanges: {fileID: 0}

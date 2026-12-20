@@ -801,6 +801,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c30cc82651d206a4384bdc8d1d7b7a41, type: 2}
   - {fileID: 11400000, guid: ee6f8d5efad4be0458cd15998d7c3321, type: 2}
   - {fileID: 11400000, guid: 2ceca9fe942c2a84e9c63bb076dd9685, type: 2}
+  - {fileID: 11400000, guid: 4f60ce02bccceb840a35a22659774faf, type: 2}
   screen: {fileID: 1039381964}
   canvas: {fileID: 101236017}
   up: {fileID: 2060685958}
