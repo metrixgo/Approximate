@@ -13,6 +13,8 @@ public class SelectManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI rank;
     [SerializeField] private TextMeshProUGUI accuracy;
     [SerializeField] private Image thumbnail;
+    [SerializeField] private GameObject lockCover;
+    [SerializeField] private TextMeshProUGUI lockPrompt;
 
     private int idx = 0;
 
@@ -60,7 +62,7 @@ public class SelectManager : MonoBehaviour
             else idx++;
             SetTrack(idx);
         }
-        if (Keyboard.current.enterKey.wasPressedThisFrame)
+        if (Keyboard.current.enterKey.wasPressedThisFrame && MM.Ins.Unlocked(idx))
         {
             MM.Ins.LoadScene("PlayScene", false);
         }
@@ -83,9 +85,21 @@ public class SelectManager : MonoBehaviour
         level.text = curTrack.level;
         thumbnail.sprite = curTrack.thumbnail;
 
+        if (!MM.Ins.Unlocked(idx))
+        {
+            lockCover.SetActive(true);
+            lockPrompt.text = "Play <i>" + MM.Ins.Id2Track(curTrack.unlock).title + "</i> to unlock";
+        }
+        else
+        {
+            lockCover.SetActive(false);
+        }
+
+        lockCover.SetActive(!MM.Ins.Unlocked(idx));
+
         HighScore hs = MM.Ins.GetScore();
         score.text = hs.Score.ToString("D7");
-        rank.text = MM.Ins.Rank(hs.Score);
+        rank.text = hs.Rank;
         accuracy.text = (hs.Accuracy * 100f).ToString("F2") + "%";
 
         ad.clip = curTrack.clip;

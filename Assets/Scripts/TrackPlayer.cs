@@ -99,7 +99,7 @@ public class TrackPlayer : MonoBehaviour
     private Track track;
 
     private double startTime;
-    private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - Settings.GlobalOffsetMS / 1000f;
+    private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - MM.Ins.Data.GlobalOffsetMS / 1000f;
 
     private List<(float beat, float bpm)> bpmChanges = new List<(float, float)>();
     private Color prevColor = Settings.BackgroundColor;

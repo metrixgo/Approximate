@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Wraith.Mourn.Curse
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 4
+  unlock: 3
   title: Wraith.Mourn.Curse
   level: EX Lv.8
   author: Itz62iGD

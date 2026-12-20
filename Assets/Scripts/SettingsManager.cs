@@ -7,8 +7,11 @@ using UnityEngine.UI;
 
 public class SettingsManager : MonoBehaviour
 {
-    [Header("Clip")]
+    [Header("Sounds")]
+    [SerializeField] private AudioSource musicPlayer;
+    [SerializeField] private AudioSource effectsPlayer;
     [SerializeField] private AudioClip CLoop;
+    [SerializeField] private AudioClip tapHit;
 
     [Header("Layout")]
     [SerializeField] private Transform downLane;
@@ -16,6 +19,8 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private TextMeshProUGUI offsetText;
     [SerializeField] private Slider offsetSlider;
+    [SerializeField] private Slider musicSlider;
+    [SerializeField] private Slider effectsSlider;
 
     [Header("Note")]
     [SerializeField] private GameObject tap;
@@ -24,8 +29,6 @@ public class SettingsManager : MonoBehaviour
     private Color goodColor = new Color(0.65f, 0.65f, 1f);
     private Color badColor = new Color(1f, 0.65f, 0.65f);
 
-    private AudioSource ad;
-
     private float beatLength = 60f / 90f;
     private float height;
     private float distance;
@@ -33,17 +36,16 @@ public class SettingsManager : MonoBehaviour
     private List<Node> curNotes = new List<Node>();
 
     private double startTime = 2.0;
-    private double ChartTime => AudioSettings.dspTime - startTime - Settings.GlobalOffsetMS / 1000f;
+    private double ChartTime => AudioSettings.dspTime - startTime - MM.Ins.Data.GlobalOffsetMS / 1000f;
     private double ClipTime => AudioSettings.dspTime - startTime;
     private int nextBeat = 2;
     private int nextLoopBeat = 4;
 
     private void Start()
     {
-        ad = GetComponent<AudioSource>();
-        ad.clip = CLoop;
+        musicPlayer.clip = CLoop;
         startTime += AudioSettings.dspTime;
-        ad.PlayScheduled(startTime);
+        musicPlayer.PlayScheduled(startTime);
 
         downLane.position = new Vector3(0f, -Settings.BoxHeight / 2f - Settings.BoxThickness / 2f, 0f);
         downLine.transform.localScale = new Vector3(Settings.BoxWidth + Settings.BoxThickness * 2f, Settings.BoxThickness, 1f);
@@ -56,8 +58,7 @@ public class SettingsManager : MonoBehaviour
         height = cam.orthographicSize * 2f;
         distance = height - Settings.BoxMargin;
 
-        offsetSlider.value = (int)(Settings.GlobalOffsetMS);
-        offsetText.text = ((int)Settings.GlobalOffsetMS).ToString() + "ms";
+        UpdateSliders();
     }
 
     private void Update()
@@ -70,7 +71,7 @@ public class SettingsManager : MonoBehaviour
 
         if (ClipTime > nextLoopBeat * beatLength)
         {
-            ad.Play();
+            musicPlayer.Play();
             nextLoopBeat += 4;
         }
 
@@ -86,6 +87,32 @@ public class SettingsManager : MonoBehaviour
 
         MM.Ins.Data.GlobalOffsetMS = f;
         MM.Ins.SaveData();
+    }
+
+    public void SetMusic(float f)
+    {
+        MM.Ins.Data.MusicVolume = f;
+        MM.Ins.SaveData();
+    }
+
+    public void SetEffects(float f)
+    {
+        MM.Ins.Data.EffectsVolume = f;
+        MM.Ins.SaveData();
+    }
+
+    public void ClearData()
+    {
+        MM.Ins.SaveData(true);
+        UpdateSliders();
+    }
+
+    private void UpdateSliders()
+    {
+        offsetSlider.value = (int)(MM.Ins.Data.GlobalOffsetMS);
+        offsetText.text = ((int)MM.Ins.Data.GlobalOffsetMS).ToString() + "ms";
+        musicSlider.value = MM.Ins.Data.MusicVolume;
+        effectsSlider.value = MM.Ins.Data.EffectsVolume;
     }
 
     private void JudgeNotes()
@@ -106,18 +133,21 @@ public class SettingsManager : MonoBehaviour
 
             if (numPresses > 0 && Mathf.Abs(difference) < Settings.PerfectRange)
             {
+                effectsPlayer.PlayOneShot(tapHit);
                 PlayNoteEffect(Judge.Perfect, note.node.transform.position);
                 RemoveNode(ref curNotes, ref i);
                 numPresses--;
             }
             else if (numPresses > 0 && Mathf.Abs(difference) < Settings.GoodRange)
             {
+                effectsPlayer.PlayOneShot(tapHit);
                 PlayNoteEffect(Judge.Good, note.node.transform.position);
                 RemoveNode(ref curNotes, ref i);
                 numPresses--;
             }
             else if (numPresses > 0 && Mathf.Abs(difference) < Settings.BadRange)
             {
+                effectsPlayer.PlayOneShot(tapHit);
                 PlayNoteEffect(Judge.Bad, note.node.transform.position);
                 RemoveNode(ref curNotes, ref i);
                 numPresses--;
@@ -138,6 +168,7 @@ public class SettingsManager : MonoBehaviour
         note.node.transform.localPosition = new Vector3(0f, distance, 0f);
         note.node.transform.localScale = new Vector3(Settings.TapWidth, Settings.TapHeight, 1f);
         note.sprite = note.node.GetComponent<SpriteRenderer>();
+        note.sprite.color = Settings.TapColor;
         curNotes.Add(note);
     }
 
@@ -158,7 +189,6 @@ public class SettingsManager : MonoBehaviour
             Judge.Bad => badColor,
             _ => Color.white,
         };
-
         Instantiate(noteEffect, pos, Quaternion.identity).GetComponent<NoteEffect>().SetColor(color);
     }
 }

@@ -6,6 +6,7 @@ public class Track : ScriptableObject
 {
     [Header("ID")]
     public int id;
+    public int unlock;
 
     [Header("Info")]
     public string title;

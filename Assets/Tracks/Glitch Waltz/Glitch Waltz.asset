@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a821e5f11ec44941a1c46a0d70b8cb3, type: 3}
   m_Name: Glitch Waltz
   m_EditorClassIdentifier: Assembly-CSharp::Track
+  id: 0
+  unlock: -1
   title: Glitch Waltz
   level: NM Lv.2
   author: "\u5C3A\u6625"
@@ -23,3 +25,4 @@ MonoBehaviour:
   chartOffset: 0.85254
   clipTail: 1
   chart: {fileID: 4900000, guid: 8c186da2085f6af4ba9147ec9100c4de, type: 3}
+  bpmChanges: {fileID: 0}

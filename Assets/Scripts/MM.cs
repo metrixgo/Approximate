@@ -12,13 +12,16 @@ public class Data
 {
     public List<HighScore> highScores = new List<HighScore>();
     public float GlobalOffsetMS = Settings.GlobalOffsetMS;
+    public float MusicVolume = Settings.MusicVolume;
+    public float EffectsVolume = Settings.EffectsVolume;
 }
 
 [Serializable]
 public class HighScore
 {
-    public int Score;
-    public float Accuracy;
+    public int Score = 0;
+    public string Rank = "/";
+    public float Accuracy = 0f;
 }
 
 public class MM : MonoBehaviour
@@ -51,6 +54,8 @@ public class MM : MonoBehaviour
 
     private void Awake()
     {
+        Debug.Log(Application.persistentDataPath);
+
         if (Ins != null && Ins != this)
         {
             Destroy(gameObject);
@@ -67,11 +72,6 @@ public class MM : MonoBehaviour
         up.gameObject.SetActive(false);
         down.gameObject.SetActive(false);
 
-        SetMusic(Settings.MusicVolume);
-        SetEffects(Settings.EffectsVolume);
-
-        Tracks.Sort((a, b) => a.id.CompareTo(b.id));
-
         string dataPath = Application.persistentDataPath + Settings.DataFile;
 
         if (File.Exists(dataPath))
@@ -79,9 +79,7 @@ public class MM : MonoBehaviour
             try
             {
                 Data = JsonUtility.FromJson<Data>(File.ReadAllText(dataPath));
-                if (Data == null)
-                    SaveData(true);
-                Settings.GlobalOffsetMS = Data.GlobalOffsetMS;
+                SaveData(Data == null);
             }
             catch (Exception e)
             {
@@ -103,6 +101,7 @@ public class MM : MonoBehaviour
         {
             HighScore hs = Data.highScores[Track.id];
             hs.Score = Mathf.Max(hs.Score, Result.Score);
+            hs.Rank = Rank(hs.Score);
             hs.Accuracy = Mathf.Max(hs.Accuracy, Result.Accuracy);
             SaveData();
         }
@@ -149,9 +148,24 @@ public class MM : MonoBehaviour
             for (int i = 0; i < Tracks.Count; i++) Data.highScores.Add(new HighScore());
         }
 
-        Settings.GlobalOffsetMS = Data.GlobalOffsetMS;
+        SetMusic(MM.Ins.Data.MusicVolume);
+        SetEffects(MM.Ins.Data.EffectsVolume);
+
         string dataPath = Application.persistentDataPath + Settings.DataFile;
-        File.WriteAllText(dataPath, JsonUtility.ToJson(Data));
+        File.WriteAllText(dataPath, JsonUtility.ToJson(Data, true));
+    }
+
+    public Track Id2Track(int id)
+    {
+        foreach(Track t in Tracks)
+            if (t.id == id) return t;
+        return null;
+    }
+
+    public bool Unlocked(int idx)
+    {
+        int unlock = Tracks[idx].unlock;
+        return unlock < 0 || Data.highScores[unlock].Rank != "/";
     }
 
     public void LoadScene(string scene, bool simple)
@@ -172,7 +186,7 @@ public class MM : MonoBehaviour
         while (t < Settings.TransitionTime)
         {
             screen.color = Color.Lerp(Color.clear, Color.black, t / Settings.TransitionTime);
-            SetMusic(Mathf.Lerp(Settings.MusicVolume, 0f, t / Settings.TransitionTime));
+            SetMusic(Mathf.Lerp(MM.Ins.Data.MusicVolume, 0f, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
@@ -190,13 +204,13 @@ public class MM : MonoBehaviour
         while (t < Settings.TransitionTime)
         {
             screen.color = Color.Lerp(Color.black, Color.clear, t / Settings.TransitionTime);
-            SetMusic(Mathf.Lerp(0f, Settings.MusicVolume, t / Settings.TransitionTime));
+            SetMusic(Mathf.Lerp(0f, MM.Ins.Data.MusicVolume, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
 
         screen.color = Color.clear;
-        SetMusic(Settings.MusicVolume);
+        SetMusic(MM.Ins.Data.MusicVolume);
         Transitioning = false;
     }
 
@@ -212,7 +226,7 @@ public class MM : MonoBehaviour
             float pos = Mathf.Lerp(canvas.rect.size.y + margin, canvas.rect.size.y * closeScale, t / Settings.TransitionTime);
             up.offsetMin = up.offsetMax = new Vector2(0f, pos);
             down.offsetMin = down.offsetMax = new Vector2(0f, -pos);
-            SetMusic(Mathf.Lerp(Settings.MusicVolume, 0f, t / Settings.TransitionTime));
+            SetMusic(Mathf.Lerp(MM.Ins.Data.MusicVolume, 0f, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
@@ -234,7 +248,7 @@ public class MM : MonoBehaviour
             float pos = Mathf.Lerp(canvas.rect.size.y * closeScale, canvas.rect.size.y + margin, t / Settings.TransitionTime);
             up.offsetMin = up.offsetMax = new Vector2(0f, pos);
             down.offsetMin = down.offsetMax = new Vector2(0f, -pos);
-            SetMusic(Mathf.Lerp(0f, Settings.MusicVolume, t / Settings.TransitionTime));
+            SetMusic(Mathf.Lerp(0f, MM.Ins.Data.MusicVolume, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
@@ -243,7 +257,7 @@ public class MM : MonoBehaviour
         down.offsetMin = down.offsetMax = new Vector2(0f, -canvas.rect.size.y - margin);
         up.gameObject.SetActive(false);
         down.gameObject.SetActive(false);
-        SetMusic(Settings.MusicVolume);
+        SetMusic(MM.Ins.Data.MusicVolume);
         Transitioning = false;
     }
 }

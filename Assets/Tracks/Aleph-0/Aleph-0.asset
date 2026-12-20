@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Aleph-0
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 3
+  unlock: 2
   title: Aleph-0
   level: HD Lv.6
   author: LeaF

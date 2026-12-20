@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Summer Memories
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 2
+  unlock: 1
   title: Summer Memories
   level: NM Lv.3
   author: Xxjun
