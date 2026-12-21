@@ -3,8 +3,8 @@ A rhythm game.
 
 Controls:
 - Any key for hitting notes
-- Arrow Keys/WASD for selecting songs
-- C/Ctrl for entering Calibration
+- Arrow Keys for moving around
+- C/S/Ctrl for entering Calibration
 - Esc for quitting
 - Enter for selecting
 
