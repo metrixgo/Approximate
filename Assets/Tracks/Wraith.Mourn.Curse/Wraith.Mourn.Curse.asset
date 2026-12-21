@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a821e5f11ec44941a1c46a0d70b8cb3, type: 3}
   m_Name: Wraith.Mourn.Curse
   m_EditorClassIdentifier: Assembly-CSharp::Track
-  id: 4
-  unlock: 3
+  id: 5
+  unlock: 4
   title: Wraith.Mourn.Curse
   level: EX Lv.8
   author: Itz62iGD

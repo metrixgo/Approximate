@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a821e5f11ec44941a1c46a0d70b8cb3, type: 3}
   m_Name: Breaking Dawn
   m_EditorClassIdentifier: Assembly-CSharp::Track
-  id: 5
-  unlock: 4
+  id: 6
+  unlock: 5
   title: "Breaking Dawn feat. \u68D7\u3044\u3064\u304D"
   level: HD Lv.4
   author: Getty & Kobaryo

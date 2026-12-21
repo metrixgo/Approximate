@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a821e5f11ec44941a1c46a0d70b8cb3, type: 3}
   m_Name: IOIX
   m_EditorClassIdentifier: Assembly-CSharp::Track
-  id: 6
-  unlock: -1
+  id: 3
+  unlock: 2
   title: I:O:IX
-  level: EX Lv.7
+  level: HD Lv.5
   author: NonNam
   thumbnail: {fileID: 1320561610631701109, guid: 61c7abb80086c7c48be1f828ba437527, type: 3}
   clip: {fileID: 8300000, guid: 9153f63f617dd724998af2fb92bd2b1c, type: 3}

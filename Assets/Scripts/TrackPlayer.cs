@@ -193,7 +193,7 @@ public class TrackPlayer : MonoBehaviour
 
     private void Update()
     {
-        //titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
+        titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
 
         while (notesIdx < notes.Count &&
             ChartTime > notes[notesIdx].time - NoteTravelTime(notes[notesIdx]) - Settings.NoteEnter)
@@ -212,7 +212,7 @@ public class TrackPlayer : MonoBehaviour
         HandleMoves();
         HandleEffects();
 
-        float prog = (float)ChartTime / (track.clip.length + track.clipTail);
+        float prog = ((float)AudioSettings.dspTime - (float)startTime) / (track.clip.length + track.clipTail);
 
         timeBar.offsetMax = new Vector2(-canvas.rect.size.x * (1f - prog), timeBar.offsetMax.y);
 
