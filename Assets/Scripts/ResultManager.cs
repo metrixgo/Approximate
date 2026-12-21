@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -33,6 +35,11 @@ public class ResultManager : MonoBehaviour
     [Header("Music")]
     [SerializeField] private AudioClip resultMusic;
 
+    [Header("Quotes")]
+    [SerializeField] private TextMeshProUGUI quoteText;
+    [SerializeField] private TextAsset quotes;
+    private static List<string> quoteList = new List<string>();
+
     private Track track;
     private static Result result;
 
@@ -60,13 +67,34 @@ public class ResultManager : MonoBehaviour
         ad = GetComponent<AudioSource>();
         ad.clip = resultMusic;
         ad.Play();
+
+        NewQuote();
     }
 
     private void Update()
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
-            MM.Ins.LoadScene("SelectScene", false);
+            Menu();
         if (Keyboard.current.enterKey.wasPressedThisFrame)
-            MM.Ins.LoadScene("PlayScene", false);
+            Play();
+    }
+
+    public void Menu()
+    {
+        MM.Ins.LoadScene("SelectScene", false);
+    }
+
+    public void Play()
+    {
+        MM.Ins.LoadScene("PlayScene", false);
+    }
+
+    public void NewQuote()
+    {
+        if (quoteList.Count == 0)
+            foreach (string quote in quotes.text.Split("\n"))
+                quoteList.Add(quote.Trim());
+
+        quoteText.text = "¡ª \"" + quoteList[Random.Range(0, quoteList.Count)] + "\"";
     }
 }

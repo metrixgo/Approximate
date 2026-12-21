@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -75,10 +76,18 @@ public class SettingsManager : MonoBehaviour
             nextLoopBeat += 4;
         }
 
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
-            MM.Ins.LoadScene("SelectScene", true);
+        if (Keyboard.current.escapeKey.wasPressedThisFrame ||
+            Keyboard.current.cKey.wasPressedThisFrame ||
+            Keyboard.current.ctrlKey.wasPressedThisFrame ||
+            Keyboard.current.sKey.wasPressedThisFrame)
+            Menu();
 
         JudgeNotes();
+    }
+
+    public void Menu()
+    {
+        MM.Ins.LoadScene("SelectScene", false);
     }
 
     public void SetOffset(float f)

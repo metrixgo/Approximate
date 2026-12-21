@@ -50,30 +50,57 @@ public class SelectManager : MonoBehaviour
 
         if (MM.Ins.Transitioning) return;
 
-        if (Keyboard.current.upArrowKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
+        if (Keyboard.current.upArrowKey.wasPressedThisFrame)
         {
-            if (idx == 0) idx = MM.Ins.Tracks.Count - 1;
-            else idx--;
-            SetTrack(idx);
+            Up();
         }
-        if (Keyboard.current.downArrowKey.wasPressedThisFrame || Keyboard.current.sKey.wasPressedThisFrame)
+        if (Keyboard.current.downArrowKey.wasPressedThisFrame)
         {
-            if (idx == MM.Ins.Tracks.Count - 1) idx = 0;
-            else idx++;
-            SetTrack(idx);
+            Down();
         }
-        if (Keyboard.current.enterKey.wasPressedThisFrame && MM.Ins.Unlocked(idx))
+        if (Keyboard.current.enterKey.wasPressedThisFrame)
         {
-            MM.Ins.LoadScene("PlayScene", false);
+            GoPlay();
         }
-        if (Keyboard.current.cKey.wasPressedThisFrame || Keyboard.current.ctrlKey.wasPressedThisFrame)
+        if (Keyboard.current.cKey.wasPressedThisFrame ||
+            Keyboard.current.ctrlKey.wasPressedThisFrame ||
+            Keyboard.current.sKey.wasPressedThisFrame)
         {
-            MM.Ins.LoadScene("SettingsScene", true);
+            GoSettings();
         }
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             MM.Ins.LoadScene("StartingScene", true);
         }
+    }
+
+    public void Up()
+    {
+        if (MM.Ins.Transitioning) return;
+        if (idx == 0) idx = MM.Ins.Tracks.Count - 1;
+        else idx--;
+        SetTrack(idx);
+    }
+
+    public void Down()
+    {
+        if (MM.Ins.Transitioning) return;
+        if (idx == MM.Ins.Tracks.Count - 1) idx = 0;
+        else idx++;
+        SetTrack(idx);
+    }
+
+    public void GoPlay()
+    {
+        if (MM.Ins.Transitioning) return;
+        if (MM.Ins.Unlocked(idx))
+            MM.Ins.LoadScene("PlayScene", false);
+    }
+
+    public void GoSettings()
+    {
+        if (MM.Ins.Transitioning) return;
+        MM.Ins.LoadScene("SettingsScene", true);
     }
 
     private void SetTrack(int idx)
