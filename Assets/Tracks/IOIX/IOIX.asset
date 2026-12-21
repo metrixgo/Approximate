@@ -18,7 +18,7 @@ MonoBehaviour:
   level: EX Lv.7
   author: NonNam
   thumbnail: {fileID: 1320561610631701109, guid: 61c7abb80086c7c48be1f828ba437527, type: 3}
-  clip: {fileID: 8300000, guid: eea478da6adfce849b7981ca513efa42, type: 3}
+  clip: {fileID: 8300000, guid: 9153f63f617dd724998af2fb92bd2b1c, type: 3}
   previewStart: 15.7
   bpm: 109
   clipOffset: 2
