@@ -193,7 +193,7 @@ public class TrackPlayer : MonoBehaviour
 
     private void Update()
     {
-        titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
+        //titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
 
         while (notesIdx < notes.Count &&
             ChartTime > notes[notesIdx].time - NoteTravelTime(notes[notesIdx]) - Settings.NoteEnter)
