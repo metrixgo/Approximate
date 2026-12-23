@@ -1486,6 +1486,7 @@ MonoBehaviour:
   doubleSound: {fileID: 8300000, guid: c346076122316ca49b62ba0f0b7029a0, type: 3}
   noteEffect: {fileID: 2431838945485498645, guid: a3ae9947742f4d34ca859732af245ed7, type: 3}
   move: {fileID: 6202448122236759661, guid: c322c58804fa1a14abca89aae7aa6aab, type: 3}
+  moveEffect: {fileID: 3836476672853796546, guid: 691b0d3488e8f604e8a3f4744bb837d6, type: 3}
   text: {fileID: 3920184100048921961, guid: e53b146670c99164ea142aeffcf1e481, type: 3}
 --- !u!1 &1724998640
 GameObject:

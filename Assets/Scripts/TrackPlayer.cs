@@ -94,6 +94,7 @@ public class TrackPlayer : MonoBehaviour
     [SerializeField] private AudioClip doubleSound;
     [SerializeField] private GameObject noteEffect;
     [SerializeField] private GameObject move;
+    [SerializeField] private GameObject moveEffect;
     [SerializeField] private GameObject text;
 
     private Track track;
@@ -292,6 +293,7 @@ public class TrackPlayer : MonoBehaviour
                 node.time = B2T(float.Parse(curLine[1]));
                 node.edge = ToEdge(curLine[2]);
                 node.endTime = B2T(float.Parse(curLine[3]));
+                node.effectTime = Settings.MoveEffectLoop;
                 moves.Add(node);
                 break;
             case "backgroundcolor":
@@ -821,6 +823,17 @@ public class TrackPlayer : MonoBehaviour
                 move.sprite.color = Color.Lerp(Settings.MoveHighlightColor, Settings.MoveColor, (chartTime - move.time) / Settings.MoveHighlightTime);
             else
                 move.sprite.color = Color.Lerp(clearFadeIn, Settings.MoveFadeInColor, 1f + (chartTime - move.time) / Settings.MoveFadeInTime);
+
+            if (chartTime > move.time)
+            {
+                if (move.effectTime < 0f)
+                {
+                    move.effectTime = Settings.MoveEffectLoop;
+                    Instantiate(moveEffect, move.node.transform.position, Quaternion.identity);
+                }
+                else
+                    move.effectTime -= Time.deltaTime;
+            }
         }
 
         if (Keyboard.current.upArrowKey.isPressed)

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class NoteEffect : MonoBehaviour
 {
+    [SerializeField] private GameObject subEffect;
     private SpriteRenderer sr;
 
     private float t = 0f;
@@ -15,11 +16,17 @@ public class NoteEffect : MonoBehaviour
         transform.localScale = Vector3.one;
     }
 
+    private void Start()
+    {
+        for (int i = 0; i < Settings.NumSubEffects; i++)
+            Instantiate(subEffect, transform.position, transform.rotation).GetComponent<SubNoteEffect>().SetColor(effectColor);
+    }
+
     private void Update()
     {
         if (t > l) Destroy(gameObject);
 
-        transform.localScale = Vector3.one * Mathf.Lerp(1.4f, 2.7f, t / l);
+        transform.localScale = Vector3.one * Mathf.Lerp(Settings.NoteEffectSize, Settings.NoteEffectEndSize, t / l);
         sr.color = Color.Lerp(effectColor, finalColor, t / l);
 
         t += Time.deltaTime;

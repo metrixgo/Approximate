@@ -97,6 +97,9 @@ public class MM : MonoBehaviour
 
     public void StoreScore()
     {
+        while (Data.highScores.Count < Tracks.Count)
+            Data.highScores.Add(new HighScore());
+
         try
         {
             HighScore hs = Data.highScores[Track.id];
@@ -115,6 +118,9 @@ public class MM : MonoBehaviour
 
     public HighScore GetScore()
     {
+        while (Data.highScores.Count < Tracks.Count)
+            Data.highScores.Add(new HighScore());
+
         try
         {
             return Data.highScores[Track.id];

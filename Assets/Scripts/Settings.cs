@@ -34,7 +34,6 @@ public static class Settings
     public static float NoteSpeed = 16f;
     public static float NoteTransparency = 0.7f;
     public static float NoteEnter = 0.2f;
-    public static float NoteEffectLength = 0.2f;
     public static float PerfectRange = 0.07f;
     public static float GoodRange = 0.15f;
     public static float BadRange = 0.18f;
@@ -42,7 +41,15 @@ public static class Settings
     public static Color GoodColor = new Color(0.65f, 0.65f, 1f);
     public static Color BadColor = new Color(1f, 0.65f, 0.65f);
 
-    //MoveBox
+    //NoteEffect
+    public static float NoteEffectLength = 0.3f;
+    public static float NoteEffectSize = 1.5f;
+    public static float SubEffectSize = 1f;
+    public static float NoteEffectEndSize = 2.5f;
+    public static int NumSubEffects = 3;
+    public static float EffectDistance = 2f;
+
+    //Move
     public static float MoveHeight = 1.2f;
     public static float MoveSpeed = 2.5f;
     public static float MoveFadeInStrength = 0.4f;
@@ -53,6 +60,12 @@ public static class Settings
     public static Color MoveColor = new Color(0f, 0.9f, 0.5f, 0.8f);
     public static float MoveFadeOutTime = 0.2f;
     public static float CamSnapSpeed = 0.5f;
+
+    //MoveEffect
+    public static float MoveEffectLoop = 0.15f;
+    public static float MoveEffectLength = 0.3f;
+    public static float MoveEffectSize = 0.8f;
+    public static float MoveEffectDistance = 1.7f;
 
     //Text
     public static float FontSize = 25f;
