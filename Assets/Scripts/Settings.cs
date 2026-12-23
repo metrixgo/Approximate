@@ -52,9 +52,9 @@ public static class Settings
     //Move
     public static float MoveHeight = 1.2f;
     public static float MoveSpeed = 2.5f;
-    public static float MoveFadeInStrength = 0.4f;
+    public static float MoveFadeInStrength = 0.8f;
     public static float MoveFadeInTime = 0.6f;
-    public static Color MoveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.5f);
+    public static Color MoveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.3f);
     public static float MoveHighlightTime = 0.2f;
     public static Color MoveHighlightColor = new Color(1f, 1f, 1f, 0.8f);
     public static Color MoveColor = new Color(0f, 0.9f, 0.5f, 0.8f);
@@ -62,7 +62,7 @@ public static class Settings
     public static float CamSnapSpeed = 0.5f;
 
     //MoveEffect
-    public static float MoveEffectLoop = 0.15f;
+    public static float MoveEffectLoop = 0.1f;
     public static float MoveEffectLength = 0.3f;
     public static float MoveEffectSize = 0.8f;
     public static float MoveEffectDistance = 1.7f;
