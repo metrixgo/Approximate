@@ -88,6 +88,10 @@ public class TrackPlayer : MonoBehaviour
 
     [Header("Nodes")]
     [SerializeField] private GameObject note;
+    [SerializeField] private Sprite tapSprite;
+    [SerializeField] private Sprite holdSprite;
+    [SerializeField] private Sprite touchSprite;
+    [SerializeField] private Sprite doubleSprite;
     [SerializeField] private AudioClip tapSound;
     [SerializeField] private AudioClip holdSound;
     [SerializeField] private AudioClip touchSound;
@@ -194,7 +198,7 @@ public class TrackPlayer : MonoBehaviour
 
     private void Update()
     {
-        titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
+        //titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
 
         while (notesIdx < notes.Count &&
             ChartTime > notes[notesIdx].time - NoteTravelTime(notes[notesIdx]) - Settings.NoteEnter)
@@ -396,8 +400,8 @@ public class TrackPlayer : MonoBehaviour
         switch (curNote.type)
         {
             case NodeType.Tap:
-                curNote.sprite.color = Settings.TapColor;
-                curNote.node.transform.localScale = new Vector3(Settings.TapWidth, Settings.TapHeight, 1f);
+                curNote.sprite.sprite = tapSprite;
+                curNote.node.transform.localScale = Vector3.one * Settings.TapWidth;
                 curNote.node.transform.localPosition = new Vector3(
                     Mathf.Lerp(-range / 2f + Settings.TapWidth / 2f, range / 2f - Settings.TapWidth / 2f, curNote.position),
                     0f,
@@ -405,9 +409,11 @@ public class TrackPlayer : MonoBehaviour
                 );
                 break;
             case NodeType.Hold:
-                curNote.sprite.color = Settings.HoldColor;
+                curNote.sprite.sprite = holdSprite;
                 curNote.sprite.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-                curNote.node.transform.localScale = new Vector3(Settings.HoldWidth, Settings.HoldHeight + curSpeed * (curNote.endTime - curNote.time), 1f);
+                curNote.node.transform.localScale = Vector3.one * Settings.HoldWidth;
+                curNote.node.transform.localScale += Vector3.up * curSpeed * (curNote.endTime - curNote.time) / holdSprite.bounds.size.y;
+
                 curNote.node.transform.localPosition = new Vector3(
                     Mathf.Lerp(-range / 2f + Settings.HoldWidth / 2f, range / 2f - Settings.HoldWidth / 2f, curNote.position),
                     0f,
@@ -415,8 +421,8 @@ public class TrackPlayer : MonoBehaviour
                 );
                 break;
             case NodeType.Touch:
-                curNote.sprite.color = Settings.TouchColor;
-                curNote.node.transform.localScale = new Vector3(Settings.TouchWidth, Settings.TouchHeight, 1f);
+                curNote.sprite.sprite = touchSprite;
+                curNote.node.transform.localScale = Vector3.one * Settings.TouchWidth;
                 curNote.node.transform.localPosition = new Vector3(
                     Mathf.Lerp(-range / 2f + Settings.TouchWidth / 2f, range / 2f - Settings.TouchWidth / 2f, curNote.position),
                     0f,
@@ -424,8 +430,8 @@ public class TrackPlayer : MonoBehaviour
                 );
                 break;
             case NodeType.Double:
-                curNote.sprite.color = Settings.DoubleColor;
-                curNote.node.transform.localScale = new Vector3(Settings.DoubleWidth, Settings.DoubleHeight, 1f);
+                curNote.sprite.sprite = doubleSprite;
+                curNote.node.transform.localScale = Vector3.one * Settings.DoubleWidth;
                 curNote.node.transform.localPosition = new Vector3(
                     Mathf.Lerp(-range / 2f + Settings.DoubleWidth / 2f, range / 2f - Settings.DoubleWidth / 2f, curNote.position),
                     0f,
@@ -518,7 +524,8 @@ public class TrackPlayer : MonoBehaviour
             if (note.type == NodeType.Hold)
             {
                 notePos.y += curSpeed * (note.endTime - note.time) / 2f;
-                note.node.transform.localScale = new Vector3(Settings.HoldWidth, Settings.HoldHeight + curSpeed * (note.endTime - note.time), 1f);
+                note.node.transform.localScale = Vector3.one * Settings.HoldWidth;
+                note.node.transform.localScale += Vector3.up * curSpeed * (note.endTime - note.time) / holdSprite.bounds.size.y;
             }
             note.node.transform.localPosition = notePos;
 

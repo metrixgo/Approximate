@@ -17,20 +17,12 @@ public static class Settings
 
     //Notes
     public static float TapWidth = 2.5f;
-    public static float TapHeight = 0.25f;
-    public static Color TapColor = new Color(0.95f, 1f, 0.8f);
     public static float HoldWidth = 2.5f;
-    public static float HoldHeight = 0.25f;
     public static float HoldTail = 0.2f;
     public static float HoldRelease = 0.05f;
     public static float HoldEffectLength = 0.2f;
-    public static Color HoldColor = new Color(0.78f, 0.85f, 1f);
-    public static float TouchWidth = 2.3f;
-    public static float TouchHeight = 0.1f;
-    public static Color TouchColor = new Color(0.95f, 0.78f, 1f);
-    public static float DoubleWidth = 2.8f;
-    public static float DoubleHeight = 0.3f;
-    public static Color DoubleColor = new Color(1f, 0.78f, 0.78f);
+    public static float TouchWidth = 2.4f;
+    public static float DoubleWidth = 2.6f;
     public static float NoteSpeed = 16f;
     public static float NoteTransparency = 0.7f;
     public static float NoteEnter = 0.2f;

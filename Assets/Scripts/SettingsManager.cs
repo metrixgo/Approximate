@@ -24,7 +24,8 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] private Slider effectsSlider;
 
     [Header("Note")]
-    [SerializeField] private GameObject tap;
+    [SerializeField] private GameObject note;
+    [SerializeField] private Sprite tapSprite;
     [SerializeField] private GameObject noteEffect;
     private Color perfectColor = new Color(0.65f, 1f, 0.65f);
     private Color goodColor = new Color(0.65f, 0.65f, 1f);
@@ -173,11 +174,11 @@ public class SettingsManager : MonoBehaviour
     {
         Node note = new Node();
         note.time = nextBeat * beatLength;
-        note.node = Instantiate(tap, downLane);
+        note.node = Instantiate(this.note, downLane);
         note.node.transform.localPosition = new Vector3(0f, distance, 0f);
-        note.node.transform.localScale = new Vector3(Settings.TapWidth, Settings.TapHeight, 1f);
+        note.node.transform.localScale = Vector3.one * Settings.TapWidth;
         note.sprite = note.node.GetComponent<SpriteRenderer>();
-        note.sprite.color = Settings.TapColor;
+        note.sprite.sprite = tapSprite;
         curNotes.Add(note);
     }
 

@@ -18,11 +18,11 @@ MonoBehaviour:
   level: HD Lv.5
   author: NonNam
   thumbnail: {fileID: 1320561610631701109, guid: 61c7abb80086c7c48be1f828ba437527, type: 3}
-  clip: {fileID: 8300000, guid: 9153f63f617dd724998af2fb92bd2b1c, type: 3}
+  clip: {fileID: 8300000, guid: 98c729df4e3690f4e8cd0e032f79b20d, type: 3}
   previewStart: 15.7
   bpm: 109
   clipOffset: 2
-  chartOffset: 0.130734
+  chartOffset: 0.02697
   clipTail: 0
   chart: {fileID: 4900000, guid: 980a2fa474ab00f4c9a019eb2311017d, type: 3}
   bpmChanges: {fileID: 0}
