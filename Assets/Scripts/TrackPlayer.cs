@@ -852,6 +852,19 @@ public class TrackPlayer : MonoBehaviour
         if (Keyboard.current.rightArrowKey.isPressed)
             direction += Vector3.left * Settings.MoveSpeed;
 
+        if (MM.Ins.Data.UseWASD)
+        {
+            if (Keyboard.current.wKey.isPressed)
+                direction += Vector3.down * Settings.MoveSpeed;
+            if (Keyboard.current.sKey.isPressed)
+                direction += Vector3.up * Settings.MoveSpeed;
+            if (Keyboard.current.aKey.isPressed)
+                direction += Vector3.right * Settings.MoveSpeed;
+            if (Keyboard.current.dKey.isPressed)
+                direction += Vector3.left * Settings.MoveSpeed;
+        }
+
+
         Vector3 distance = -box.position.normalized;
         distance.z = 0f;
         direction += distance * Settings.CamSnapSpeed;

@@ -1481,7 +1481,7 @@ MonoBehaviour:
   levelText: {fileID: 470186699}
   note: {fileID: 3836476672853796546, guid: b5a45c54d91aa8944aa1f5eeba82bddf, type: 3}
   tapSprite: {fileID: 3775413647340660173, guid: a954511334d6f194cbc2cc679c4d1ef0, type: 3}
-  holdSprite: {fileID: 2698284144278995298, guid: f6f2b5190057991458f880723fa36809, type: 3}
+  holdSprite: {fileID: 3931106868606009686, guid: 1a316cc63c5488b4782c85b3aa72f010, type: 3}
   touchSprite: {fileID: 2541080132473591833, guid: 6bb94acf01c250b46b70ab7a5a8f25ca, type: 3}
   doubleSprite: {fileID: 4574894833254105179, guid: 269e0306bc958c742b5ac966fe0af48c, type: 3}
   tapSound: {fileID: 8300000, guid: fbf7b5bb733502446946d0f51d0dd8c3, type: 3}

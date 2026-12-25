@@ -22,6 +22,7 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] private Slider offsetSlider;
     [SerializeField] private Slider musicSlider;
     [SerializeField] private Slider effectsSlider;
+    [SerializeField] private Toggle useWASDToggle;
 
     [Header("Note")]
     [SerializeField] private GameObject note;
@@ -111,6 +112,12 @@ public class SettingsManager : MonoBehaviour
         MM.Ins.SaveData();
     }
 
+    public void UseWASD(bool b)
+    {
+        MM.Ins.Data.UseWASD = b;
+        MM.Ins.SaveData();
+    }
+
     public void ClearData()
     {
         MM.Ins.SaveData(true);
@@ -123,6 +130,7 @@ public class SettingsManager : MonoBehaviour
         offsetText.text = ((int)MM.Ins.Data.GlobalOffsetMS).ToString() + "ms";
         musicSlider.value = MM.Ins.Data.MusicVolume;
         effectsSlider.value = MM.Ins.Data.EffectsVolume;
+        useWASDToggle.isOn = MM.Ins.Data.UseWASD;
     }
 
     private void JudgeNotes()

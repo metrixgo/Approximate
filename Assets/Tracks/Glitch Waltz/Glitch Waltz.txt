@@ -311,7 +311,7 @@ touch;191.5;down;0.6
 touch;191.75;down;0.5
 touch;192;down;0.4
 
-text;192;Sometimes the box will move around.\nPress arrow keys to keep up with the box!;203
+text;192;Sometimes the box will move around.\nPress arrow keys to keep up with the box!;207
 move;200;right;207
 move;208;left;215
 hold;208;down;0.5;215

@@ -14,6 +14,7 @@ public class Data
     public float GlobalOffsetMS = Settings.GlobalOffsetMS;
     public float MusicVolume = Settings.MusicVolume;
     public float EffectsVolume = Settings.EffectsVolume;
+    public bool UseWASD = true;
 }
 
 [Serializable]
@@ -154,8 +155,8 @@ public class MM : MonoBehaviour
             for (int i = 0; i < Tracks.Count; i++) Data.highScores.Add(new HighScore());
         }
 
-        SetMusic(MM.Ins.Data.MusicVolume);
-        SetEffects(MM.Ins.Data.EffectsVolume);
+        SetMusic(Data.MusicVolume);
+        SetEffects(Data.EffectsVolume);
 
         string dataPath = Application.persistentDataPath + Settings.DataFile;
         File.WriteAllText(dataPath, JsonUtility.ToJson(Data, true));
@@ -192,7 +193,7 @@ public class MM : MonoBehaviour
         while (t < Settings.TransitionTime)
         {
             screen.color = Color.Lerp(Color.clear, Color.black, t / Settings.TransitionTime);
-            SetMusic(Mathf.Lerp(MM.Ins.Data.MusicVolume, 0f, t / Settings.TransitionTime));
+            SetMusic(Mathf.Lerp(Data.MusicVolume, 0f, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
@@ -210,13 +211,13 @@ public class MM : MonoBehaviour
         while (t < Settings.TransitionTime)
         {
             screen.color = Color.Lerp(Color.black, Color.clear, t / Settings.TransitionTime);
-            SetMusic(Mathf.Lerp(0f, MM.Ins.Data.MusicVolume, t / Settings.TransitionTime));
+            SetMusic(Mathf.Lerp(0f, Data.MusicVolume, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
 
         screen.color = Color.clear;
-        SetMusic(MM.Ins.Data.MusicVolume);
+        SetMusic(Data.MusicVolume);
         Transitioning = false;
     }
 
@@ -232,7 +233,7 @@ public class MM : MonoBehaviour
             float pos = Mathf.Lerp(canvas.rect.size.y + margin, canvas.rect.size.y * closeScale, t / Settings.TransitionTime);
             up.offsetMin = up.offsetMax = new Vector2(0f, pos);
             down.offsetMin = down.offsetMax = new Vector2(0f, -pos);
-            SetMusic(Mathf.Lerp(MM.Ins.Data.MusicVolume, 0f, t / Settings.TransitionTime));
+            SetMusic(Mathf.Lerp(Data.MusicVolume, 0f, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
@@ -254,7 +255,7 @@ public class MM : MonoBehaviour
             float pos = Mathf.Lerp(canvas.rect.size.y * closeScale, canvas.rect.size.y + margin, t / Settings.TransitionTime);
             up.offsetMin = up.offsetMax = new Vector2(0f, pos);
             down.offsetMin = down.offsetMax = new Vector2(0f, -pos);
-            SetMusic(Mathf.Lerp(0f, MM.Ins.Data.MusicVolume, t / Settings.TransitionTime));
+            SetMusic(Mathf.Lerp(0f, Data.MusicVolume, t / Settings.TransitionTime));
             t += Time.deltaTime;
             yield return null;
         }
@@ -263,7 +264,7 @@ public class MM : MonoBehaviour
         down.offsetMin = down.offsetMax = new Vector2(0f, -canvas.rect.size.y - margin);
         up.gameObject.SetActive(false);
         down.gameObject.SetActive(false);
-        SetMusic(MM.Ins.Data.MusicVolume);
+        SetMusic(Data.MusicVolume);
         Transitioning = false;
     }
 }
