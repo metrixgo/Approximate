@@ -3,7 +3,7 @@ hold;0.75;down;0.2;1.75
 hold;1.5;down;0.6;2.5
 hold;2.25;down;0.8;3.25
 hold;3;down;0.5;4
-hold;3.5;down;0.75;5.5
+hold;3.5;down;0.8;5.5
 tap;4.5;down;0.4
 tap;4.75;down;0.4
 tap;5.5;down;0.6
@@ -34,7 +34,7 @@ hold;16.75;down;0.8;17.75
 hold;17.5;down;0.4;18.5
 hold;18.25;down;0.2;19.25
 hold;19;down;0.5;20
-hold;19.5;down;0.25;21.5
+hold;19.5;down;0.2;21.5
 tap;20.5;down;0.6
 tap;20.75;down;0.6
 tap;21.5;down;0.4
