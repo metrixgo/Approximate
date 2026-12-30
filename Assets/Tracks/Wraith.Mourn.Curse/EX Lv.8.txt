@@ -778,19 +778,26 @@ tap;367.3333;down;0.8
 tap;367.6667;down;0.6
 tap;368;down;0.4
 
-tap;369;down;0.35
-tap;369.25;down;0.55
-tap;369.5;down;0.75
-tap;369.75;down;0.95
-tap;370;down;0.25
-tap;370.25;down;0.45
-tap;370.5;down;0.65
-tap;370.75;down;0.85
-tap;371;down;0.15
-tap;371.25;down;0.35
-tap;371.5;down;0.55
-tap;371.75;down;0.75
-hold;372;down;0.05;374
+tap;369;down;0.05
+tap;369.1667;down;0.25
+tap;369.3333;down;0.45
+tap;369.5;down;0.95
+tap;369.6667;down;0.75
+tap;369.8333;down;0.55
+tap;370;down;0.45
+tap;370.1667;down;0.25
+tap;370.3333;down;0.05
+tap;370.5;down;0.55
+tap;370.6667;down;0.75
+tap;370.8333;down;0.95
+tap;371;down;0.45
+tap;371.1667;down;0.25
+tap;371.3333;down;0.05
+tap;371.5;down;0.2
+tap;371.6667;down;0.4
+tap;371.8333;down;0.6
+tap;372;down;0.8
+hold;372;down;0.2;374
 move;372;down;374
 
 //start drop

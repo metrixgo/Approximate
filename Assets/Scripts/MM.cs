@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -80,7 +81,7 @@ public class MM : MonoBehaviour
         {
             try
             {
-                Data = JsonUtility.FromJson<Data>(File.ReadAllText(dataPath));
+                Data = JsonConvert.DeserializeObject<Data>(File.ReadAllText(dataPath));
                 SaveData(Data == null);
             }
             catch (Exception e)
@@ -166,7 +167,7 @@ public class MM : MonoBehaviour
         SetEffects(Data.EffectsVolume);
 
         string dataPath = Application.persistentDataPath + Settings.DataFile;
-        File.WriteAllText(dataPath, JsonUtility.ToJson(Data, true));
+        File.WriteAllText(dataPath, JsonConvert.SerializeObject(Data, Formatting.Indented));
     }
 
     public Track Id2Track(int id)

@@ -105,6 +105,8 @@ public class SelectManager : MonoBehaviour
         foreach (Image i in diffs)
             i.color = Settings.normalColor;
         diffs[MM.I.Diff].color = Settings.selectedColor;
+
+        SetScores();
     }
 
     public void GoPlay()
@@ -142,14 +144,19 @@ public class SelectManager : MonoBehaviour
 
         lockCover.SetActive(!MM.I.Unlocked(idx));
 
-        HighScore hs = MM.I.GetScore();
-        score.text = hs.Score.ToString("D7");
-        rank.text = hs.Rank;
-        accuracy.text = (hs.Accuracy * 100f).ToString("F2") + "%";
+        SetScores();
 
         ad.clip = MM.I.Track.clip;
         ad.Play();
         ad.time = MM.I.Track.previewStart;
         t = 0f;
+    }
+
+    private void SetScores()
+    {
+        HighScore hs = MM.I.GetScore();
+        score.text = hs.Score.ToString("D7");
+        rank.text = hs.Rank;
+        accuracy.text = (hs.Accuracy * 100f).ToString("F2") + "%";
     }
 }
