@@ -15,7 +15,6 @@ MonoBehaviour:
   id: 2
   unlock: 1
   title: Summer Memories
-  level: NM Lv.3
   author: Xxjun
   thumbnail: {fileID: -4159373803895904690, guid: c4e097df5c4879849be1b826a153364c, type: 3}
   clip: {fileID: 8300000, guid: 7fa6746dc73747144b4cabae5cbd8897, type: 3}
@@ -24,5 +23,7 @@ MonoBehaviour:
   clipOffset: 2
   chartOffset: 1.738457
   clipTail: 0
-  chart: {fileID: 4900000, guid: 2d8bdf2e92723ff49b318014481e41f2, type: 3}
+  charts:
+  - {fileID: 4900000, guid: c70b637153872cf43a2646c46e4b973d, type: 3}
+  - {fileID: 4900000, guid: 2d8bdf2e92723ff49b318014481e41f2, type: 3}
   bpmChanges: {fileID: 0}

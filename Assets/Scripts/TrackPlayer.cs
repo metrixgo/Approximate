@@ -101,10 +101,8 @@ public class TrackPlayer : MonoBehaviour
     [SerializeField] private GameObject moveEffect;
     [SerializeField] private GameObject text;
 
-    private Track track;
-
     private double startTime;
-    private double ChartTime => AudioSettings.dspTime - startTime - track.chartOffset - MM.Ins.Data.GlobalOffsetMS / 1000f;
+    private double ChartTime => AudioSettings.dspTime - startTime - MM.I.Track.chartOffset - MM.I.Data.GlobalOffsetMS / 1000f;
 
     private List<(float beat, float bpm)> bpmChanges = new List<(float, float)>();
     private Color prevColor = Settings.BackgroundColor;
@@ -127,8 +125,6 @@ public class TrackPlayer : MonoBehaviour
 
     private void Start()
     {
-        track = MM.Ins.Track;
-
         boxMask.localScale = new Vector3(Settings.BoxWidth, Settings.BoxHeight, 1f);
         upLane.position = new Vector3(0f, Settings.BoxHeight / 2f + Settings.BoxThickness / 2f, 0f);
         upLine.transform.localScale = new Vector3(Settings.BoxWidth + Settings.BoxThickness * 2f, Settings.BoxThickness, 1f);
@@ -146,21 +142,21 @@ public class TrackPlayer : MonoBehaviour
 
         scoreText.text = 0.ToString("D7");
         comboText.text = "0 Combo";
-        titleText.text = track.title;
-        levelText.text = track.level;
+        titleText.text = MM.I.Track.title;
+        levelText.text = MM.I.Track.charts[MM.I.Diff].name;
 
-        startTime = AudioSettings.dspTime + track.clipOffset;
+        startTime = AudioSettings.dspTime + MM.I.Track.clipOffset;
 
-        musicPlayer.clip = track.clip;
+        musicPlayer.clip = MM.I.Track.clip;
         musicPlayer.PlayScheduled(startTime);
 
-        if (track.bpmChanges != null)
-            foreach (string line in track.bpmChanges.text.Split("\n"))
+        if (MM.I.Track.bpmChanges != null)
+            foreach (string line in MM.I.Track.bpmChanges.text.Split("\n"))
                 AddBPM(line);
 
         bpmChanges.Sort((a, b) => a.beat.CompareTo(b.beat));
 
-        foreach (string line in track.chart.text.Split("\n"))
+        foreach (string line in MM.I.Track.charts[MM.I.Diff].text.Split("\n"))
             AddChart(line);
 
         notes.Sort((a, b) =>
@@ -198,7 +194,7 @@ public class TrackPlayer : MonoBehaviour
 
     private void Update()
     {
-        //titleText.text = ((int)(ChartTime / (60f / track.bpm))).ToString();//TESTING PURPOSE
+        //titleText.text = ((int)(ChartTime / (60f / MM.Ins.Track.bpm))).ToString();//TESTING PURPOSE
 
         while (notesIdx < notes.Count &&
             ChartTime > notes[notesIdx].time - NoteTravelTime(notes[notesIdx]) - Settings.NoteEnter)
@@ -217,19 +213,19 @@ public class TrackPlayer : MonoBehaviour
         HandleMoves();
         HandleEffects();
 
-        float prog = ((float)AudioSettings.dspTime - (float)startTime) / (track.clip.length + track.clipTail);
+        float prog = ((float)AudioSettings.dspTime - (float)startTime) / (MM.I.Track.clip.length + MM.I.Track.clipTail);
 
         timeBar.offsetMax = new Vector2(-canvas.rect.size.x * (1f - prog), timeBar.offsetMax.y);
 
         if (prog > 1f)
         {
             result.Score = (int)Mathf.Round(score);
-            MM.Ins.Result = result;
-            MM.Ins.LoadScene("ResultScene", true);
+            MM.I.Result = result;
+            MM.I.LoadScene("ResultScene", true);
         }
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            MM.Ins.LoadScene("SelectScene", false);
+            MM.I.LoadScene("SelectScene", false);
         }
     }
 
@@ -330,7 +326,7 @@ public class TrackPlayer : MonoBehaviour
 
     private float B2T(float b)
     {
-        float t = 0f, prevBeat = 0f, curLength = 60f / track.bpm;
+        float t = 0f, prevBeat = 0f, curLength = 60f / MM.I.Track.bpm;
 
         foreach ((float beat, float bpm) bc in bpmChanges)
         {
@@ -852,7 +848,7 @@ public class TrackPlayer : MonoBehaviour
         if (Keyboard.current.rightArrowKey.isPressed)
             direction += Vector3.left * Settings.MoveSpeed;
 
-        if (MM.Ins.Data.UseWASD)
+        if (MM.I.Data.UseWASD)
         {
             if (Keyboard.current.wKey.isPressed)
                 direction += Vector3.down * Settings.MoveSpeed;

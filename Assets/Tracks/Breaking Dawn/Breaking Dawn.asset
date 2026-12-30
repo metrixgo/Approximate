@@ -15,7 +15,6 @@ MonoBehaviour:
   id: 6
   unlock: 5
   title: "Breaking Dawn feat. \u68D7\u3044\u3064\u304D"
-  level: HD Lv.4
   author: Getty & Kobaryo
   thumbnail: {fileID: -5188537379942577163, guid: 80a0555216757b84e846994e827db48a, type: 3}
   clip: {fileID: 8300000, guid: 4b3e68301d774b14996c92cd73d805f1, type: 3}
@@ -24,5 +23,7 @@ MonoBehaviour:
   clipOffset: 2
   chartOffset: 0.904693
   clipTail: 0
-  chart: {fileID: 4900000, guid: 4a1e86f650d6c0342b2f9aee3758e94d, type: 3}
+  charts:
+  - {fileID: 4900000, guid: bc101528853eb5347bc479830e0d6c6c, type: 3}
+  - {fileID: 4900000, guid: 4a1e86f650d6c0342b2f9aee3758e94d, type: 3}
   bpmChanges: {fileID: 0}

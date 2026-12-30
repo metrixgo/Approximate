@@ -15,7 +15,6 @@ MonoBehaviour:
   id: 4
   unlock: 3
   title: Aleph-0
-  level: HD Lv.6
   author: LeaF
   thumbnail: {fileID: -6644303830635495616, guid: 42be9d07b76bfc4418f86067a6441f1e, type: 3}
   clip: {fileID: 8300000, guid: 85a14c16574feb4459fec3831eff1c2f, type: 3}
@@ -24,5 +23,7 @@ MonoBehaviour:
   clipOffset: 2
   chartOffset: 6.72
   clipTail: 0
-  chart: {fileID: 4900000, guid: 56bca500274619b4abf0676244b7007c, type: 3}
+  charts:
+  - {fileID: 4900000, guid: 0f91265f88e0d6e4194b993f69010861, type: 3}
+  - {fileID: 4900000, guid: 56bca500274619b4abf0676244b7007c, type: 3}
   bpmChanges: {fileID: 4900000, guid: 34fd02f5d6005bc4fba8146471c9c738, type: 3}

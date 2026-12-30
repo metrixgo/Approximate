@@ -10,7 +10,7 @@ using UnityEngine.UI;
 [Serializable]
 public class Data
 {
-    public List<HighScore> highScores = new List<HighScore>();
+    public List<List<HighScore>> highScores = new List<List<HighScore>>();
     public float GlobalOffsetMS = Settings.GlobalOffsetMS;
     public float MusicVolume = Settings.MusicVolume;
     public float EffectsVolume = Settings.EffectsVolume;
@@ -27,7 +27,7 @@ public class HighScore
 
 public class MM : MonoBehaviour
 {
-    public static MM Ins;
+    public static MM I;
 
     [Header("Tracks")]
     public List<Track> Tracks;
@@ -50,6 +50,7 @@ public class MM : MonoBehaviour
     public bool Transitioning;
 
     public Track Track;
+    public int Diff;
     public Result Result;
     public Data Data;
 
@@ -57,14 +58,14 @@ public class MM : MonoBehaviour
     {
         Debug.Log(Application.persistentDataPath);
 
-        if (Ins != null && Ins != this)
+        if (I != null && I != this)
         {
             Destroy(gameObject);
             return;
         }
         else
         {
-            Ins = this;
+            I = this;
             DontDestroyOnLoad(gameObject);
         }
 
@@ -90,6 +91,13 @@ public class MM : MonoBehaviour
         }
         else
             SaveData(true);
+
+        while (Data.highScores.Count < Tracks.Count)
+            Data.highScores.Add(new List<HighScore>());
+
+        foreach(List<HighScore> hs in Data.highScores)
+            while (hs.Count < Settings.diffLevels)
+                hs.Add(new HighScore());
     }
 
     private float ToDb(float volume) => volume <= 0.0001f ? -80f : 20f * Mathf.Log10(volume);
@@ -98,12 +106,9 @@ public class MM : MonoBehaviour
 
     public void StoreScore()
     {
-        while (Data.highScores.Count < Tracks.Count)
-            Data.highScores.Add(new HighScore());
-
         try
         {
-            HighScore hs = Data.highScores[Track.id];
+            HighScore hs = Data.highScores[Track.id][Diff];
             hs.Score = Mathf.Max(hs.Score, Result.Score);
             hs.Rank = Rank(hs.Score);
             hs.Accuracy = Mathf.Max(hs.Accuracy, Result.Accuracy);
@@ -119,18 +124,15 @@ public class MM : MonoBehaviour
 
     public HighScore GetScore()
     {
-        while (Data.highScores.Count < Tracks.Count)
-            Data.highScores.Add(new HighScore());
-
         try
         {
-            return Data.highScores[Track.id];
+            return Data.highScores[Track.id][Diff];
         }
         catch (Exception e)
         {
             Debug.LogError("Save File Is Corrupted: " + e.Message);
             SaveData(true);
-            return Data.highScores[Track.id];
+            return Data.highScores[Track.id][Diff];
         }
     }
 
@@ -152,7 +154,12 @@ public class MM : MonoBehaviour
         if (create)
         {
             Data = new Data();
-            for (int i = 0; i < Tracks.Count; i++) Data.highScores.Add(new HighScore());
+            while (Data.highScores.Count < Tracks.Count)
+                Data.highScores.Add(new List<HighScore>());
+
+            foreach (List<HighScore> hs in Data.highScores)
+                while (hs.Count < Settings.diffLevels)
+                    hs.Add(new HighScore());
         }
 
         SetMusic(Data.MusicVolume);
@@ -172,7 +179,14 @@ public class MM : MonoBehaviour
     public bool Unlocked(int idx)
     {
         int unlock = Tracks[idx].unlock;
-        return unlock < 0 || Data.highScores[unlock].Rank != "/";
+
+        if (unlock < 0) return true;
+
+        foreach (HighScore hs in Data.highScores[unlock])
+            if (hs.Score >= Settings.GammaScore)
+                return true;
+
+        return false;
     }
 
     public void LoadScene(string scene, bool simple)

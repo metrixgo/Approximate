@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Never End
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 1
+  unlock: 0
   title: Never End
-  level: NM Lv.1
   author: Cres.
   thumbnail: {fileID: -2826151285319703737, guid: 245dadf2ab38d2c4fa376ef47351c7c1, type: 3}
   clip: {fileID: 8300000, guid: 165bf30bf28b2114cafce7e9ee6c794a, type: 3}
@@ -23,5 +23,7 @@ MonoBehaviour:
   clipOffset: 2
   chartOffset: 0.033271
   clipTail: 0
-  chart: {fileID: 4900000, guid: b650ccb068406084bac16a2e61648a2f, type: 3}
+  charts:
+  - {fileID: 4900000, guid: 91880d3e1f574d3469f0e738db4c71ed, type: 3}
+  - {fileID: 4900000, guid: b650ccb068406084bac16a2e61648a2f, type: 3}
   bpmChanges: {fileID: 0}

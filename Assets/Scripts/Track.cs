@@ -10,7 +10,6 @@ public class Track : ScriptableObject
 
     [Header("Info")]
     public string title;
-    public string level;
     public string author;
     public Sprite thumbnail;
 
@@ -23,6 +22,6 @@ public class Track : ScriptableObject
     public float clipTail;
 
     [Header("Chart")]
-    public TextAsset chart;
+    public TextAsset[] charts;
     public TextAsset bpmChanges;
 }

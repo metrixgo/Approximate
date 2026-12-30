@@ -9,7 +9,7 @@ public static class Settings
     public static float PreviewLength = 15f;
     public static float PreviewBlend = 2f;
 
-    //Layout
+    //Box
     public static float BoxWidth = 16f;
     public static float BoxHeight = 9f;
     public static float BoxThickness = 0.1f;
@@ -81,6 +81,11 @@ public static class Settings
     public static Color BackgroundColor = Color.black;
     public static float TransitionTime = 0.4f;
     public static float TransitionWaitTime = 0.2f;
+
+    //Difficulty
+    public static int diffLevels = 2;
+    public static Color normalColor = new Color(0.85f, 0.85f, 0.85f, 0.4f);
+    public static Color selectedColor = new Color(0.2f, 0.2f, 0.2f, 0.5f);
 
     //Data
     public static string DataFile = "/approximate.json";

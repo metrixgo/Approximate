@@ -944,4 +944,4 @@ touch;191.9375;down;0.5
 
 hold;192;down;0.2;196
 move;192;down;196
-speed;193;193;999
+speed;193;193;99

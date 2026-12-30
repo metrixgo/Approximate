@@ -6,8 +6,8 @@ public class StartingManager : MonoBehaviour
     private void Update()
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
-            MM.Ins.LoadScene("Quit", true);
+            MM.I.LoadScene("Quit", true);
         if (Keyboard.current.anyKey.wasPressedThisFrame)
-            MM.Ins.LoadScene("SelectScene", false);
+            MM.I.LoadScene("SelectScene", false);
     }
 }

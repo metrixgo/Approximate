@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -40,29 +39,24 @@ public class ResultManager : MonoBehaviour
     [SerializeField] private TextAsset quotes;
     private static List<string> quoteList = new List<string>();
 
-    private Track track;
-    private static Result result;
-
     private AudioSource ad;
 
     private void Start()
     {
-        track = MM.Ins.Track;
-        result = MM.Ins.Result;
-        MM.Ins.StoreScore();
+        MM.I.StoreScore();
 
-        title.text = track.title;
-        level.text = track.level;
-        thumbnail.sprite = track.thumbnail;
+        title.text = MM.I.Track.title;
+        level.text = MM.I.Track.charts[MM.I.Diff].name;
+        thumbnail.sprite = MM.I.Track.thumbnail;
 
-        rank.text = MM.Ins.Rank(result.Score);
+        rank.text = MM.I.Rank(MM.I.Result.Score);
 
-        score.text = result.Score.ToString("D7");
-        accuracy.text = (result.Accuracy * 100f).ToString("F2") + "%";
+        score.text = MM.I.Result.Score.ToString("D7");
+        accuracy.text = (MM.I.Result.Accuracy * 100f).ToString("F2") + "%";
 
-        perfect.text = result.Perfect.ToString();
-        good.text = result.Good.ToString();
-        bad.text = result.Bad.ToString();
+        perfect.text = MM.I.Result.Perfect.ToString();
+        good.text = MM.I.Result.Good.ToString();
+        bad.text = MM.I.Result.Bad.ToString();
 
         ad = GetComponent<AudioSource>();
         ad.clip = resultMusic;
@@ -81,12 +75,12 @@ public class ResultManager : MonoBehaviour
 
     public void Menu()
     {
-        MM.Ins.LoadScene("SelectScene", false);
+        MM.I.LoadScene("SelectScene", false);
     }
 
     public void Play()
     {
-        MM.Ins.LoadScene("PlayScene", false);
+        MM.I.LoadScene("PlayScene", false);
     }
 
     public void NewQuote()

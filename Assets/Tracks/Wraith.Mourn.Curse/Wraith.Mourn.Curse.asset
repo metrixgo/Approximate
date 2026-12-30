@@ -15,7 +15,6 @@ MonoBehaviour:
   id: 5
   unlock: 4
   title: Wraith.Mourn.Curse
-  level: EX Lv.8
   author: Itz62iGD
   thumbnail: {fileID: -2623843101004973443, guid: 7bc6665189a539f4d915d5f2d92328a3, type: 3}
   clip: {fileID: 8300000, guid: 7146acde9c7e67d4aa93a9d331ceb187, type: 3}
@@ -24,5 +23,7 @@ MonoBehaviour:
   clipOffset: 2
   chartOffset: 4.131956
   clipTail: 0
-  chart: {fileID: 4900000, guid: c3b6104f328c8fe4abc6469a13ebfa3d, type: 3}
+  charts:
+  - {fileID: 4900000, guid: cd150c95d5a370f4f8596b316734cb34, type: 3}
+  - {fileID: 4900000, guid: c3b6104f328c8fe4abc6469a13ebfa3d, type: 3}
   bpmChanges: {fileID: 4900000, guid: 71e1df16b451b9747abe0c5df7f4ff72, type: 3}

@@ -39,7 +39,7 @@ public class SettingsManager : MonoBehaviour
     private List<Node> curNotes = new List<Node>();
 
     private double startTime = 2.0;
-    private double ChartTime => AudioSettings.dspTime - startTime - MM.Ins.Data.GlobalOffsetMS / 1000f;
+    private double ChartTime => AudioSettings.dspTime - startTime - MM.I.Data.GlobalOffsetMS / 1000f;
     private double ClipTime => AudioSettings.dspTime - startTime;
     private int nextBeat = 2;
     private int nextLoopBeat = 4;
@@ -89,48 +89,48 @@ public class SettingsManager : MonoBehaviour
 
     public void Menu()
     {
-        MM.Ins.LoadScene("SelectScene", false);
+        MM.I.LoadScene("SelectScene", false);
     }
 
     public void SetOffset(float f)
     {
         offsetText.text = f.ToString() + "ms";
 
-        MM.Ins.Data.GlobalOffsetMS = f;
-        MM.Ins.SaveData();
+        MM.I.Data.GlobalOffsetMS = f;
+        MM.I.SaveData();
     }
 
     public void SetMusic(float f)
     {
-        MM.Ins.Data.MusicVolume = f;
-        MM.Ins.SaveData();
+        MM.I.Data.MusicVolume = f;
+        MM.I.SaveData();
     }
 
     public void SetEffects(float f)
     {
-        MM.Ins.Data.EffectsVolume = f;
-        MM.Ins.SaveData();
+        MM.I.Data.EffectsVolume = f;
+        MM.I.SaveData();
     }
 
     public void UseWASD(bool b)
     {
-        MM.Ins.Data.UseWASD = b;
-        MM.Ins.SaveData();
+        MM.I.Data.UseWASD = b;
+        MM.I.SaveData();
     }
 
     public void ClearData()
     {
-        MM.Ins.SaveData(true);
+        MM.I.SaveData(true);
         UpdateSliders();
     }
 
     private void UpdateSliders()
     {
-        offsetSlider.value = (int)(MM.Ins.Data.GlobalOffsetMS);
-        offsetText.text = ((int)MM.Ins.Data.GlobalOffsetMS).ToString() + "ms";
-        musicSlider.value = MM.Ins.Data.MusicVolume;
-        effectsSlider.value = MM.Ins.Data.EffectsVolume;
-        useWASDToggle.isOn = MM.Ins.Data.UseWASD;
+        offsetSlider.value = (int)(MM.I.Data.GlobalOffsetMS);
+        offsetText.text = ((int)MM.I.Data.GlobalOffsetMS).ToString() + "ms";
+        musicSlider.value = MM.I.Data.MusicVolume;
+        effectsSlider.value = MM.I.Data.EffectsVolume;
+        useWASDToggle.isOn = MM.I.Data.UseWASD;
     }
 
     private void JudgeNotes()
