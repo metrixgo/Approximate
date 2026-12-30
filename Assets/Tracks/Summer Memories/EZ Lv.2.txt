@@ -339,7 +339,7 @@ tap;236.75;down;0.83
 tap;237.5;down;0.25
 tap;238.25;down;0.26
 tap;239;down;0.28
-tap;239.5;down;0.72s
+tap;239.5;down;0.72
 tap;240;down;0.83
 tap;240.75;down;0.77
 tap;241.5;down;0.1

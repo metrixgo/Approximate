@@ -239,11 +239,11 @@ speed;95.8125;95.8125;0.5
 speed;95.9375;95.9375;1
 speed;96.125;96.125;reset
 speed;98.3125;98.3125;1
-speed;98.4;100;6
+speed;98.4;100;8
 
 tap;115;down;0.6
 //start speeding up
-speed;116;266;25
+speed;116;266;28
 tap;116;down;0.2
 tap;116;down;0.7
 tap;117;down;0.8

@@ -96,6 +96,8 @@ touch;120.8125;down;0.36
 touch;120.875;down;0.73
 touch;120.9375;down;0.72
 touch;121;down;0.57
+tap;122;down;0.89
+tap;123;down;0.12
 touch;124.5;down;0.61
 touch;125;down;0.69
 touch;125.5;down;0.17
@@ -145,9 +147,8 @@ touch;129.75;down;0.77
 touch;129.8125;down;0.72
 touch;129.875;down;0.79
 touch;129.9375;down;0.3
-tap;130;down;0.53
 tap;130.75;down;0.39
-tap;131.5;down;0.37
+hold;131.5;down;0.5;137
 touch;132.875;down;0.62
 touch;133;down;0.19
 touch;133.125;down;0.6
