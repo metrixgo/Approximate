@@ -44,7 +44,7 @@ public static class Settings
     //Move
     public static float MoveHeight = 1.2f;
     public static float MoveSpeed = 2.5f;
-    public static float MoveFadeInStrength = 0.8f;
+    public static float MoveFadeInStrength = 0.5f;
     public static float MoveFadeInTime = 0.6f;
     public static Color MoveFadeInColor = new Color(0f, 0.9f, 0.5f, 0.3f);
     public static float MoveHighlightTime = 0.2f;
