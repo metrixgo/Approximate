@@ -15,7 +15,7 @@ public class Data
     public float GlobalOffsetMS = Settings.GlobalOffsetMS;
     public float MusicVolume = Settings.MusicVolume;
     public float EffectsVolume = Settings.EffectsVolume;
-    public bool UseWASD = true;
+    public bool UseWASD = false;
 }
 
 [Serializable]

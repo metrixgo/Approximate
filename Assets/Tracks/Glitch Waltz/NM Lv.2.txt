@@ -6,7 +6,7 @@ text;60;The second type of note is Hold.\nPress any key to hit it, then hold any
 text;92;The third type of note is Touch.\nHold any key to hit it.;103
 text;124;The fourth type of note is Double.\nPress two keys simultaneously to hit it.;135
 text;156;Let's combine all the notes together!;163
-text;192;Sometimes the box will move around.\nPress arrow keys/WASD to keep up with the box!;211
+text;192;Sometimes the box will move around.\nPress arrow keys to keep up with the box!;211
 text;252;Now it's your turn!;259
 text;380;The tutorial ends here...\nBut your adventure in Approximate has just begun!;391
 

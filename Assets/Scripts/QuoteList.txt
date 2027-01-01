@@ -20,4 +20,4 @@ What do the cutscenes mean? Well it means absolutely no%th#ing. I just pretended
 Try putting your right hand on arrow keys to both hit the notes and move around!
 You can clear all your data in the calibration menu to start all over again!
 Most keyboards don't support many simultaneous key presses. Try rolling the keys instead. Or just get a better keyboard!
-You can disable WASD keys in the settings to prevent misclick if you prefer!
+You can enable WASD keys in the settings to move with them as well!
