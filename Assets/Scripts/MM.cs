@@ -115,7 +115,7 @@ public class MM : MonoBehaviour
             hs.Rank = Rank(hs.Score);
             hs.Accuracy = Mathf.Max(hs.Accuracy, Result.Accuracy);
             SaveData();
-            return Cleared(Track.id) && !alr;
+            return Cleared(Track.id) && !alr && Track.unlockVideo != null;
         }
         catch (Exception e)
         {
