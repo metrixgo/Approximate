@@ -112,7 +112,7 @@ public class SelectManager : MonoBehaviour
     public void GoPlay()
     {
         if (MM.I.Transitioning) return;
-        if (MM.I.Unlocked(idx))
+        if (MM.I.Cleared(MM.I.Track.unlock))
             MM.I.LoadScene("PlayScene", false);
     }
 
@@ -132,7 +132,7 @@ public class SelectManager : MonoBehaviour
         for (int i = 0; i < Settings.diffLevels; i++)
             levels[i].text = MM.I.Track.charts[i].name;
 
-        if (!MM.I.Unlocked(idx))
+        if (!MM.I.Cleared(MM.I.Track.unlock))
         {
             lockCover.SetActive(true);
             lockPrompt.text = "Reach a rank of <i><b>¦Ã</b></i> or higher in any level of <i>" + MM.I.Id2Track(MM.I.Track.unlock).title + "</i> to unlock";
@@ -142,7 +142,7 @@ public class SelectManager : MonoBehaviour
             lockCover.SetActive(false);
         }
 
-        lockCover.SetActive(!MM.I.Unlocked(idx));
+        lockCover.SetActive(!MM.I.Cleared(MM.I.Track.unlock));
 
         SetScores();
 

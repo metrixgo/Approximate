@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 6
   unlock: 5
+  unlockVideo: {fileID: 0}
   title: "Breaking Dawn feat. \u68D7\u3044\u3064\u304D"
   author: Getty & Kobaryo
   thumbnail: {fileID: -5188537379942577163, guid: 80a0555216757b84e846994e827db48a, type: 3}

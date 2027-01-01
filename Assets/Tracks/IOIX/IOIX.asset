@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 3
   unlock: 2
+  unlockVideo: {fileID: 32900000, guid: af25fc444aefa3d47940b54484b4c2b6, type: 3}
   title: I:O:IX
   author: NonNam
   thumbnail: {fileID: 1320561610631701109, guid: 61c7abb80086c7c48be1f828ba437527, type: 3}

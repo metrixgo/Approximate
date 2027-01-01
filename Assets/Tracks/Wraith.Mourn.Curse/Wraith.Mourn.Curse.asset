@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 5
   unlock: 4
+  unlockVideo: {fileID: 32900000, guid: 7c5e2af01f983204b9054fcb4f1ce6a7, type: 3}
   title: Wraith.Mourn.Curse
   author: Itz62iGD
   thumbnail: {fileID: -2623843101004973443, guid: 7bc6665189a539f4d915d5f2d92328a3, type: 3}

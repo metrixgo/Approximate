@@ -40,10 +40,11 @@ public class ResultManager : MonoBehaviour
     private static List<string> quoteList = new List<string>();
 
     private AudioSource ad;
+    private bool newUnlock = false;
 
     private void Start()
     {
-        MM.I.StoreScore();
+        newUnlock = MM.I.StoreScore();
 
         title.text = MM.I.Track.title;
         level.text = MM.I.Track.charts[MM.I.Diff].name;
@@ -75,12 +76,18 @@ public class ResultManager : MonoBehaviour
 
     public void Menu()
     {
-        MM.I.LoadScene("SelectScene", false);
+        if (newUnlock)
+            MM.I.LoadScene("VideoScene", true);
+        else
+            MM.I.LoadScene("SelectScene", false);
     }
 
     public void Play()
     {
-        MM.I.LoadScene("PlayScene", false);
+        if (newUnlock)
+            MM.I.LoadScene("VideoScene", true);
+        else
+            MM.I.LoadScene("PlayScene", false);
     }
 
     public void NewQuote()

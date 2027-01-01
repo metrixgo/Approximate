@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 2
   unlock: 1
+  unlockVideo: {fileID: 32900000, guid: 98e51402694f2a84389485c4cf091f4f, type: 3}
   title: Summer Memories
   author: Xxjun
   thumbnail: {fileID: -4159373803895904690, guid: c4e097df5c4879849be1b826a153364c, type: 3}

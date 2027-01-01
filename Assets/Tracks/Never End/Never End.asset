@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 1
   unlock: 0
+  unlockVideo: {fileID: 32900000, guid: 59e5fd74a7a866a40b7eaf5b09bebcc0, type: 3}
   title: Never End
   author: Cres.
   thumbnail: {fileID: -2826151285319703737, guid: 245dadf2ab38d2c4fa376ef47351c7c1, type: 3}

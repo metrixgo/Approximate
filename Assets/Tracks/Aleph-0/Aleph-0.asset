@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 4
   unlock: 3
+  unlockVideo: {fileID: 32900000, guid: 888e2b3886623e64794810ca47c204ba, type: 3}
   title: Aleph-0
   author: LeaF
   thumbnail: {fileID: -6644303830635495616, guid: 42be9d07b76bfc4418f86067a6441f1e, type: 3}
@@ -21,7 +22,7 @@ MonoBehaviour:
   previewStart: 25
   bpm: 250
   clipOffset: 2
-  chartOffset: 6.769875
+  chartOffset: 6.7425
   clipTail: 0
   charts:
   - {fileID: 4900000, guid: 0f91265f88e0d6e4194b993f69010861, type: 3}

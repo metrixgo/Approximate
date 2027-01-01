@@ -11,7 +11,7 @@ public class MoveEffect : MonoBehaviour
     private Color effectColor = Settings.MoveColor;
     private Color finalColor;
 
-    private void Awake()
+    private void Start()
     {
         sr = GetComponent<SpriteRenderer>();
         finalColor = new Color(Settings.MoveColor.r, Settings.MoveColor.g, Settings.MoveColor.b, 0f);

@@ -27,7 +27,7 @@ public static class Settings
     public static float NoteTransparency = 0.7f;
     public static float NoteEnter = 0.2f;
     public static float PerfectRange = 0.07f;
-    public static float GoodRange = 0.15f;
+    public static float GoodRange = 0.14f;
     public static float BadRange = 0.18f;
     public static Color PerfectColor = new Color(0.65f, 1f, 0.65f);
     public static Color GoodColor = new Color(0.65f, 0.65f, 1f);

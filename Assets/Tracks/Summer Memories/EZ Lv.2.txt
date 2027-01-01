@@ -92,7 +92,6 @@ tap;53.5;up;0.18
 tap;54.25;up;0.21
 tap;55;up;0.87
 tap;55.5;up;0.57
-tap;56;up;0.8
 move;56;down;64
 double;56;down;0.5
 tap;56.75;down;0.16

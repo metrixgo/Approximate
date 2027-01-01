@@ -66,7 +66,7 @@ move;90;down;90
 move;91;down;91
 
 //mild
-hold;104;down;0.44;109
+hold;104;down;0.2;109
 hold;108;down;0.93;111
 hold;110;down;0.1;113
 tap;111.5;down;0.81

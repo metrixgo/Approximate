@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Track
   id: 0
   unlock: -1
+  unlockVideo: {fileID: 32900000, guid: 9da6080ffb535cb458583950ad1f55b9, type: 3}
   title: Glitch Waltz
   author: "\u5C3A\u6625"
   thumbnail: {fileID: 5047846735950796342, guid: 7a3cd38afaabcaa49ad699d29fdc9b62, type: 3}

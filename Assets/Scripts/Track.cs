@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Video;
 
 [CreateAssetMenu(fileName = "New Track", menuName = "Rhythm Game/Track")]
 [System.Serializable]
@@ -6,7 +7,10 @@ public class Track : ScriptableObject
 {
     [Header("ID")]
     public int id;
+
+    [Header("Unlock")]
     public int unlock;
+    public VideoClip unlockVideo;
 
     [Header("Info")]
     public string title;

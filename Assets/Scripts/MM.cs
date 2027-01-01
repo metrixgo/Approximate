@@ -105,20 +105,23 @@ public class MM : MonoBehaviour
     private void SetMusic(float volume) => audioMixer.SetFloat("Music", ToDb(volume));
     private void SetEffects(float volume) => audioMixer.SetFloat("Effects", ToDb(volume));
 
-    public void StoreScore()
+    public bool StoreScore()
     {
         try
         {
+            bool alr = Cleared(Track.id);
             HighScore hs = Data.highScores[Track.id][Diff];
             hs.Score = Mathf.Max(hs.Score, Result.Score);
             hs.Rank = Rank(hs.Score);
             hs.Accuracy = Mathf.Max(hs.Accuracy, Result.Accuracy);
             SaveData();
+            return Cleared(Track.id) && !alr;
         }
         catch (Exception e)
         {
             SaveData(true);
             Debug.LogError("Save File Is Corrupted: " + e.Message);
+            return false;
         }
         
     }
@@ -177,13 +180,11 @@ public class MM : MonoBehaviour
         return null;
     }
 
-    public bool Unlocked(int idx)
+    public bool Cleared(int idx)
     {
-        int unlock = Tracks[idx].unlock;
+        if (idx < 0) return true;
 
-        if (unlock < 0) return true;
-
-        foreach (HighScore hs in Data.highScores[unlock])
+        foreach (HighScore hs in Data.highScores[idx])
             if (hs.Score >= Settings.GammaScore)
                 return true;
 
